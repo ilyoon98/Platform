@@ -1,0 +1,19 @@
+fileFormatVersion: 2
+guid: 1d90f612f4953d645a972f17db346732
+timeCreated: 1450179371
+licenseType: Store
+MonoImporter:
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 52739
+  packageName: CCG Kit
+  packageVersion: 3.1.0
+  assetPath: Assets/CCGKit/Demo/Scripts/Game/GameScreen.cs
+  uploadId: 957878

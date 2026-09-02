@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 93335940f8f99471487812b521936728
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 52739
+  packageName: CCG Kit
+  packageVersion: 3.1.0
+  assetPath: Assets/CCGKit/ThirdParty/DedicatedServerKit/Scripts/TransportAdapter.cs
+  uploadId: 957878

@@ -1,0 +1,16 @@
+fileFormatVersion: 2
+guid: 57617f57a4be3774eb6bbbf591e6a65e
+timeCreated: 1536155272
+licenseType: Store
+TextScriptImporter:
+  externalObjects: {}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 52739
+  packageName: CCG Kit
+  packageVersion: 3.1.0
+  assetPath: Assets/CCGKit/Demo/Fonts/FontsLicense.txt
+  uploadId: 957878

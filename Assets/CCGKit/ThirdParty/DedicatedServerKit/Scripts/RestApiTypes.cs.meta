@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 0ab54c694cb2747af84100a3d51830d9
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 52739
+  packageName: CCG Kit
+  packageVersion: 3.1.0
+  assetPath: Assets/CCGKit/ThirdParty/DedicatedServerKit/Scripts/RestApiTypes.cs
+  uploadId: 957878

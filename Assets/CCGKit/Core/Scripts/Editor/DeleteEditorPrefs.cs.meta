@@ -1,0 +1,18 @@
+fileFormatVersion: 2
+guid: 6c7e73af5ad3d4346976d22b6fbdd73c
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences: []
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 52739
+  packageName: CCG Kit
+  packageVersion: 3.1.0
+  assetPath: Assets/CCGKit/Core/Scripts/Editor/DeleteEditorPrefs.cs
+  uploadId: 957878

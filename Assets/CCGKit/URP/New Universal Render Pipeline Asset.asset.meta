@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: 4b73d0a8f27ce4f8bb37efb0f079d583
+NativeFormatImporter:
+  externalObjects: {}
+  mainObjectFileID: 11400000
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 52739
+  packageName: CCG Kit
+  packageVersion: 3.1.0
+  assetPath: Assets/CCGKit/URP/New Universal Render Pipeline Asset.asset
+  uploadId: 957878

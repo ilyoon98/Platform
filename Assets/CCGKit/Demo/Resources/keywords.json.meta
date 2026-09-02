@@ -1,0 +1,15 @@
+fileFormatVersion: 2
+guid: d14c9ef17d02f044080e205a8d3d2588
+timeCreated: 1498842479
+licenseType: Store
+TextScriptImporter:
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
+AssetOrigin:
+  serializedVersion: 1
+  productId: 52739
+  packageName: CCG Kit
+  packageVersion: 3.1.0
+  assetPath: Assets/CCGKit/Demo/Resources/keywords.json
+  uploadId: 957878

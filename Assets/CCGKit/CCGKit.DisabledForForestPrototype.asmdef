@@ -1,0 +1,16 @@
+{
+  "name": "CCGKit.DisabledForForestPrototype",
+  "rootNamespace": "",
+  "references": [],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [
+    "ENABLE_CCGKIT_IN_THIS_PROJECT"
+  ],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
