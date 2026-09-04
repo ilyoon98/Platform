@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 02aad1876ddab30499b6e78660a89561, type: 3}
+  m_Name: ForestCourierPlatforms
+  m_EditorClassIdentifier: ForestGunPrototype::ForestGunPrototype.PrototypePlatformAssets
+  ground: {fileID: -7143937869670882805, guid: 6343484ec9e8d4349bdd42863f64ee9b, type: 3}
+  woodFloor: {fileID: -315023040719945940, guid: ffa897daf3850164c88791b4a5753009,
+    type: 3}
+  sign: {fileID: 5180274050025865317, guid: cca1827cace2c9940ac5dc7c1f0bdb0e, type: 3}
+  material: {fileID: 2100000, guid: ebb57096d1919ce48877c4d6494081e8, type: 2}

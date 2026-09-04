@@ -1,0 +1,118 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d03c4331b1871eb47ae1f9939c45477a, type: 3}
+  m_Name: ForestCourierImportedArt
+  m_EditorClassIdentifier: ForestGunPrototype::ForestGunPrototype.PrototypeImportedAssets
+  models:
+  - id: shotgun
+    mesh: {fileID: 4300000, guid: e508240f0ac39934c947a1cb78156823, type: 2}
+    materials:
+    - {fileID: 2100000, guid: d8a0f741877a90f4499e9d428f67d0a3, type: 2}
+  - id: ammo
+    mesh: {fileID: 4300000, guid: 11582ec029002c443a5930aa5229b91c, type: 2}
+    materials:
+    - {fileID: 2100000, guid: d8a0f741877a90f4499e9d428f67d0a3, type: 2}
+    - {fileID: 2100000, guid: d8a0f741877a90f4499e9d428f67d0a3, type: 2}
+  - id: potion
+    mesh: {fileID: 4300000, guid: 577ba0fffbae6404ab60354836054ee6, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 019827cf2427703489020ec4f91138c7, type: 2}
+  - id: chest
+    mesh: {fileID: 4300000, guid: b36d9648b0f7f7f4281947bd7a09bc91, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 25b818b7e210eac4b9b329a0c25d8f03, type: 2}
+    - {fileID: 2100000, guid: 25b818b7e210eac4b9b329a0c25d8f03, type: 2}
+  - id: support
+    mesh: {fileID: 4300000, guid: 5651c472860757943a4aa4713a2ac23d, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 25b818b7e210eac4b9b329a0c25d8f03, type: 2}
+  - id: pillar
+    mesh: {fileID: 4300000, guid: 0ac519ed1beeca849997ceaa982a7396, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 25b818b7e210eac4b9b329a0c25d8f03, type: 2}
+  - id: arch
+    mesh: {fileID: 4300000, guid: 5dd1a9e51c506d94dbdeeee475f1f777, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 25b818b7e210eac4b9b329a0c25d8f03, type: 2}
+  - id: chain
+    mesh: {fileID: 4300000, guid: 9425317d8137ff94a99c9bb1d7ac375f, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 25b818b7e210eac4b9b329a0c25d8f03, type: 2}
+  - id: flag
+    mesh: {fileID: 4300000, guid: efd962d20862d25459a3b2e1b5d81b14, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 25b818b7e210eac4b9b329a0c25d8f03, type: 2}
+  - id: spikes
+    mesh: {fileID: 4300000, guid: b8ff4266cce5bd0468945786c4a1d73d, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 25b818b7e210eac4b9b329a0c25d8f03, type: 2}
+  - id: rock
+    mesh: {fileID: 4300000, guid: 72d2b41b62986d94f91672d37597608e, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 67843838e152f4944acca2d2cf129dc4, type: 2}
+  - id: cloud1
+    mesh: {fileID: 4300000, guid: 8d9e3d771cebff14187cb4be0a056490, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 61a28f5d6a13d0343947732dbff86a93, type: 2}
+  - id: cloud2
+    mesh: {fileID: 4300000, guid: 7d53b41c59cb54d42b526285b65c25b0, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 61a28f5d6a13d0343947732dbff86a93, type: 2}
+  - id: cloud3
+    mesh: {fileID: 4300000, guid: f3080e1ab7106d14d989e2719f901bc1, type: 2}
+    materials:
+    - {fileID: 2100000, guid: 61a28f5d6a13d0343947732dbff86a93, type: 2}
+  effects:
+  - id: hit
+    prefab: {fileID: 8379765781730006399, guid: cc643382031407545a27fc3e9e4bbf76,
+      type: 3}
+  - id: critical
+    prefab: {fileID: 4558884087801876959, guid: 8aef37328ed08404099d745373add4ea,
+      type: 3}
+  - id: muzzle
+    prefab: {fileID: 6714121914085098895, guid: 0bbc25909fbeed54d82e8709fba6cd07,
+      type: 3}
+  - id: death
+    prefab: {fileID: 4429073912220844874, guid: cfadfbd56d0d7ed4194950e070e64e15,
+      type: 3}
+  - id: heal
+    prefab: {fileID: 8471953901266341834, guid: 1331bd8bd608d5e4c9772805fc79dc03,
+      type: 3}
+  - id: checkpoint
+    prefab: {fileID: 2700607531867235627, guid: 2d7cfadd934a21045b34ceb39f2c1a45,
+      type: 3}
+  - id: fire
+    prefab: {fileID: 5269875848852066881, guid: 555d2d3252d21474981a86aa84e8b2e0,
+      type: 3}
+  - id: dust
+    prefab: {fileID: 5873587835430868338, guid: c16f49083750e4040a6473521b71d1f8,
+      type: 3}
+  - id: reward
+    prefab: {fileID: 2510418206549163684, guid: 6d6d7c487c48c444ea7844d82aea3e3d,
+      type: 3}
+  - id: celebrate
+    prefab: {fileID: 9037723054128393209, guid: 0318d9920bd909948a6a8c2343e6e83a,
+      type: 3}
+  - id: projectile
+    prefab: {fileID: 6395723759562106939, guid: cead5a27a3933b94e82d7e8087e3a1dd,
+      type: 3}
+  - id: cast
+    prefab: {fileID: 725090232151021367, guid: 9a990ddf0d0da674d89469160589702c, type: 3}
+  - id: impact
+    prefab: {fileID: 2489548768605400515, guid: f93dd44c19e06bb41b162fba21199ee6,
+      type: 3}
+  - id: boss
+    prefab: {fileID: 7114425985020917545, guid: feb56521a9c8a944f8762018352ce02d,
+      type: 3}
+  - id: escape
+    prefab: {fileID: 4407107998173762935, guid: 0b63766239815f943a5e17c6ca7fb229,
+      type: 3}

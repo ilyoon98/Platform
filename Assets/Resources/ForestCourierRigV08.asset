@@ -1,0 +1,143 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8137ada472fb384da1c33d8d217d354, type: 3}
+  m_Name: ForestCourierRigV08
+  m_EditorClassIdentifier: ForestGunPrototype::ForestGunPrototype.PrototypeCourierRigArt
+  items:
+  - id: idle
+    file: Bodies/idle/idle_01.png
+    sprite: {fileID: 21300000, guid: 14bc9922db078624eb29a11ab09a0871, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 304}
+    - id: shoulderNear
+      point: {x: 247, y: 193}
+    - id: shoulderFar
+      point: {x: 314, y: 197}
+  - id: run
+    file: Bodies/run/run_01.png
+    sprite: {fileID: 21300000, guid: fbc6d5905e5fa62428afb7d14efea70f, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 304}
+    - id: shoulderNear
+      point: {x: 260.4, y: 207.4}
+    - id: shoulderFar
+      point: {x: 317.44, y: 221.2}
+  - id: jump
+    file: Bodies/jump/jump_04.png
+    sprite: {fileID: 21300000, guid: 1b5c43408efe15e4aaed569de279881c, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 240}
+    - id: shoulderNear
+      point: {x: 257.32, y: 153.86}
+    - id: shoulderFar
+      point: {x: 331.66, y: 163.3}
+  - id: upper_near
+    file: Parts/upper_near.png
+    sprite: {fileID: 21300000, guid: 90936df64ae489f4fbfda4500a6c7444, type: 3}
+    anchors:
+    - id: shoulder
+      point: {x: 48, y: 24}
+    - id: elbow
+      point: {x: 37.12, y: 94.72}
+  - id: upper_far
+    file: Parts/upper_far.png
+    sprite: {fileID: 21300000, guid: b860669b5e39e174cbe534ccc137db2e, type: 3}
+    anchors:
+    - id: shoulder
+      point: {x: 48, y: 24}
+    - id: elbow
+      point: {x: 40.56, y: 94.99}
+  - id: fore_near
+    file: Parts/fore_near.png
+    sprite: {fileID: 21300000, guid: b65414744ca1d4d4e96ff42644d100bf, type: 3}
+    anchors:
+    - id: elbow
+      point: {x: 48, y: 24}
+    - id: wrist
+      point: {x: 50.79, y: 76.7}
+  - id: fore_far
+    file: Parts/fore_far.png
+    sprite: {fileID: 21300000, guid: 0472019cdf163384281e446a07d39658, type: 3}
+    anchors:
+    - id: elbow
+      point: {x: 48, y: 24}
+    - id: wrist
+      point: {x: 50.79, y: 76.7}
+  - id: hand_pistol
+    file: Parts/hand_pistol.png
+    sprite: {fileID: 21300000, guid: bf49d74d04b1c5e49b1b52cb369e537a, type: 3}
+    anchors:
+    - id: wrist
+      point: {x: 17, y: 32}
+    - id: grip
+      point: {x: 33.6, y: 31.8}
+  - id: hand_support
+    file: Parts/hand_support.png
+    sprite: {fileID: 21300000, guid: a9d583ff419035f4094b849c46d53c62, type: 3}
+    anchors:
+    - id: wrist
+      point: {x: 17, y: 32}
+    - id: grip
+      point: {x: 37.8, y: 30.2}
+  - id: hand_melee
+    file: Parts/hand_melee.png
+    sprite: {fileID: 21300000, guid: f30c0cd5325cbc14bbf4b0bff4d90b7a, type: 3}
+    anchors:
+    - id: wrist
+      point: {x: 17, y: 32}
+    - id: grip
+      point: {x: 33.94, y: 32.22}
+  - id: pistol
+    file: Weapons/pistol.png
+    sprite: {fileID: 21300000, guid: ce9d94269cb4cc74fab4626915cb5662, type: 3}
+    anchors:
+    - id: grip
+      point: {x: 111.33, y: 63}
+    - id: supportGrip
+      point: {x: 115.95, y: 64.62}
+    - id: muzzle
+      point: {x: 165.769, y: 48.96}
+  - id: shotgun
+    file: Weapons/shotgun.png
+    sprite: {fileID: 21300000, guid: f76fe84b913e3784484be4dac6e94875, type: 3}
+    anchors:
+    - id: grip
+      point: {x: 94.63, y: 61.4}
+    - id: supportGrip
+      point: {x: 158.64, y: 62.2}
+    - id: muzzle
+      point: {x: 213.481, y: 51.4}
+  - id: smg
+    file: Weapons/smg.png
+    sprite: {fileID: 21300000, guid: c8aff5e2b17a3a64bbb7ff81981df6cc, type: 3}
+    anchors:
+    - id: grip
+      point: {x: 118.47, y: 64.4}
+    - id: supportGrip
+      point: {x: 163.62, y: 56}
+    - id: muzzle
+      point: {x: 191.613, y: 46.9}
+  - id: sniper
+    file: Weapons/sniper.png
+    sprite: {fileID: 21300000, guid: 69dfe7204d8677243893913b141b0b0e, type: 3}
+    anchors:
+    - id: grip
+      point: {x: 88.65, y: 65}
+    - id: supportGrip
+      point: {x: 160.8, y: 64}
+    - id: muzzle
+      point: {x: 219.445, y: 55}
+  partMaterial: {fileID: 2100000, guid: 1f8215291ac2f4f4da7ad8458428ca65, type: 2}
+  compositeMaterial: {fileID: 2100000, guid: 1fc7804d08e71734fb11312a8ca14a25, type: 2}

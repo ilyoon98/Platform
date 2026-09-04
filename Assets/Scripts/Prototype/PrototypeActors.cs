@@ -1,481 +1,251 @@
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace ForestGunPrototype
 {
     public sealed class PrototypeProjectile : MonoBehaviour
     {
-        private Vector2 velocity;
-        private float damage;
-        private bool friendly;
-        private int remainingPierces;
-        private float life = 3f;
-
-        public static PrototypeProjectile Create(
-            Vector2 position,
-            Vector2 direction,
-            float speed,
-            float damage,
-            bool friendly,
-            Color color,
-            int pierce = 0)
+        int attackId;public string TrapId="gallery.trap.arrow"; Vector2 velocity; float damage, remaining;bool friendly;int pierces;PrototypeEnemy owner;
+        public static void CancelOwner(PrototypeEnemy e){foreach(var p in FindObjectsByType<PrototypeProjectile>(FindObjectsSortMode.None))if(p.owner==e){p.enabled=false;Destroy(p.gameObject);}} readonly HashSet<int> hitIds=new HashSet<int>();
+        public static PrototypeProjectile Create(Vector2 p,Vector2 d,float speed,float damage,bool friendly,Color color,int pierce=0,PrototypeEnemy owner=null,float range=24)
         {
-            GameObject root = PrototypeArt.Dot("Projectile", null, position, friendly ? new Vector2(0.22f, 0.12f) : new Vector2(0.25f, 0.25f), color, 30);
-            CircleCollider2D collider = root.AddComponent<CircleCollider2D>();
-            collider.isTrigger = true;
-            collider.radius = 0.42f;
-            Rigidbody2D body = root.AddComponent<Rigidbody2D>();
-            body.bodyType = RigidbodyType2D.Kinematic;
-            body.useFullKinematicContacts = true;
-            PrototypeProjectile projectile = root.AddComponent<PrototypeProjectile>();
-            projectile.velocity = direction.normalized * speed;
-            projectile.damage = damage;
-            projectile.friendly = friendly;
-            projectile.remainingPierces = pierce;
-            return projectile;
+            var root=PrototypeArt.Block("Projectile",null,p,friendly?new Vector2(.38f,.055f):new Vector2(.23f,.23f),color,30);
+            root.transform.rotation=Quaternion.Euler(0,0,Mathf.Atan2(d.y,d.x)*Mathf.Rad2Deg);
+            var b=root.AddComponent<PrototypeProjectile>();b.velocity=d.normalized*speed;b.damage=damage;b.friendly=friendly;b.pierces=pierce;b.owner=owner;b.attackId=owner!=null?owner.AttackId:0;b.remaining=range;if(!friendly)PrototypeImportedEffects.Attach("projectile",root.transform,Vector3.zero,.13f,new Color(.65f,.54f,.87f),Quaternion.Euler(0,90,0));return b;
         }
-
-        private void Update()
+        void Update()
         {
-            transform.position += (Vector3)(velocity * Time.deltaTime);
-            life -= Time.deltaTime;
-            if (life <= 0f)
+            if(owner!=null&&!owner.IsAlive){Destroy(gameObject);return;}if(Time.deltaTime<=0)return;
+            float distance=Mathf.Min(remaining,velocity.magnitude*Time.deltaTime);
+            var hits=Physics2D.RaycastAll(transform.position,velocity.normalized,distance);
+            foreach(var hit in hits)
             {
-                Destroy(gameObject);
-            }
-        }
-
-        private void OnTriggerEnter2D(Collider2D other)
-        {
-            if (friendly)
-            {
-                PrototypeEnemy enemy = other.GetComponent<PrototypeEnemy>();
-                if (enemy != null)
+                var c=hit.collider;var enemy=c.GetComponentInParent<PrototypeEnemy>();var player=c.GetComponentInParent<PrototypePlayer>();
+                if(friendly)
                 {
-                    enemy.TakeDamage(damage, velocity.normalized);
-                    if (remainingPierces-- <= 0)
+                    if(player!=null)continue;
+                    if(enemy!=null)
                     {
-                        Destroy(gameObject);
+                        if(!enemy.IsAlive||!hitIds.Add(enemy.GetInstanceID()))continue;
+                        bool critical=enemy.IsWeakPoint(hit.point);
+                        enemy.TakeHit(damage*(critical?1.5f:1),velocity.normalized,hit.point,critical);
+                        if(enemy.IsBoss||pierces--<=0){Destroy(gameObject);return;}continue;
                     }
-                    return;
-                }
-
-                if (other.GetComponent<PrototypePlayer>() != null || other.isTrigger)
-                {
-                    return;
-                }
-            }
-            else
-            {
-                PrototypePlayer player = other.GetComponent<PrototypePlayer>();
-                if (player != null)
-                {
-                    player.TakeDamage(damage, velocity.normalized);
-                    Destroy(gameObject);
-                    return;
-                }
-
-                if (other.GetComponent<PrototypeEnemy>() != null || other.isTrigger)
-                {
-                    return;
-                }
-            }
-
-            Destroy(gameObject);
-        }
-    }
-
-    public enum EnemyKind
-    {
-        BrambleRunner,
-        SporeShooter,
-        LanternMoth,
-        ForestGuardian
-    }
-
-    public sealed class PrototypeEnemy : MonoBehaviour, IDamageable
-    {
-        private EnemyKind kind;
-        private Rigidbody2D body;
-        private PrototypePlayer player;
-        private float health;
-        private float maxHealth;
-        private float attackTimer;
-        private float contactTimer;
-        private Vector2 home;
-        private bool alive = true;
-        private bool flying;
-        private SpriteRenderer spriteRenderer;
-
-        public bool IsAlive { get { return alive; } }
-        public bool IsBoss { get { return kind == EnemyKind.ForestGuardian; } }
-        public float HealthNormalized { get { return maxHealth <= 0f ? 0f : health / maxHealth; } }
-
-        public static PrototypeEnemy Create(EnemyKind kind, Vector2 position)
-        {
-            Color color = new Color(0.72f, 0.24f, 0.2f);
-            Vector2 size = new Vector2(0.9f, 0.8f);
-            float health = 55f;
-            if (kind == EnemyKind.SporeShooter)
-            {
-                color = new Color(0.45f, 0.24f, 0.58f);
-                size = new Vector2(0.9f, 1.15f);
-                health = 75f;
-            }
-            else if (kind == EnemyKind.LanternMoth)
-            {
-                color = new Color(0.92f, 0.62f, 0.2f);
-                size = new Vector2(1.05f, 0.62f);
-                health = 42f;
-            }
-            else if (kind == EnemyKind.ForestGuardian)
-            {
-                color = new Color(0.18f, 0.48f, 0.28f);
-                size = new Vector2(2.4f, 3f);
-                health = 780f;
-            }
-
-            GameObject root = PrototypeArt.Dot(kind.ToString(), null, position, size, color, 15);
-            CapsuleCollider2D collider = root.AddComponent<CapsuleCollider2D>();
-            collider.size = new Vector2(0.85f, 0.9f);
-            Rigidbody2D rigidbody = root.AddComponent<Rigidbody2D>();
-            rigidbody.freezeRotation = true;
-            rigidbody.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
-            PrototypeEnemy enemy = root.AddComponent<PrototypeEnemy>();
-            enemy.kind = kind;
-            enemy.health = health;
-            enemy.maxHealth = health;
-            enemy.body = rigidbody;
-            enemy.spriteRenderer = root.GetComponent<SpriteRenderer>();
-            enemy.home = position;
-            enemy.flying = kind == EnemyKind.LanternMoth;
-            if (enemy.flying)
-            {
-                rigidbody.gravityScale = 0f;
-                collider.isTrigger = true;
-            }
-
-            if (kind == EnemyKind.ForestGuardian)
-            {
-                PrototypeArt.Block("Guardian Horn L", root.transform, new Vector2(-0.62f, 1.52f), new Vector2(0.38f, 0.85f), new Color(0.8f, 0.76f, 0.53f), 14).transform.localRotation = Quaternion.Euler(0f, 0f, -28f);
-                PrototypeArt.Block("Guardian Horn R", root.transform, new Vector2(0.62f, 1.52f), new Vector2(0.38f, 0.85f), new Color(0.8f, 0.76f, 0.53f), 14).transform.localRotation = Quaternion.Euler(0f, 0f, 28f);
-            }
-            return enemy;
-        }
-
-        private void Start()
-        {
-            player = FindFirstObjectByType<PrototypePlayer>();
-            if (IsBoss)
-            {
-                PrototypeGame.Instance.RegisterBoss(this);
-            }
-        }
-
-        private void Update()
-        {
-            if (!alive || player == null || !player.IsAlive)
-            {
-                return;
-            }
-
-            attackTimer -= Time.deltaTime;
-            contactTimer -= Time.deltaTime;
-            Vector2 toPlayer = player.transform.position - transform.position;
-
-            if (flying)
-            {
-                Vector2 desired = (Vector2)player.transform.position + new Vector2(-Mathf.Sign(toPlayer.x) * 3.5f, 2.4f + Mathf.Sin(Time.time * 2.5f));
-                transform.position = Vector2.MoveTowards(transform.position, desired, 2.6f * Time.deltaTime);
-                if (toPlayer.magnitude < 10f && attackTimer <= 0f)
-                {
-                    ShootAtPlayer(13f, 11f, 0f);
-                    attackTimer = 1.75f;
-                }
-                return;
-            }
-
-            if (kind == EnemyKind.BrambleRunner)
-            {
-                if (Mathf.Abs(toPlayer.x) < 10f)
-                {
-                    body.linearVelocity = new Vector2(Mathf.Sign(toPlayer.x) * 3.3f, body.linearVelocity.y);
-                }
-            }
-            else if (kind == EnemyKind.SporeShooter)
-            {
-                if (Mathf.Abs(toPlayer.x) < 11f && attackTimer <= 0f)
-                {
-                    ShootAtPlayer(15f, 10f, 3f);
-                    attackTimer = 1.55f;
-                }
-                body.linearVelocity = new Vector2(0f, body.linearVelocity.y);
-            }
-            else if (kind == EnemyKind.ForestGuardian)
-            {
-                UpdateBoss(toPlayer);
-            }
-        }
-
-        private void UpdateBoss(Vector2 toPlayer)
-        {
-            if (Mathf.Abs(toPlayer.x) > 14f)
-            {
-                body.linearVelocity = new Vector2(0f, body.linearVelocity.y);
-                return;
-            }
-
-            if (attackTimer <= 0f)
-            {
-                int pattern = Random.Range(0, 3);
-                if (pattern == 0)
-                {
-                    for (int i = -2; i <= 2; i++)
-                    {
-                        ShootAtPlayer(18f, 11f, i * 10f);
-                    }
-                    attackTimer = 2.1f;
-                }
-                else if (pattern == 1)
-                {
-                    body.linearVelocity = new Vector2(Mathf.Sign(toPlayer.x) * 9f, 8f);
-                    attackTimer = 1.5f;
                 }
                 else
                 {
-                    for (int i = -1; i <= 1; i++)
-                    {
-                        Vector2 direction = Quaternion.Euler(0f, 0f, i * 18f) * Vector2.up;
-                        PrototypeProjectile.Create(transform.position, direction, 8f, 16f, false, new Color(0.42f, 0.95f, 0.4f));
-                    }
-                    attackTimer = 1.8f;
+                    if(enemy!=null)continue;
+                    if(player!=null){PrototypeGame.Instance.QueueDamage(player,damage,velocity.normalized,owner,owner==null?TrapId:"",attackId);PrototypeGame.Instance.ImportedEffects.Play("impact",hit.point,.2f,.6f);Destroy(gameObject);return;}
                 }
+                if(c.isTrigger||c.GetComponent<PrototypeBulletPass>()!=null)continue;
+                PrototypeGame.Instance.Effects.Burst(hit.point,new Color(.85f,.76f,.5f),3);Destroy(gameObject);return;
             }
-            else if (Mathf.Abs(body.linearVelocity.x) < 1f)
-            {
-                body.linearVelocity = new Vector2(Mathf.Sign(toPlayer.x) * 1.7f, body.linearVelocity.y);
-            }
+            transform.position+=(Vector3)(velocity.normalized*distance);remaining-=distance;if(remaining<=0)Destroy(gameObject);
         }
-
-        private void ShootAtPlayer(float damage, float speed, float spread)
+    }
+    public enum EnemyKind { BrambleRunner, SporeShooter, LanternMoth, ForestGuardian }
+    public sealed class PrototypeEnemy : MonoBehaviour, IDamageable
+    {
+        public EnemyKind Kind {get;private set;}
+        public bool IsAlive {get;private set;}=true;
+        public bool IsBoss=>Kind==EnemyKind.ForestGuardian;
+        public float HealthNormalized=>Mathf.Max(0,health)/maxHealth;
+        public string GalleryId=>"gallery.enemy."+Kind;
+        public int Room; public int AttackId{get;private set;}static int nextAttackId;
+        public bool Activated;
+        Rigidbody2D body;CapsuleCollider2D hitbox;SpriteRenderer sprite,weak;float health,maxHealth,cooldown=.8f,windup=-1,flash;int pattern;Color baseColor;Vector2 spawn,attackDirection;
+        PrototypeGame G=>PrototypeGame.Instance;
+        public static PrototypeEnemy Create(EnemyKind kind,Vector2 p,int room=0)
         {
-            Vector2 direction = ((Vector2)player.transform.position + Vector2.up * 0.25f - (Vector2)transform.position).normalized;
-            direction = Quaternion.Euler(0f, 0f, spread) * direction;
-            PrototypeProjectile.Create(transform.position, direction, speed, damage, false, new Color(0.84f, 0.34f, 0.86f));
+            Color color=kind==EnemyKind.BrambleRunner?new Color(.64f,.3f,.24f):kind==EnemyKind.SporeShooter?new Color(.46f,.34f,.61f):kind==EnemyKind.LanternMoth?new Color(.86f,.62f,.27f):new Color(.25f,.49f,.37f);
+            Vector2 size=kind==EnemyKind.ForestGuardian?new Vector2(2.5f,3.3f):kind==EnemyKind.LanternMoth?new Vector2(1.1f,.65f):new Vector2(.95f,1.2f);
+            var root=new GameObject(kind.ToString());root.transform.position=p;
+            var e=root.AddComponent<PrototypeEnemy>();e.Kind=kind;e.Room=room;e.spawn=p;e.baseColor=color;
+            e.sprite=PrototypeArt.Dot("Body",root.transform,Vector2.zero,size,color,15).GetComponent<SpriteRenderer>();
+            e.hitbox=root.AddComponent<CapsuleCollider2D>();e.hitbox.size=size;
+            e.body=root.AddComponent<Rigidbody2D>();e.body.freezeRotation=true;e.body.gravityScale=kind==EnemyKind.LanternMoth?0:2;
+            e.body.collisionDetectionMode=CollisionDetectionMode2D.Continuous;
+            e.health=e.maxHealth=kind==EnemyKind.ForestGuardian?640:kind==EnemyKind.SporeShooter?75:kind==EnemyKind.LanternMoth?42:60;
+            Vector2 weakPos=kind==EnemyKind.ForestGuardian?new Vector2(0,.7f):new Vector2(0,size.y*.28f);
+            e.weak=PrototypeArt.Dot("Visible Weak Point",root.transform,weakPos,Vector2.one*(e.IsBoss?.55f:.22f),new Color(1,.8f,.42f),18).GetComponent<SpriteRenderer>();
+            if(kind==EnemyKind.LanternMoth)foreach(float x in new[]{-.6f,.6f})PrototypeArt.Dot("Wing",root.transform,new Vector2(x,.12f),new Vector2(.65f,.55f),new Color(.74f,.62f,.43f),14);
+            else foreach(float x in new[]{-.3f,.3f})PrototypeArt.Block("Horn",root.transform,new Vector2(x*(e.IsBoss?2.5f:1),size.y*.5f),new Vector2(.2f,e.IsBoss?.8f:.35f),new Color(.79f,.74f,.55f),14).transform.localRotation=Quaternion.Euler(0,0,x*80);
+            if(e.IsBoss)GStatic().RegisterBoss(e);if(GStatic().Player!=null)Physics2D.IgnoreCollision(e.hitbox,GStatic().Player.GetComponent<Collider2D>());return e;
         }
-
-        private void OnCollisionStay2D(Collision2D collision)
+        static PrototypeGame GStatic()=>PrototypeGame.Instance;
+        void Update()
         {
-            PrototypePlayer hitPlayer = collision.collider.GetComponent<PrototypePlayer>();
-            if (hitPlayer == null || contactTimer > 0f)
+            if(!IsAlive||G.Player==null)return;
+            flash=Mathf.MoveTowards(flash,0,Time.deltaTime*8);sprite.color=Color.Lerp(baseColor,Color.white,flash);
+            if(G.Mode!=GameMode.Playing&&G.Mode!=GameMode.WeaponWheel)return;
+            var p=G.Player;Vector2 delta=p.transform.position-transform.position;
+            float screenWidth=Camera.main.orthographicSize*2*Camera.main.aspect;
+            if(!Activated&&Mathf.Abs(delta.x)<screenWidth*.5f+.5f)Activated=true;
+            if(!Activated)return;
+            if(IsBoss&&!G.BossArena)return;
+            cooldown-=Time.deltaTime;
+            if(windup>=0)
             {
+                windup-=Time.deltaTime;sprite.color=Color.Lerp(baseColor,new Color(1,.5f,.24f),.6f+Mathf.Sin(Time.time*24)*.2f);
+                body.linearVelocity=new Vector2(0,body.linearVelocity.y);
+                if(windup<=0){Attack(attackDirection);windup=-1;cooldown=IsBoss?1.5f:Kind==EnemyKind.BrambleRunner?1.1f:1.8f;}
                 return;
             }
-
-            float amount = IsBoss ? 24f : kind == EnemyKind.BrambleRunner ? 16f : 10f;
-            hitPlayer.TakeDamage(amount, (hitPlayer.transform.position - transform.position).normalized);
-            contactTimer = 0.75f;
+            float distance=delta.magnitude;bool inRange=Kind==EnemyKind.BrambleRunner?distance<1.5f:distance<12;
+            if(cooldown<=0&&inRange&&G.Follow.Visible(transform.position,.5f)){attackDirection=delta.normalized;windup=IsBoss?.85f:.5f;G.Audio.Play("warn",.35f);if(Kind!=EnemyKind.BrambleRunner)G.ImportedEffects.Play("cast",transform.position,IsBoss?.22f:.12f,.45f);return;}
+            if(Kind==EnemyKind.LanternMoth)
+            {
+                Vector2 desired=(Vector2)p.transform.position+new Vector2(-Mathf.Sign(delta.x)*4,2.6f+Mathf.Sin(Time.time*1.7f)*.4f);
+                body.linearVelocity=(desired-(Vector2)transform.position).normalized*2.2f;return;
+            }
+            float direction=Mathf.Sign(delta.x);float speed=Kind==EnemyKind.BrambleRunner?2.65f:Kind==EnemyKind.SporeShooter?1.1f:1.2f;
+            if((Kind==EnemyKind.SporeShooter&&Mathf.Abs(delta.x)<7)||Mathf.Abs(delta.x)<1.2f)speed=0;
+            bool floor=false;
+            foreach(var h in Physics2D.RaycastAll((Vector2)transform.position+new Vector2(direction*(hitbox.size.x*.5f+.18f),-.1f),Vector2.down,hitbox.size.y*.5f+.55f))if(!h.collider.isTrigger&&h.collider.GetComponentInParent<PrototypeEnemy>()==null&&h.collider.GetComponent<PrototypePlayer>()==null){floor=true;break;}
+            body.linearVelocity=new Vector2(floor?direction*speed:0,body.linearVelocity.y);
         }
-
-        private void OnTriggerStay2D(Collider2D other)
+        void Attack(Vector2 delta)
         {
-            if (!flying || contactTimer > 0f)
+            AttackId=++nextAttackId;
+            if(Kind==EnemyKind.BrambleRunner)
+            {if(Vector2.Distance(G.Player.transform.position,transform.position)<1.75f&&Vector2.Dot((G.Player.transform.position-transform.position).normalized,delta)>.2f)G.QueueDamage(G.Player,24,delta.normalized,this,"",AttackId);G.Effects.Burst((Vector2)transform.position+delta.normalized*.7f,new Color(.95f,.5f,.3f),5);return;}
+            Vector2 direction=delta.normalized;
+            if(IsBoss)
             {
-                return;
+                pattern=(pattern+1)%3;
+                if(pattern==0){for(int i=-2;i<=2;i++)Fire(Quaternion.Euler(0,0,i*13)*direction,10,22);}
+                else if(pattern==1){Fire(new Vector2(Mathf.Sign(delta.x),0),12,26);Fire(new Vector2(Mathf.Sign(delta.x),.3f),10,22);}
+                else {Fire(direction,14,28);Fire(Quaternion.Euler(0,0,22)*direction,10,18);Fire(Quaternion.Euler(0,0,-22)*direction,10,18);}
+                G.ImportedEffects.Play("boss",(Vector2)transform.position+Vector2.down*1.5f,.22f,1);G.Follow.Kick(.1f);
             }
-            PrototypePlayer hitPlayer = other.GetComponent<PrototypePlayer>();
-            if (hitPlayer != null)
-            {
-                hitPlayer.TakeDamage(12f, (hitPlayer.transform.position - transform.position).normalized);
-                contactTimer = 0.8f;
-            }
+            else {Fire(direction,Kind==EnemyKind.LanternMoth?7:8,Kind==EnemyKind.LanternMoth?15:20);if(Kind==EnemyKind.SporeShooter&&++pattern%3==0)PrototypeStageHazard.Create((Vector2)transform.position+direction*2,StageHazardKind.Mist,this);}
         }
-
-        public void TakeDamage(float amount, Vector2 hitDirection)
+        void Fire(Vector2 d,float speed,float damage){PrototypeProjectile.Create(transform.position,d,speed,damage,false,new Color(.94f,.48f,.57f),0,this,28);G.Audio.Play("enemy",.5f);}
+        public bool IsWeakPoint(Vector2 hit)=>IsBoss?Vector2.Distance(hit,weak.transform.position)<.55f:hit.y>transform.position.y+hitbox.size.y*.18f;
+        public void TakeDamage(float amount,Vector2 d)=>TakeHit(amount,d,transform.position,false);
+        public void TakeHit(float amount,Vector2 d,Vector2 position,bool critical)
         {
-            if (!alive)
-            {
-                return;
-            }
-
-            health -= amount;
-            if (spriteRenderer != null)
-            {
-                spriteRenderer.color = Color.Lerp(spriteRenderer.color, Color.white, 0.4f);
-            }
-            if (!flying && body != null)
-            {
-                body.AddForce(hitDirection.normalized * 1.4f, ForceMode2D.Impulse);
-            }
-            if (health <= 0f)
-            {
-                Die();
-            }
-        }
-
-        private void Die()
-        {
-            alive = false;
-            if (IsBoss)
-            {
-                PrototypeGame.Instance.BossDefeated();
-            }
-            else if (Random.value < 0.55f)
-            {
-                PrototypePickup.CreateSupply(transform.position, Random.value < 0.38f);
-            }
+            if(!IsAlive)return;Activated=true;health-=amount;flash=1;G.ImportedEffects.Play(critical?"critical":"hit",position,critical?.3f:.22f,.35f,critical?new Color(1,.82f,.4f):baseColor);G.HitMarker=.13f;G.Audio.Play(critical?"critical":"hit",.55f);if(critical)G.Critical(position);
+            if(health>0)return;
+            IsAlive=false;PrototypeProjectile.CancelOwner(this);PrototypeStageHazard.CancelOwner(this);body.linearVelocity=Vector2.zero;body.simulated=false;hitbox.enabled=false;G.Kills++;G.Effects.Corpse(transform.position,baseColor,IsBoss?2:1);G.Audio.Play("kill");
+            if(IsBoss)G.BossDefeated();else PrototypePickup.CreateAmmo(PrototypePickup.SafeDropPosition(transform.position),Kind==EnemyKind.SporeShooter?1:0,Kind==EnemyKind.SporeShooter?8:18);
             Destroy(gameObject);
         }
     }
-
-    public sealed class PrototypePickup : MonoBehaviour
+    public sealed class PrototypePickup : PrototypeInteraction
     {
-        private int weaponIndex = -1;
-        private bool healing;
-
-        public static PrototypePickup CreateWeapon(Vector2 position, int index, Color color)
+        public new static readonly List<PrototypePickup> All=new List<PrototypePickup>();
+        public int WeaponIndex=-1;public bool Weapon,Healing;public int Amount,Model=1;Vector2 origin;GameObject presentation;Color itemColor;
+        public override int Priority=>Weapon?2:Healing?4:3;
+        public override string DisplayName=>Healing?"회복약 +"+Amount:Weapon?PrototypeCatalog.Names[WeaponIndex]+" Mk."+Model:PrototypeCatalog.Names[WeaponIndex]+" 탄약 +"+Amount;
+        public override bool Useful(PrototypePlayer p)=>Healing?p.Health<100:Weapon&&!PrototypeSave.Data.acquiredModels.Contains(PrototypeCatalog.ModelId(WeaponIndex,Model))||p.Ammunition[WeaponIndex]<p.Definitions[WeaponIndex].maxAmmo;
+        public override void Use(PrototypePlayer p)=>Collect(p);
+        public static PrototypePickup CreateWeapon(Vector2 p,int i,Color c,int model=1){bool collected=PrototypeSave.Data.acquiredModels.Contains(PrototypeCatalog.ModelId(i,model));var item=Create(p,i,PrototypeCatalog.Magazines[i],!collected,false,c);item.Model=model;return item;}        public static PrototypePickup CreateAmmo(Vector2 p,int i,int n)=>Create(p,i,n,false,false,i==0?new Color(.94f,.79f,.39f):new Color(.89f,.47f,.3f));
+        public static PrototypePickup CreateSupply(Vector2 p,bool healing)=>healing?Create(p,-1,25,false,true,new Color(.91f,.37f,.38f)):CreateAmmo(p,0,36);
+        static PrototypePickup Create(Vector2 p,int i,int n,bool weapon,bool heal,Color c)
         {
-            GameObject root = PrototypeArt.Block("Weapon Pickup " + index, null, position, new Vector2(0.9f, 0.28f), color, 12);
-            root.transform.rotation = Quaternion.Euler(0f, 0f, -12f);
-            CircleCollider2D collider = root.AddComponent<CircleCollider2D>();
-            collider.isTrigger = true;
-            collider.radius = 1.2f;
-            PrototypePickup pickup = root.AddComponent<PrototypePickup>();
-            pickup.weaponIndex = index;
-            return pickup;
+            var root=new GameObject(heal?"Healing Potion":weapon?"Weapon Pickup":"Ammunition");root.transform.position=p;
+            var item=root.AddComponent<PrototypePickup>();item.WeaponIndex=i;item.Amount=n;item.Weapon=weapon;item.Healing=heal;item.origin=p;All.Add(item);
+            item.itemColor=c;item.RefreshPresentation();
+            return item;
         }
-
-        public static PrototypePickup CreateSupply(Vector2 position, bool healing)
+        void RefreshPresentation()
         {
-            Color color = healing ? new Color(0.95f, 0.25f, 0.28f) : new Color(0.28f, 0.8f, 0.96f);
-            GameObject root = PrototypeArt.Dot(healing ? "Health Fruit" : "Ammo Seed", null, position + Vector2.up * 0.45f, new Vector2(0.42f, 0.42f), color, 13);
-            CircleCollider2D collider = root.AddComponent<CircleCollider2D>();
-            collider.isTrigger = true;
-            PrototypePickup pickup = root.AddComponent<PrototypePickup>();
-            pickup.healing = healing;
-            return pickup;
+            if(presentation!=null){presentation.SetActive(false);Destroy(presentation);}
+            presentation=new GameObject("Pickup appearance");presentation.transform.SetParent(transform,false);var t=presentation.transform;
+            PrototypeArt.Dot("Glow",t,Vector2.zero,Vector2.one*(Weapon?1.2f:.7f),new Color(itemColor.r,itemColor.g,itemColor.b,.13f),10);
+            bool imported=PrototypeImportedArt.Pickup(t,Healing,Weapon,WeaponIndex);
+            if(!imported)PrototypeArt.Block("Item",t,Vector2.zero,Weapon?new Vector2(.9f,.21f):new Vector2(.4f,.4f),itemColor,12);
+            if(Healing&&!imported){PrototypeArt.Block("Cross",t,Vector2.zero,new Vector2(.08f,.26f),Color.white,13);PrototypeArt.Block("Cross",t,Vector2.zero,new Vector2(.26f,.08f),Color.white,13);}
         }
-
-        private void Update()
+        void Update(){transform.position=origin+Vector2.up*(Mathf.Sin(Time.time*2.5f+origin.x)*.1f);}
+        void OnDestroy(){All.Remove(this);}
+        public static Vector2 SafeDropPosition(Vector2 p)
         {
-            transform.Rotate(0f, 0f, 45f * Time.deltaTime);
-        }
-
-        private void OnTriggerEnter2D(Collider2D other)
+            foreach(float offset in new[]{0f,.65f,-.65f,1.3f,-1.3f,2f,-2f})
+            {
+                Vector2 candidate=p+new Vector2(offset,1);RaycastHit2D? floor=null;foreach(var h in Physics2D.RaycastAll(candidate,Vector2.down,30))if(PrototypeCombat.IsWall(h.collider)){floor=h;break;}
+                if(!floor.HasValue)continue;candidate=new Vector2(candidate.x,floor.Value.point.y+.65f);bool safe=true;
+                foreach(var c in Physics2D.OverlapCircleAll(candidate,.5f))if(c.GetComponent<PrototypeHazard>()!=null||c.GetComponent<PrototypeStageHazard>()!=null)safe=false;
+                foreach(var item in All)if(item!=null&&Vector2.Distance(candidate,item.origin)<.55f)safe=false;
+                if(safe)return candidate;
+            }
+            return p;
+        }        public void Collect(PrototypePlayer p)
         {
-            PrototypePlayer player = other.GetComponent<PrototypePlayer>();
-            if (player == null)
+            if(!gameObject.activeInHierarchy)return;
+            bool registered=false;
+            if(Weapon&&PrototypeSave.Data.models[WeaponIndex]>=Model)
             {
-                return;
+                // Record the model once, then let ordinary supply collection retain every unused round.
+                registered=p.UnlockWeapon(WeaponIndex,Model,0);Weapon=false;gameObject.name="Ammunition";RefreshPresentation();
             }
-
-            if (weaponIndex >= 0)
-            {
-                player.UnlockWeapon(weaponIndex);
-            }
-            else if (healing)
-            {
-                player.Heal(28f);
-                PrototypeGame.Instance.ShowMessage("Forest fruit  +28 health", 1.3f);
-            }
-            else
-            {
-                int index = player.ActiveWeapon;
-                player.AddAmmo(index, Mathf.Max(8, player.Definitions[index].startingAmmo / 3));
-                PrototypeGame.Instance.ShowMessage(player.Definitions[index].shortName + " ammunition", 1.3f);
-            }
-            Destroy(gameObject);
+            int accepted=Healing?Mathf.Min(Amount,Mathf.CeilToInt(100-p.Health)):0;bool success=Healing?p.Heal(accepted):Weapon?p.UnlockWeapon(WeaponIndex,Model):(accepted=p.AcceptAmmo(WeaponIndex,Amount))>0;
+            success|=registered;
+            if(!success){PrototypeGame.Instance.ShowMessage("가득 참",1);return;}
+            if(!Healing)PrototypeGame.Instance.ImportedEffects.Play("reward",transform.position,Weapon?.32f:.18f,.8f);PrototypeGame.Instance.Learn("pickup");PrototypeGame.Instance.Audio.Play("pickup");if(!Weapon){Amount-=accepted;if(Amount>0)return;}gameObject.SetActive(false);Destroy(gameObject);
         }
     }
-
-    public sealed class PrototypeCheckpoint : MonoBehaviour
+    public sealed class PrototypeCheckpoint : PrototypeInteraction
     {
-        private bool activated;
-        private SpriteRenderer glowRenderer;
-
-        public static PrototypeCheckpoint Create(Vector2 position)
+        bool activated;string id;int ordinal;SpriteRenderer glow; public override int Priority=>1;public override string DisplayName=>"등불 · 체력 회복";public override void Use(PrototypePlayer p){activated=true;glow.color=new Color(.4f,1,.8f,.4f);p.ActivateCheckpoint(new Vector2(transform.position.x,.78f),id,ordinal);}
+        public static PrototypeCheckpoint Create(Vector2 p,int order=1)
         {
-            GameObject root = PrototypeArt.Block("Checkpoint Lantern", null, position, new Vector2(0.34f, 2.5f), new Color(0.3f, 0.23f, 0.16f), 5);
-            BoxCollider2D collider = root.AddComponent<BoxCollider2D>();
-            collider.isTrigger = true;
-            collider.size = new Vector2(3f, 1.2f);
-            PrototypeCheckpoint checkpoint = root.AddComponent<PrototypeCheckpoint>();
-            GameObject glow = PrototypeArt.Dot("Lantern Glow", root.transform, Vector2.up * 0.72f, new Vector2(0.55f, 0.55f), new Color(0.96f, 0.52f, 0.12f), 6);
-            checkpoint.glowRenderer = glow.GetComponent<SpriteRenderer>();
-            return checkpoint;
+            var root=new GameObject("Checkpoint Lantern");root.transform.position=p;var cp=root.AddComponent<PrototypeCheckpoint>();cp.ordinal=order;cp.id="checkpoint.prototype."+order;
+            var col=root.AddComponent<BoxCollider2D>();col.isTrigger=true;col.size=new Vector2(1.4f,3);
+            PrototypeArt.Block("Post",root.transform,Vector2.zero,new Vector2(.13f,2.5f),new Color(.4f,.29f,.2f),5);
+            cp.glow=PrototypeScenery.Halo(root.transform,Vector2.up*.9f,Vector2.one*2.4f,new Color(.96f,.65f,.3f,.28f),6).GetComponent<SpriteRenderer>();
+            PrototypeArt.Block("Lantern roof",root.transform,new Vector2(0,1.17f),new Vector2(.5f,.08f),new Color(.25f,.25f,.2f),8);
+            PrototypeArt.Block("Lantern base",root.transform,new Vector2(0,.65f),new Vector2(.44f,.08f),new Color(.25f,.25f,.2f),8);
+            foreach(float side in new[]{-.17f,.17f})PrototypeArt.Block("Lantern frame",root.transform,new Vector2(side,.9f),new Vector2(.045f,.5f),new Color(.35f,.3f,.2f),8);
+            PrototypeArt.Block("Lantern",root.transform,Vector2.up*.9f,new Vector2(.35f,.43f),new Color(.97f,.75f,.38f),7);
+            PrototypeImportedEffects.Attach("fire",root.transform,new Vector3(0,.73f,0),.1f,null,null,8);
+            cp.activated=PrototypeSave.Data.checkpoint.valid&&PrototypeSave.Data.checkpoint.id==cp.id;if(cp.activated)cp.glow.color=new Color(.4f,1,.8f,.4f);return cp;
         }
 
-        private void OnTriggerEnter2D(Collider2D other)
-        {
-            if (activated)
-            {
-                return;
-            }
-            PrototypePlayer player = other.GetComponent<PrototypePlayer>();
-            if (player == null)
-            {
-                return;
-            }
-            activated = true;
-            glowRenderer.color = new Color(0.45f, 1f, 0.72f);
-            player.ActivateCheckpoint((Vector2)transform.position + new Vector2(0f, 1.4f));
-        }
     }
-
     public sealed class PrototypeHazard : MonoBehaviour
     {
-        private float damage;
-        private float cooldown;
-
-        public static PrototypeHazard CreateSpikes(Vector2 position, Vector2 size, float damage)
+        public static PrototypeHazard CreateSpikes(Vector2 p,Vector2 size,float ignored)
         {
-            GameObject root = PrototypeArt.Block("Thorn Trap", null, position, size, new Color(0.56f, 0.16f, 0.22f), 8);
-            BoxCollider2D collider = root.AddComponent<BoxCollider2D>();
-            collider.isTrigger = true;
-            PrototypeHazard hazard = root.AddComponent<PrototypeHazard>();
-            hazard.damage = damage;
-            return hazard;
-        }
-
-        private void Update()
-        {
-            cooldown -= Time.deltaTime;
-        }
-
-        private void OnTriggerStay2D(Collider2D other)
-        {
-            if (cooldown > 0f)
+            var root=PrototypeArt.Block("Thorn Trap",null,p,size,new Color(.56f,.24f,.25f),8);var c=root.AddComponent<BoxCollider2D>();c.isTrigger=true;var h=root.AddComponent<PrototypeHazard>();
+            var model=PrototypeImportedArt.Model("spikes",null,p,size,new Color(.88f,.6f,.4f),9);
+            if(model!=null)
             {
-                return;
+                var bounds=model.GetComponent<MeshFilter>().sharedMesh.bounds;
+                model.transform.localScale=new Vector3(size.x/bounds.size.x,.5f/bounds.size.y,.45f/Mathf.Max(.001f,bounds.size.z));
+                model.transform.position=p+Vector2.up*.11f;model.transform.SetParent(root.transform,true);root.GetComponent<SpriteRenderer>().enabled=false;
             }
-            PrototypePlayer player = other.GetComponent<PrototypePlayer>();
-            if (player != null)
-            {
-                player.TakeDamage(damage, Vector2.up);
-                cooldown = 0.8f;
-            }
+            else for(float x=-size.x*.5f;x<size.x*.5f;x+=.4f)PrototypeArt.Block("Visible Thorn",null,p+new Vector2(x,.14f),new Vector2(.28f,.28f),new Color(.95f,.69f,.42f),9).transform.rotation=Quaternion.Euler(0,0,45);
+            foreach(float x in new[]{-size.x*.5f-.65f,size.x*.5f+.65f}){PrototypeArt.Block("Danger Stake",null,p+new Vector2(x,.3f),new Vector2(.09f,.9f),new Color(.62f,.42f,.26f),6);PrototypeArt.Block("Warning",null,p+new Vector2(x,.7f),new Vector2(.45f,.35f),new Color(.95f,.49f,.27f),7);}
+            return h;
         }
+        void OnTriggerEnter2D(Collider2D other){if(other.GetComponent<PrototypePlayer>()!=null)PrototypeGame.Instance.BeginDefeat("gallery.trap.thorns");}
     }
-
-    public sealed class PrototypeCameraFollow : MonoBehaviour
+    public sealed class PrototypeCameraFollow:MonoBehaviour
     {
-        private Transform target;
-        private Vector3 velocity;
-
-        public void SetTarget(Transform value)
+        public const float GameplaySize=3;
+        Transform target;Vector3 velocity,basePosition;Vector2 look;float shake;
+        public void SetPreviewPosition(Vector3 position){basePosition=position;transform.position=position;velocity=Vector3.zero;look=Vector2.zero;shake=0;}
+        public void SetTarget(Transform t){target=t;look=Vector2.zero;var g=PrototypeGame.Instance;float size=GetComponent<Camera>().orthographicSize;float half=size*16f/9;float x=g.AreaBounds.width<half*2?g.AreaBounds.center.x:Mathf.Clamp(t.position.x,g.AreaBounds.xMin+half,g.AreaBounds.xMax-half);basePosition=new Vector3(x,Mathf.Max(size*.5f,t.position.y+size*.12f),-10);transform.position=basePosition;velocity=Vector3.zero;}
+        public Vector3 UnshakenScreenToWorld(Vector2 p){var c=GetComponent<Camera>();return c.ScreenToWorldPoint(p)+(basePosition-transform.position);}
+        public bool Visible(Vector3 p,float margin=0){var c=GetComponent<Camera>();return Mathf.Abs(p.x-basePosition.x)<c.orthographicSize*c.aspect-margin&&Mathf.Abs(p.y-basePosition.y)<c.orthographicSize-margin;}
+        public void Kick(float amount){shake=Mathf.Min(.3f,shake+amount*PrototypeSave.Settings.shake);}
+        void LateUpdate()
         {
-            target = value;
-        }
-
-        private void LateUpdate()
-        {
-            if (target == null)
-            {
-                return;
-            }
-            float targetX = Mathf.Clamp(target.position.x + 2f, 0f, 146f);
-            float targetY = Mathf.Clamp(target.position.y + 1.2f, 2.5f, 8f);
-            Vector3 desired = new Vector3(targetX, targetY, -10f);
-            transform.position = Vector3.SmoothDamp(transform.position, desired, ref velocity, 0.22f);
+            var c=GetComponent<Camera>();float aspect=Screen.width/(float)Screen.height;const float targetAspect=16f/9;
+            c.rect=aspect>targetAspect?new Rect((1-targetAspect/aspect)*.5f,0,targetAspect/aspect,1):new Rect(0,(1-aspect/targetAspect)*.5f,1,aspect/targetAspect);c.aspect=targetAspect;
+            if(target==null)return;var g=PrototypeGame.Instance;
+            float size=c.orthographicSize;
+            if(g.Mode==GameMode.Playing&&Mouse.current!=null){Vector2 n=(Mouse.current.position.ReadValue()-c.pixelRect.position)/c.pixelRect.size-Vector2.one*.5f;look=Vector2.Lerp(look,new Vector2(Mathf.Clamp(n.x,-.5f,.5f)*size*1.42f,Mathf.Clamp(n.y,-.5f,.5f)*size*.22f),1-Mathf.Exp(-Time.deltaTime/.18f));}
+            float half=size*targetAspect;float min=g.BossArena?138+half:g.AreaBounds.xMin+half,max=g.BossArena?162-half:g.AreaBounds.xMax-half;
+            if(g.RoomLocked){min=42+half;max=65-half;}if(min>max)min=max=(min+max)*.5f;
+            float minY=size*.5f;
+            var desired=new Vector3(Mathf.Clamp(target.position.x+look.x,min,max),Mathf.Clamp(target.position.y+size*.12f+look.y,minY,Mathf.Max(minY,g.AreaBounds.yMax-size)),-10);
+            basePosition=Vector3.SmoothDamp(basePosition,desired,ref velocity,.18f,100,Time.deltaTime);
+            if(g.Mode!=GameMode.Paused&&g.Mode!=GameMode.Settings)shake=Mathf.MoveTowards(shake,0,Time.deltaTime*.65f);
+            transform.position=basePosition+new Vector3(Mathf.Sin(Time.time*83),Mathf.Cos(Time.time*71),0)*shake;
         }
     }
 }

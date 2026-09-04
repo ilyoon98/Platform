@@ -1,0 +1,5 @@
+{
+  "name": "ForestGunPrototype.Editor",
+  "references": ["ForestGunPrototype", "Unity.InputSystem"],
+  "includePlatforms": ["Editor"]
+}

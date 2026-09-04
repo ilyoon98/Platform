@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 622c0c8d4da8ade4bb644542e730974d, type: 3}
+  m_Name: ForestCourierTheme
+  m_EditorClassIdentifier: ForestGunPrototype::ForestGunPrototype.PrototypeTheme
+  crest: {fileID: 2800000, guid: 05205ab3ef093d44ea14c294def5d47f, type: 3}
+  medallion: {fileID: 2800000, guid: 11b712ae2716487429cfdeb03f86a3ad, type: 3}
+  slot: {fileID: 2800000, guid: 70c500e3f9a702743946d084c36b42c6, type: 3}
+  parchment: {fileID: 2800000, guid: 35957784b43caae498adf76ff6d59715, type: 3}
+  displayFont: {fileID: 12800000, guid: dab90a45cedf47b4291bd9816c597551, type: 3}

@@ -1,0 +1,327 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8137ada472fb384da1c33d8d217d354, type: 3}
+  m_Name: ForestCourierRigV09
+  m_EditorClassIdentifier: ForestGunPrototype::ForestGunPrototype.PrototypeCourierRigArt
+  items:
+  - id: idle_01
+    file: Bodies/idle/idle_01.png
+    sprite: {fileID: 21300000, guid: 4a611f5311b8bd444a5370c9a001e73f, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 304}
+    - id: shoulderNear
+      point: {x: 247, y: 193}
+    - id: shoulderFar
+      point: {x: 314, y: 197}
+  - id: idle_02
+    file: Bodies/idle/idle_02.png
+    sprite: {fileID: 21300000, guid: 1bfb76e7fb938cc40b2dbf448ad8f2de, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 302}
+    - id: shoulderNear
+      point: {x: 247, y: 191}
+    - id: shoulderFar
+      point: {x: 314, y: 195}
+  - id: idle_03
+    file: Bodies/idle/idle_03.png
+    sprite: {fileID: 21300000, guid: 4327b474857ba4a4984352ef683ddc0f, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 300}
+    - id: shoulderNear
+      point: {x: 247, y: 189}
+    - id: shoulderFar
+      point: {x: 314, y: 193}
+  - id: idle_04
+    file: Bodies/idle/idle_04.png
+    sprite: {fileID: 21300000, guid: abc2ee715bcc8484ba2114a1ef033447, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 304}
+    - id: shoulderNear
+      point: {x: 247, y: 193}
+    - id: shoulderFar
+      point: {x: 314, y: 197}
+  - id: run_01
+    file: Bodies/run/run_01.png
+    sprite: {fileID: 21300000, guid: 73cc6bc47a767a74c9e578b239133ada, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 304}
+    - id: shoulderNear
+      point: {x: 260.4, y: 207.4}
+    - id: shoulderFar
+      point: {x: 317.44, y: 221.2}
+  - id: run_02
+    file: Bodies/run/run_02.png
+    sprite: {fileID: 21300000, guid: 66d54837aadd1694e8890ca463e94908, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 308.6}
+    - id: shoulderNear
+      point: {x: 258.56, y: 212}
+    - id: shoulderFar
+      point: {x: 315.6, y: 224.88}
+  - id: run_03
+    file: Bodies/run/run_03.png
+    sprite: {fileID: 21300000, guid: 88fec122063c65e40a0124a6f698ba0f, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 310.44}
+    - id: shoulderNear
+      point: {x: 253.96, y: 212}
+    - id: shoulderFar
+      point: {x: 312.84, y: 220.28}
+  - id: run_04
+    file: Bodies/run/run_04.png
+    sprite: {fileID: 21300000, guid: 8c916b716cad68b49b3d2b590c8c5f76, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 301.24}
+    - id: shoulderNear
+      point: {x: 263.16, y: 208.32}
+    - id: shoulderFar
+      point: {x: 315.6, y: 217.52}
+  - id: run_05
+    file: Bodies/run/run_05.png
+    sprite: {fileID: 21300000, guid: c255e40817933db4182d902dbd85d322, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 306.76}
+    - id: shoulderNear
+      point: {x: 260.4, y: 203.72}
+    - id: shoulderFar
+      point: {x: 317.44, y: 217.52}
+  - id: run_06
+    file: Bodies/run/run_06.png
+    sprite: {fileID: 21300000, guid: 3e49a6221c841154094fb9836d59ebbe, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 316.88}
+    - id: shoulderNear
+      point: {x: 258.56, y: 208.32}
+    - id: shoulderFar
+      point: {x: 316.52, y: 223.04}
+  - id: run_07
+    file: Bodies/run/run_07.png
+    sprite: {fileID: 21300000, guid: 13cf5def4badcd64fba7a139f234dae1, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 306.76}
+    - id: shoulderNear
+      point: {x: 255.8, y: 203.72}
+    - id: shoulderFar
+      point: {x: 312.84, y: 214.76}
+  - id: run_08
+    file: Bodies/run/run_08.png
+    sprite: {fileID: 21300000, guid: d880071ed5a93544eac21c6bb1872cdc, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 300.32}
+    - id: shoulderNear
+      point: {x: 263.16, y: 198.2}
+    - id: shoulderFar
+      point: {x: 317.44, y: 209.24}
+  - id: jump_01
+    file: Bodies/jump/jump_01.png
+    sprite: {fileID: 21300000, guid: 299517269271d124ab2734343ea571fa, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 412.28}
+    - id: shoulderNear
+      point: {x: 285.64, y: 324.96}
+    - id: shoulderFar
+      point: {x: 337.56, y: 341.48}
+  - id: jump_02
+    file: Bodies/jump/jump_02.png
+    sprite: {fileID: 21300000, guid: 27e69e88362794c4dab0fd31d2cebf51, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 362.72}
+    - id: shoulderNear
+      point: {x: 285.64, y: 260.06}
+    - id: shoulderFar
+      point: {x: 338.74, y: 269.5}
+  - id: jump_03
+    file: Bodies/jump/jump_03.png
+    sprite: {fileID: 21300000, guid: ca76e119aabd7e841ab2b631f4151be7, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 295.46}
+    - id: shoulderNear
+      point: {x: 267.94, y: 209.32}
+    - id: shoulderFar
+      point: {x: 326.94, y: 215.22}
+  - id: jump_04
+    file: Bodies/jump/jump_04.png
+    sprite: {fileID: 21300000, guid: 54361fbb75602344680bbcea45d61464, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 240}
+    - id: shoulderNear
+      point: {x: 257.32, y: 153.86}
+    - id: shoulderFar
+      point: {x: 331.66, y: 163.3}
+  - id: jump_05
+    file: Bodies/jump/jump_05.png
+    sprite: {fileID: 21300000, guid: 5db00a9ccdb3d7d4aa8063e0f19b45b8, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 300.18}
+    - id: shoulderNear
+      point: {x: 245.52, y: 210.5}
+    - id: shoulderFar
+      point: {x: 316.32, y: 222.3}
+  - id: jump_06
+    file: Bodies/jump/jump_06.png
+    sprite: {fileID: 21300000, guid: 1d52985caf467e3498bfef2c6d8284cd, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 437.06}
+    - id: shoulderNear
+      point: {x: 256.14, y: 366.26}
+    - id: shoulderFar
+      point: {x: 315.14, y: 374.52}
+  - id: upper_near
+    file: Parts/upper_near.png
+    sprite: {fileID: 21300000, guid: 626bdcbf5426a1b40938a80afe7f15fa, type: 3}
+    anchors:
+    - id: shoulder
+      point: {x: 48, y: 24}
+    - id: elbow
+      point: {x: 37.12, y: 94.72}
+  - id: upper_far
+    file: Parts/upper_far.png
+    sprite: {fileID: 21300000, guid: bb0fa7d67483fb3498ad890754beb726, type: 3}
+    anchors:
+    - id: shoulder
+      point: {x: 48, y: 24}
+    - id: elbow
+      point: {x: 40.56, y: 94.99}
+  - id: fore_near
+    file: Parts/fore_near.png
+    sprite: {fileID: 21300000, guid: 01f23d5ccbc89fe46a7d1f33b1a8fd45, type: 3}
+    anchors:
+    - id: elbow
+      point: {x: 48, y: 24}
+    - id: wrist
+      point: {x: 50.79, y: 76.7}
+  - id: fore_far
+    file: Parts/fore_far.png
+    sprite: {fileID: 21300000, guid: 70aabe1c20e332b4d94476de40412fc1, type: 3}
+    anchors:
+    - id: elbow
+      point: {x: 48, y: 24}
+    - id: wrist
+      point: {x: 50.79, y: 76.7}
+  - id: hand_pistol
+    file: Parts/hand_pistol.png
+    sprite: {fileID: 21300000, guid: 3a2459ca3520d274c819539635948c0d, type: 3}
+    anchors:
+    - id: wrist
+      point: {x: 17, y: 32}
+    - id: grip
+      point: {x: 33.6, y: 31.8}
+  - id: hand_support
+    file: Parts/hand_support.png
+    sprite: {fileID: 21300000, guid: fcac19e92d284d8438483fb7cd2f9934, type: 3}
+    anchors:
+    - id: wrist
+      point: {x: 17, y: 32}
+    - id: grip
+      point: {x: 37.8, y: 30.2}
+  - id: hand_melee
+    file: Parts/hand_melee.png
+    sprite: {fileID: 21300000, guid: e191a1096ded55a468e6444e1eb20f56, type: 3}
+    anchors:
+    - id: wrist
+      point: {x: 17, y: 32}
+    - id: grip
+      point: {x: 33.94, y: 32.22}
+  - id: pistol
+    file: Weapons/pistol.png
+    sprite: {fileID: 21300000, guid: 94e458e4b7598b0419846807fb222394, type: 3}
+    anchors:
+    - id: grip
+      point: {x: 111.33, y: 63}
+    - id: supportGrip
+      point: {x: 115.95, y: 64.62}
+    - id: muzzle
+      point: {x: 165.769, y: 48.96}
+  - id: shotgun
+    file: Weapons/shotgun.png
+    sprite: {fileID: 21300000, guid: 38126239605664244a228554cea3811a, type: 3}
+    anchors:
+    - id: grip
+      point: {x: 94.63, y: 61.4}
+    - id: supportGrip
+      point: {x: 158.64, y: 62.2}
+    - id: muzzle
+      point: {x: 213.481, y: 51.4}
+  - id: smg
+    file: Weapons/smg.png
+    sprite: {fileID: 21300000, guid: c93d7af431c4e7b46aa564b9fe94ff21, type: 3}
+    anchors:
+    - id: grip
+      point: {x: 118.47, y: 64.4}
+    - id: supportGrip
+      point: {x: 163.62, y: 56}
+    - id: muzzle
+      point: {x: 191.613, y: 46.9}
+  - id: sniper
+    file: Weapons/sniper.png
+    sprite: {fileID: 21300000, guid: ad04090f43605eb41914b9fc574a8eab, type: 3}
+    anchors:
+    - id: grip
+      point: {x: 88.65, y: 65}
+    - id: supportGrip
+      point: {x: 160.8, y: 64}
+    - id: muzzle
+      point: {x: 219.445, y: 55}
+  clips:
+  - id: idle
+    fps: 6
+    loop: 1
+    origin: {x: 288, y: 539}
+    frames:
+    - idle_01
+    - idle_02
+    - idle_03
+    - idle_04
+  - id: run
+    fps: 12
+    loop: 1
+    origin: {x: 288, y: 483}
+    frames:
+    - run_01
+    - run_02
+    - run_03
+    - run_04
+    - run_05
+    - run_06
+    - run_07
+    - run_08
+  - id: jump
+    fps: 10
+    loop: 0
+    origin: {x: 288, y: 569}
+    frames:
+    - jump_01
+    - jump_02
+    - jump_03
+    - jump_04
+    - jump_05
+    - jump_06
+  partMaterial: {fileID: 2100000, guid: 46ef5224d86957040895adb65d16458a, type: 2}
+  compositeMaterial: {fileID: 2100000, guid: 764252e71628fa246be9f380cc2daea2, type: 2}

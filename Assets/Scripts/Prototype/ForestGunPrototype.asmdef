@@ -2,7 +2,10 @@
   "name": "ForestGunPrototype",
   "rootNamespace": "ForestGunPrototype",
   "references": [
-    "Unity.InputSystem"
+    "Unity.InputSystem",
+    "Unity.ugui",
+    "MPUIKit",
+    "Unity.RenderPipelines.Universal.Runtime"
   ],
   "includePlatforms": [],
   "excludePlatforms": [],

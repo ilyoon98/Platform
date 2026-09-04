@@ -1,0 +1,921 @@
+{
+  "version": "V06",
+  "frameCount": 66,
+  "items": [
+    {
+      "id": "field-pistol",
+      "file": "Field/pistol-pickup-v06.png",
+      "width": 1402,
+      "height": 1122,
+      "mode": "RGB",
+      "transparentPixels": 0,
+      "partialAlphaPixels": 0,
+      "regions": [
+        {
+          "x": 178,
+          "y": 174,
+          "w": 1084,
+          "h": 764,
+          "anchorX": 754.0,
+          "anchorY": 936
+        }
+      ],
+      "detectedFigures": 1
+    },
+    {
+      "id": "field-shotgun",
+      "file": "Field/shotgun-pickup-v06.png",
+      "width": 1659,
+      "height": 948,
+      "mode": "RGB",
+      "transparentPixels": 0,
+      "partialAlphaPixels": 0,
+      "regions": [
+        {
+          "x": 62,
+          "y": 294,
+          "w": 1544,
+          "h": 368,
+          "anchorX": 641.0,
+          "anchorY": 660
+        }
+      ],
+      "detectedFigures": 1
+    },
+    {
+      "id": "field-smg",
+      "file": "Field/smg-pickup-v06.png",
+      "width": 1448,
+      "height": 1086,
+      "mode": "RGB",
+      "transparentPixels": 0,
+      "partialAlphaPixels": 0,
+      "regions": [
+        {
+          "x": 94,
+          "y": 198,
+          "w": 1308,
+          "h": 720,
+          "anchorX": 962.0,
+          "anchorY": 916
+        }
+      ],
+      "detectedFigures": 1
+    },
+    {
+      "id": "field-sniper",
+      "file": "Field/sniper-pickup-v06.png",
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "transparentPixels": 0,
+      "partialAlphaPixels": 0,
+      "regions": [
+        {
+          "x": 30,
+          "y": 298,
+          "w": 1476,
+          "h": 408,
+          "anchorX": 535.0,
+          "anchorY": 704
+        }
+      ],
+      "detectedFigures": 1
+    },
+    {
+      "id": "idle",
+      "file": "Actions/idle-04-v06.png",
+      "title": "대기",
+      "count": 4,
+      "cols": 2,
+      "rows": 2,
+      "fps": 6,
+      "loop": true,
+      "phases": [
+        "편안한 대기",
+        "들숨",
+        "호흡 정점",
+        "날숨"
+      ],
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "transparentPixels": 0,
+      "partialAlphaPixels": 0,
+      "regions": [
+        {
+          "x": 286,
+          "y": 18,
+          "w": 200,
+          "h": 480,
+          "anchorX": 398.0,
+          "anchorY": 496
+        },
+        {
+          "x": 974,
+          "y": 14,
+          "w": 224,
+          "h": 484,
+          "anchorX": 1106.0,
+          "anchorY": 496
+        },
+        {
+          "x": 254,
+          "y": 514,
+          "w": 236,
+          "h": 484,
+          "anchorX": 400.0,
+          "anchorY": 996
+        },
+        {
+          "x": 990,
+          "y": 518,
+          "w": 200,
+          "h": 480,
+          "anchorX": 1101.0,
+          "anchorY": 996
+        }
+      ],
+      "detectedFigures": 4
+    },
+    {
+      "id": "walk",
+      "file": "Actions/walk-08-v06.png",
+      "title": "걷기",
+      "count": 8,
+      "cols": 4,
+      "rows": 2,
+      "fps": 10,
+      "loop": true,
+      "phases": [
+        "가까운 발 접지",
+        "체중 이동",
+        "먼 다리 통과",
+        "먼 발 내딛기",
+        "먼 발 접지",
+        "반대 체중 이동",
+        "가까운 다리 통과",
+        "가까운 발 내딛기"
+      ],
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "transparentPixels": 0,
+      "partialAlphaPixels": 0,
+      "regions": [
+        {
+          "x": 22,
+          "y": 18,
+          "w": 332,
+          "h": 460,
+          "anchorX": 177.0,
+          "anchorY": 476
+        },
+        {
+          "x": 390,
+          "y": 18,
+          "w": 244,
+          "h": 464,
+          "anchorX": 537.0,
+          "anchorY": 480
+        },
+        {
+          "x": 738,
+          "y": 22,
+          "w": 264,
+          "h": 456,
+          "anchorX": 881.0,
+          "anchorY": 476
+        },
+        {
+          "x": 1110,
+          "y": 18,
+          "w": 324,
+          "h": 460,
+          "anchorX": 1251.0,
+          "anchorY": 476
+        },
+        {
+          "x": 26,
+          "y": 514,
+          "w": 316,
+          "h": 460,
+          "anchorX": 194.0,
+          "anchorY": 972
+        },
+        {
+          "x": 426,
+          "y": 514,
+          "w": 220,
+          "h": 460,
+          "anchorX": 553.0,
+          "anchorY": 972
+        },
+        {
+          "x": 778,
+          "y": 518,
+          "w": 260,
+          "h": 456,
+          "anchorX": 913.0,
+          "anchorY": 972
+        },
+        {
+          "x": 1122,
+          "y": 514,
+          "w": 344,
+          "h": 460,
+          "anchorX": 1271.0,
+          "anchorY": 972
+        }
+      ],
+      "detectedFigures": 8
+    },
+    {
+      "id": "run",
+      "file": "Actions/run-08-v06.png",
+      "title": "달리기",
+      "count": 8,
+      "cols": 4,
+      "rows": 2,
+      "fps": 12,
+      "loop": true,
+      "phases": [
+        "가까운 발 접지",
+        "체중 압축",
+        "먼 무릎 통과",
+        "먼 발 공중 뻗기",
+        "먼 발 접지",
+        "반대 압축",
+        "가까운 무릎 통과",
+        "가까운 발 공중 뻗기"
+      ],
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "transparentPixels": 0,
+      "partialAlphaPixels": 0,
+      "regions": [
+        {
+          "x": 30,
+          "y": 38,
+          "w": 348,
+          "h": 436,
+          "anchorX": 205.0,
+          "anchorY": 472
+        },
+        {
+          "x": 410,
+          "y": 46,
+          "w": 260,
+          "h": 428,
+          "anchorX": 553.0,
+          "anchorY": 472
+        },
+        {
+          "x": 738,
+          "y": 46,
+          "w": 300,
+          "h": 428,
+          "anchorX": 908.0,
+          "anchorY": 472
+        },
+        {
+          "x": 1098,
+          "y": 34,
+          "w": 400,
+          "h": 416,
+          "anchorX": 1299.0,
+          "anchorY": 448
+        },
+        {
+          "x": 10,
+          "y": 526,
+          "w": 372,
+          "h": 428,
+          "anchorX": 203.0,
+          "anchorY": 952
+        },
+        {
+          "x": 442,
+          "y": 530,
+          "w": 228,
+          "h": 428,
+          "anchorX": 554.0,
+          "anchorY": 956
+        },
+        {
+          "x": 746,
+          "y": 526,
+          "w": 292,
+          "h": 432,
+          "anchorX": 903.0,
+          "anchorY": 956
+        },
+        {
+          "x": 1098,
+          "y": 522,
+          "w": 408,
+          "h": 400,
+          "anchorX": 1298.0,
+          "anchorY": 920
+        }
+      ],
+      "detectedFigures": 8
+    },
+    {
+      "id": "jump",
+      "file": "Actions/jump-land-06-v06.png",
+      "title": "점프·착지",
+      "count": 6,
+      "cols": 3,
+      "rows": 2,
+      "fps": 10,
+      "loop": false,
+      "phases": [
+        "도약 준비",
+        "지면 밀기",
+        "상승",
+        "정점",
+        "낙하",
+        "착지 압축"
+      ],
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "transparentPixels": 0,
+      "partialAlphaPixels": 0,
+      "regions": [
+        {
+          "x": 86,
+          "y": 118,
+          "w": 316,
+          "h": 296,
+          "anchorX": 274.0,
+          "anchorY": 412
+        },
+        {
+          "x": 558,
+          "y": 54,
+          "w": 308,
+          "h": 364,
+          "anchorX": 758.0,
+          "anchorY": 416
+        },
+        {
+          "x": 1050,
+          "y": 6,
+          "w": 252,
+          "h": 356,
+          "anchorX": 1190.0,
+          "anchorY": 360
+        },
+        {
+          "x": 134,
+          "y": 466,
+          "w": 256,
+          "h": 356,
+          "anchorX": 248.0,
+          "anchorY": 820
+        },
+        {
+          "x": 558,
+          "y": 518,
+          "w": 344,
+          "h": 388,
+          "anchorX": 727.0,
+          "anchorY": 904
+        },
+        {
+          "x": 1046,
+          "y": 642,
+          "w": 336,
+          "h": 280,
+          "anchorX": 1238.0,
+          "anchorY": 920
+        }
+      ],
+      "detectedFigures": 6
+    },
+    {
+      "id": "crouch",
+      "file": "Actions/crouch-04-v06.png",
+      "title": "앉기",
+      "count": 4,
+      "cols": 2,
+      "rows": 2,
+      "fps": 10,
+      "loop": false,
+      "phases": [
+        "선 자세",
+        "무릎 굽히기",
+        "몸 낮추기",
+        "앉기 유지"
+      ],
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "transparentPixels": 0,
+      "partialAlphaPixels": 0,
+      "regions": [
+        {
+          "x": 242,
+          "y": 14,
+          "w": 288,
+          "h": 444,
+          "anchorX": 411.0,
+          "anchorY": 456
+        },
+        {
+          "x": 962,
+          "y": 122,
+          "w": 316,
+          "h": 336,
+          "anchorX": 1147.0,
+          "anchorY": 456
+        },
+        {
+          "x": 234,
+          "y": 638,
+          "w": 316,
+          "h": 256,
+          "anchorX": 405.0,
+          "anchorY": 892
+        },
+        {
+          "x": 962,
+          "y": 682,
+          "w": 288,
+          "h": 212,
+          "anchorX": 1113.0,
+          "anchorY": 892
+        }
+      ],
+      "detectedFigures": 4
+    },
+    {
+      "id": "crouch-walk",
+      "file": "Actions/crouch-walk-06-v06.png",
+      "title": "앉은 이동",
+      "count": 6,
+      "cols": 3,
+      "rows": 2,
+      "fps": 8,
+      "loop": true,
+      "phases": [
+        "가까운 발 내딛기",
+        "체중 이동",
+        "먼 무릎 통과",
+        "먼 발 내딛기",
+        "반대 체중 이동",
+        "가까운 무릎 통과"
+      ],
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "transparentPixels": 0,
+      "partialAlphaPixels": 0,
+      "regions": [
+        {
+          "x": 74,
+          "y": 50,
+          "w": 412,
+          "h": 412,
+          "anchorX": 292.0,
+          "anchorY": 460
+        },
+        {
+          "x": 546,
+          "y": 46,
+          "w": 348,
+          "h": 416,
+          "anchorX": 715.0,
+          "anchorY": 460
+        },
+        {
+          "x": 986,
+          "y": 46,
+          "w": 476,
+          "h": 416,
+          "anchorX": 1192.0,
+          "anchorY": 460
+        },
+        {
+          "x": 74,
+          "y": 534,
+          "w": 380,
+          "h": 424,
+          "anchorX": 282.0,
+          "anchorY": 956
+        },
+        {
+          "x": 566,
+          "y": 538,
+          "w": 320,
+          "h": 420,
+          "anchorX": 707.0,
+          "anchorY": 956
+        },
+        {
+          "x": 974,
+          "y": 538,
+          "w": 472,
+          "h": 420,
+          "anchorX": 1194.0,
+          "anchorY": 956
+        }
+      ],
+      "detectedFigures": 6
+    },
+    {
+      "id": "slide",
+      "file": "Actions/slide-06-v06.png",
+      "title": "슬라이딩",
+      "count": 6,
+      "cols": 3,
+      "rows": 2,
+      "fps": 12,
+      "loop": false,
+      "phases": [
+        "진입 낮추기",
+        "발 뻗기",
+        "낮게 유지 A",
+        "낮게 유지 B",
+        "발 회수",
+        "몸 일으키기"
+      ],
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "transparentPixels": 0,
+      "partialAlphaPixels": 0,
+      "regions": [
+        {
+          "x": 54,
+          "y": 162,
+          "w": 412,
+          "h": 268,
+          "anchorX": 284.0,
+          "anchorY": 428
+        },
+        {
+          "x": 546,
+          "y": 190,
+          "w": 404,
+          "h": 236,
+          "anchorX": 715.0,
+          "anchorY": 424
+        },
+        {
+          "x": 1014,
+          "y": 198,
+          "w": 436,
+          "h": 232,
+          "anchorX": 1153.0,
+          "anchorY": 428
+        },
+        {
+          "x": 62,
+          "y": 634,
+          "w": 444,
+          "h": 220,
+          "anchorX": 238.0,
+          "anchorY": 852
+        },
+        {
+          "x": 562,
+          "y": 606,
+          "w": 360,
+          "h": 248,
+          "anchorX": 828.0,
+          "anchorY": 852
+        },
+        {
+          "x": 1002,
+          "y": 534,
+          "w": 304,
+          "h": 324,
+          "anchorX": 1205.0,
+          "anchorY": 856
+        }
+      ],
+      "detectedFigures": 6
+    },
+    {
+      "id": "pistol-reload",
+      "file": "Actions/pistol-reload-06-v06.png",
+      "title": "권총 재장전",
+      "count": 6,
+      "cols": 3,
+      "rows": 2,
+      "fps": 8,
+      "loop": false,
+      "phases": [
+        "총 당기기",
+        "탄창 빼기",
+        "새 탄창 준비",
+        "삽입 위치로 올리기",
+        "탄창 밀어 넣기",
+        "조준 복귀"
+      ],
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "transparentPixels": 0,
+      "partialAlphaPixels": 0,
+      "regions": [
+        {
+          "x": 138,
+          "y": 14,
+          "w": 244,
+          "h": 496,
+          "anchorX": 269.0,
+          "anchorY": 508
+        },
+        {
+          "x": 590,
+          "y": 14,
+          "w": 268,
+          "h": 496,
+          "anchorX": 739.0,
+          "anchorY": 508
+        },
+        {
+          "x": 1062,
+          "y": 14,
+          "w": 248,
+          "h": 496,
+          "anchorX": 1209.0,
+          "anchorY": 508
+        },
+        {
+          "x": 134,
+          "y": 510,
+          "w": 248,
+          "h": 484,
+          "anchorX": 267.0,
+          "anchorY": 992
+        },
+        {
+          "x": 582,
+          "y": 510,
+          "w": 248,
+          "h": 484,
+          "anchorX": 715.0,
+          "anchorY": 992
+        },
+        {
+          "x": 1042,
+          "y": 510,
+          "w": 328,
+          "h": 484,
+          "anchorX": 1177.0,
+          "anchorY": 992
+        }
+      ],
+      "detectedFigures": 6
+    },
+    {
+      "id": "shell-load",
+      "file": "Actions/shotgun-shell-04-v06.png",
+      "title": "산탄 한 발 삽입",
+      "count": 4,
+      "cols": 2,
+      "rows": 2,
+      "fps": 8,
+      "loop": true,
+      "phases": [
+        "탄 꺼내기",
+        "장전구로 옮기기",
+        "탄 밀어 넣기",
+        "손 회수"
+      ],
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "transparentPixels": 0,
+      "partialAlphaPixels": 0,
+      "regions": [
+        {
+          "x": 218,
+          "y": 14,
+          "w": 352,
+          "h": 472,
+          "anchorX": 353.0,
+          "anchorY": 484
+        },
+        {
+          "x": 902,
+          "y": 14,
+          "w": 360,
+          "h": 472,
+          "anchorX": 1029.0,
+          "anchorY": 484
+        },
+        {
+          "x": 218,
+          "y": 510,
+          "w": 352,
+          "h": 472,
+          "anchorX": 348.0,
+          "anchorY": 980
+        },
+        {
+          "x": 902,
+          "y": 510,
+          "w": 352,
+          "h": 472,
+          "anchorX": 1037.0,
+          "anchorY": 980
+        }
+      ],
+      "detectedFigures": 4
+    },
+    {
+      "id": "pump",
+      "file": "Actions/shotgun-pump-04-v06.png",
+      "title": "산탄총 펌프",
+      "count": 4,
+      "cols": 2,
+      "rows": 2,
+      "fps": 12,
+      "loop": false,
+      "phases": [
+        "펌프 앞",
+        "당기는 중",
+        "펌프 뒤",
+        "앞으로 밀기"
+      ],
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "transparentPixels": 0,
+      "partialAlphaPixels": 0,
+      "regions": [
+        {
+          "x": 174,
+          "y": 14,
+          "w": 500,
+          "h": 480,
+          "anchorX": 340.0,
+          "anchorY": 492
+        },
+        {
+          "x": 842,
+          "y": 14,
+          "w": 492,
+          "h": 480,
+          "anchorX": 1008.0,
+          "anchorY": 492
+        },
+        {
+          "x": 174,
+          "y": 514,
+          "w": 472,
+          "h": 484,
+          "anchorX": 341.0,
+          "anchorY": 996
+        },
+        {
+          "x": 842,
+          "y": 514,
+          "w": 492,
+          "h": 484,
+          "anchorX": 1005.0,
+          "anchorY": 996
+        }
+      ],
+      "detectedFigures": 4
+    },
+    {
+      "id": "bolt",
+      "file": "Actions/sniper-bolt-04-v06.png",
+      "title": "저격총 볼트",
+      "count": 4,
+      "cols": 2,
+      "rows": 2,
+      "fps": 10,
+      "loop": false,
+      "phases": [
+        "손잡이 올리기",
+        "볼트 당기기",
+        "앞으로 밀기",
+        "잠그고 그립 복귀"
+      ],
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "transparentPixels": 0,
+      "partialAlphaPixels": 0,
+      "regions": [
+        {
+          "x": 130,
+          "y": 22,
+          "w": 556,
+          "h": 512,
+          "anchorX": 298.0,
+          "anchorY": 532
+        },
+        {
+          "x": 834,
+          "y": 26,
+          "w": 556,
+          "h": 508,
+          "anchorX": 1003.0,
+          "anchorY": 532
+        },
+        {
+          "x": 130,
+          "y": 522,
+          "w": 556,
+          "h": 502,
+          "anchorX": 299.0,
+          "anchorY": 1022
+        },
+        {
+          "x": 834,
+          "y": 522,
+          "w": 556,
+          "h": 502,
+          "anchorX": 1006.0,
+          "anchorY": 1022
+        }
+      ],
+      "detectedFigures": 4
+    },
+    {
+      "id": "melee",
+      "file": "Actions/melee-06-v06.png",
+      "title": "근접 공격",
+      "count": 6,
+      "cols": 3,
+      "rows": 2,
+      "fps": 12,
+      "loop": false,
+      "phases": [
+        "준비",
+        "뒤로 당기기",
+        "베기 시작",
+        "팔 뻗기",
+        "후속 궤적",
+        "회수"
+      ],
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGB",
+      "transparentPixels": 0,
+      "partialAlphaPixels": 0,
+      "regions": [
+        {
+          "x": 106,
+          "y": 46,
+          "w": 296,
+          "h": 444,
+          "anchorX": 273.0,
+          "anchorY": 488
+        },
+        {
+          "x": 582,
+          "y": 54,
+          "w": 344,
+          "h": 436,
+          "anchorX": 757.0,
+          "anchorY": 488
+        },
+        {
+          "x": 1026,
+          "y": 62,
+          "w": 336,
+          "h": 428,
+          "anchorX": 1215.0,
+          "anchorY": 488
+        },
+        {
+          "x": 66,
+          "y": 546,
+          "w": 472,
+          "h": 408,
+          "anchorX": 273.5,
+          "anchorY": 952
+        },
+        {
+          "x": 550,
+          "y": 582,
+          "w": 400,
+          "h": 380,
+          "anchorX": 766.0,
+          "anchorY": 960
+        },
+        {
+          "x": 1034,
+          "y": 538,
+          "w": 296,
+          "h": 440,
+          "anchorX": 1199.0,
+          "anchorY": 976
+        }
+      ],
+      "detectedFigures": 6
+    }
+  ],
+  "inspection": "Read-only alpha and connected silhouette bounds; display regions are not final sprite pivots."
+}

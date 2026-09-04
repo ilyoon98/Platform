@@ -1,0 +1,791 @@
+{
+  "items": [
+    {
+      "id": "idle_01",
+      "file": "Bodies/idle/idle_01.png",
+      "anchors": [
+        {
+          "id": "root",
+          "point": {
+            "x": 288,
+            "y": 304
+          }
+        },
+        {
+          "id": "shoulderNear",
+          "point": {
+            "x": 247,
+            "y": 193
+          }
+        },
+        {
+          "id": "shoulderFar",
+          "point": {
+            "x": 314,
+            "y": 197
+          }
+        }
+      ]
+    },
+    {
+      "id": "idle_02",
+      "file": "Bodies/idle/idle_02.png",
+      "anchors": [
+        {
+          "id": "root",
+          "point": {
+            "x": 288,
+            "y": 302
+          }
+        },
+        {
+          "id": "shoulderNear",
+          "point": {
+            "x": 247,
+            "y": 191
+          }
+        },
+        {
+          "id": "shoulderFar",
+          "point": {
+            "x": 314,
+            "y": 195
+          }
+        }
+      ]
+    },
+    {
+      "id": "idle_03",
+      "file": "Bodies/idle/idle_03.png",
+      "anchors": [
+        {
+          "id": "root",
+          "point": {
+            "x": 288,
+            "y": 300
+          }
+        },
+        {
+          "id": "shoulderNear",
+          "point": {
+            "x": 247,
+            "y": 189
+          }
+        },
+        {
+          "id": "shoulderFar",
+          "point": {
+            "x": 314,
+            "y": 193
+          }
+        }
+      ]
+    },
+    {
+      "id": "idle_04",
+      "file": "Bodies/idle/idle_04.png",
+      "anchors": [
+        {
+          "id": "root",
+          "point": {
+            "x": 288,
+            "y": 304
+          }
+        },
+        {
+          "id": "shoulderNear",
+          "point": {
+            "x": 247,
+            "y": 193
+          }
+        },
+        {
+          "id": "shoulderFar",
+          "point": {
+            "x": 314,
+            "y": 197
+          }
+        }
+      ]
+    },
+    {
+      "id": "run_01",
+      "file": "Bodies/run/run_01.png",
+      "anchors": [
+        {
+          "id": "root",
+          "point": {
+            "x": 288,
+            "y": 304
+          }
+        },
+        {
+          "id": "shoulderNear",
+          "point": {
+            "x": 260.4,
+            "y": 207.4
+          }
+        },
+        {
+          "id": "shoulderFar",
+          "point": {
+            "x": 317.44,
+            "y": 221.2
+          }
+        }
+      ]
+    },
+    {
+      "id": "run_02",
+      "file": "Bodies/run/run_02.png",
+      "anchors": [
+        {
+          "id": "root",
+          "point": {
+            "x": 288,
+            "y": 308.6
+          }
+        },
+        {
+          "id": "shoulderNear",
+          "point": {
+            "x": 258.56,
+            "y": 212.0
+          }
+        },
+        {
+          "id": "shoulderFar",
+          "point": {
+            "x": 315.6,
+            "y": 224.88
+          }
+        }
+      ]
+    },
+    {
+      "id": "run_03",
+      "file": "Bodies/run/run_03.png",
+      "anchors": [
+        {
+          "id": "root",
+          "point": {
+            "x": 288,
+            "y": 310.44
+          }
+        },
+        {
+          "id": "shoulderNear",
+          "point": {
+            "x": 253.96,
+            "y": 212.0
+          }
+        },
+        {
+          "id": "shoulderFar",
+          "point": {
+            "x": 312.84,
+            "y": 220.28
+          }
+        }
+      ]
+    },
+    {
+      "id": "run_04",
+      "file": "Bodies/run/run_04.png",
+      "anchors": [
+        {
+          "id": "root",
+          "point": {
+            "x": 288,
+            "y": 301.24
+          }
+        },
+        {
+          "id": "shoulderNear",
+          "point": {
+            "x": 263.16,
+            "y": 208.32
+          }
+        },
+        {
+          "id": "shoulderFar",
+          "point": {
+            "x": 315.6,
+            "y": 217.52
+          }
+        }
+      ]
+    },
+    {
+      "id": "run_05",
+      "file": "Bodies/run/run_05.png",
+      "anchors": [
+        {
+          "id": "root",
+          "point": {
+            "x": 288,
+            "y": 306.76
+          }
+        },
+        {
+          "id": "shoulderNear",
+          "point": {
+            "x": 260.4,
+            "y": 203.72
+          }
+        },
+        {
+          "id": "shoulderFar",
+          "point": {
+            "x": 317.44,
+            "y": 217.52
+          }
+        }
+      ]
+    },
+    {
+      "id": "run_06",
+      "file": "Bodies/run/run_06.png",
+      "anchors": [
+        {
+          "id": "root",
+          "point": {
+            "x": 288,
+            "y": 316.88
+          }
+        },
+        {
+          "id": "shoulderNear",
+          "point": {
+            "x": 258.56,
+            "y": 208.32
+          }
+        },
+        {
+          "id": "shoulderFar",
+          "point": {
+            "x": 316.52,
+            "y": 223.04
+          }
+        }
+      ]
+    },
+    {
+      "id": "run_07",
+      "file": "Bodies/run/run_07.png",
+      "anchors": [
+        {
+          "id": "root",
+          "point": {
+            "x": 288,
+            "y": 306.76
+          }
+        },
+        {
+          "id": "shoulderNear",
+          "point": {
+            "x": 255.8,
+            "y": 203.72
+          }
+        },
+        {
+          "id": "shoulderFar",
+          "point": {
+            "x": 312.84,
+            "y": 214.76
+          }
+        }
+      ]
+    },
+    {
+      "id": "run_08",
+      "file": "Bodies/run/run_08.png",
+      "anchors": [
+        {
+          "id": "root",
+          "point": {
+            "x": 288,
+            "y": 300.32
+          }
+        },
+        {
+          "id": "shoulderNear",
+          "point": {
+            "x": 263.16,
+            "y": 198.2
+          }
+        },
+        {
+          "id": "shoulderFar",
+          "point": {
+            "x": 317.44,
+            "y": 209.24
+          }
+        }
+      ]
+    },
+    {
+      "id": "jump_01",
+      "file": "Bodies/jump/jump_01.png",
+      "anchors": [
+        {
+          "id": "root",
+          "point": {
+            "x": 288,
+            "y": 412.28
+          }
+        },
+        {
+          "id": "shoulderNear",
+          "point": {
+            "x": 285.64,
+            "y": 324.96
+          }
+        },
+        {
+          "id": "shoulderFar",
+          "point": {
+            "x": 337.56,
+            "y": 341.48
+          }
+        }
+      ]
+    },
+    {
+      "id": "jump_02",
+      "file": "Bodies/jump/jump_02.png",
+      "anchors": [
+        {
+          "id": "root",
+          "point": {
+            "x": 288,
+            "y": 362.72
+          }
+        },
+        {
+          "id": "shoulderNear",
+          "point": {
+            "x": 285.64,
+            "y": 260.06
+          }
+        },
+        {
+          "id": "shoulderFar",
+          "point": {
+            "x": 338.74,
+            "y": 269.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "jump_03",
+      "file": "Bodies/jump/jump_03.png",
+      "anchors": [
+        {
+          "id": "root",
+          "point": {
+            "x": 288,
+            "y": 295.46
+          }
+        },
+        {
+          "id": "shoulderNear",
+          "point": {
+            "x": 267.94,
+            "y": 209.32
+          }
+        },
+        {
+          "id": "shoulderFar",
+          "point": {
+            "x": 326.94,
+            "y": 215.22
+          }
+        }
+      ]
+    },
+    {
+      "id": "jump_04",
+      "file": "Bodies/jump/jump_04.png",
+      "anchors": [
+        {
+          "id": "root",
+          "point": {
+            "x": 288,
+            "y": 240
+          }
+        },
+        {
+          "id": "shoulderNear",
+          "point": {
+            "x": 257.32,
+            "y": 153.86
+          }
+        },
+        {
+          "id": "shoulderFar",
+          "point": {
+            "x": 331.66,
+            "y": 163.3
+          }
+        }
+      ]
+    },
+    {
+      "id": "jump_05",
+      "file": "Bodies/jump/jump_05.png",
+      "anchors": [
+        {
+          "id": "root",
+          "point": {
+            "x": 288,
+            "y": 300.18
+          }
+        },
+        {
+          "id": "shoulderNear",
+          "point": {
+            "x": 245.52,
+            "y": 210.5
+          }
+        },
+        {
+          "id": "shoulderFar",
+          "point": {
+            "x": 316.32,
+            "y": 222.3
+          }
+        }
+      ]
+    },
+    {
+      "id": "jump_06",
+      "file": "Bodies/jump/jump_06.png",
+      "anchors": [
+        {
+          "id": "root",
+          "point": {
+            "x": 288,
+            "y": 437.06
+          }
+        },
+        {
+          "id": "shoulderNear",
+          "point": {
+            "x": 256.14,
+            "y": 366.26
+          }
+        },
+        {
+          "id": "shoulderFar",
+          "point": {
+            "x": 315.14,
+            "y": 374.52
+          }
+        }
+      ]
+    },
+    {
+      "id": "upper_near",
+      "file": "Parts/upper_near.png",
+      "anchors": [
+        {
+          "id": "shoulder",
+          "point": {
+            "x": 48,
+            "y": 24
+          }
+        },
+        {
+          "id": "elbow",
+          "point": {
+            "x": 37.12,
+            "y": 94.72
+          }
+        }
+      ]
+    },
+    {
+      "id": "upper_far",
+      "file": "Parts/upper_far.png",
+      "anchors": [
+        {
+          "id": "shoulder",
+          "point": {
+            "x": 48,
+            "y": 24
+          }
+        },
+        {
+          "id": "elbow",
+          "point": {
+            "x": 40.56,
+            "y": 94.99
+          }
+        }
+      ]
+    },
+    {
+      "id": "fore_near",
+      "file": "Parts/fore_near.png",
+      "anchors": [
+        {
+          "id": "elbow",
+          "point": {
+            "x": 48,
+            "y": 24
+          }
+        },
+        {
+          "id": "wrist",
+          "point": {
+            "x": 50.79,
+            "y": 76.7
+          }
+        }
+      ]
+    },
+    {
+      "id": "fore_far",
+      "file": "Parts/fore_far.png",
+      "anchors": [
+        {
+          "id": "elbow",
+          "point": {
+            "x": 48,
+            "y": 24
+          }
+        },
+        {
+          "id": "wrist",
+          "point": {
+            "x": 50.79,
+            "y": 76.7
+          }
+        }
+      ]
+    },
+    {
+      "id": "hand_pistol",
+      "file": "Parts/hand_pistol.png",
+      "anchors": [
+        {
+          "id": "wrist",
+          "point": {
+            "x": 17,
+            "y": 32
+          }
+        },
+        {
+          "id": "grip",
+          "point": {
+            "x": 33.6,
+            "y": 31.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "hand_support",
+      "file": "Parts/hand_support.png",
+      "anchors": [
+        {
+          "id": "wrist",
+          "point": {
+            "x": 17,
+            "y": 32
+          }
+        },
+        {
+          "id": "grip",
+          "point": {
+            "x": 37.8,
+            "y": 30.2
+          }
+        }
+      ]
+    },
+    {
+      "id": "hand_melee",
+      "file": "Parts/hand_melee.png",
+      "anchors": [
+        {
+          "id": "wrist",
+          "point": {
+            "x": 17,
+            "y": 32
+          }
+        },
+        {
+          "id": "grip",
+          "point": {
+            "x": 33.94,
+            "y": 32.22
+          }
+        }
+      ]
+    },
+    {
+      "id": "pistol",
+      "file": "Weapons/pistol.png",
+      "anchors": [
+        {
+          "id": "grip",
+          "point": {
+            "x": 111.33,
+            "y": 63.0
+          }
+        },
+        {
+          "id": "supportGrip",
+          "point": {
+            "x": 115.95,
+            "y": 64.62
+          }
+        },
+        {
+          "id": "muzzle",
+          "point": {
+            "x": 165.769,
+            "y": 48.96
+          }
+        }
+      ]
+    },
+    {
+      "id": "shotgun",
+      "file": "Weapons/shotgun.png",
+      "anchors": [
+        {
+          "id": "grip",
+          "point": {
+            "x": 94.63,
+            "y": 61.4
+          }
+        },
+        {
+          "id": "supportGrip",
+          "point": {
+            "x": 158.64,
+            "y": 62.2
+          }
+        },
+        {
+          "id": "muzzle",
+          "point": {
+            "x": 213.481,
+            "y": 51.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "smg",
+      "file": "Weapons/smg.png",
+      "anchors": [
+        {
+          "id": "grip",
+          "point": {
+            "x": 118.47,
+            "y": 64.4
+          }
+        },
+        {
+          "id": "supportGrip",
+          "point": {
+            "x": 163.62,
+            "y": 56.0
+          }
+        },
+        {
+          "id": "muzzle",
+          "point": {
+            "x": 191.613,
+            "y": 46.9
+          }
+        }
+      ]
+    },
+    {
+      "id": "sniper",
+      "file": "Weapons/sniper.png",
+      "anchors": [
+        {
+          "id": "grip",
+          "point": {
+            "x": 88.65,
+            "y": 65.0
+          }
+        },
+        {
+          "id": "supportGrip",
+          "point": {
+            "x": 160.8,
+            "y": 64.0
+          }
+        },
+        {
+          "id": "muzzle",
+          "point": {
+            "x": 219.445,
+            "y": 55.0
+          }
+        }
+      ]
+    }
+  ],
+  "clips": [
+    {
+      "id": "idle",
+      "fps": 6,
+      "loop": true,
+      "origin": {
+        "x": 288,
+        "y": 539
+      },
+      "frames": [
+        "idle_01",
+        "idle_02",
+        "idle_03",
+        "idle_04"
+      ]
+    },
+    {
+      "id": "run",
+      "fps": 12,
+      "loop": true,
+      "origin": {
+        "x": 288,
+        "y": 483
+      },
+      "frames": [
+        "run_01",
+        "run_02",
+        "run_03",
+        "run_04",
+        "run_05",
+        "run_06",
+        "run_07",
+        "run_08"
+      ]
+    },
+    {
+      "id": "jump",
+      "fps": 10,
+      "loop": false,
+      "origin": {
+        "x": 288,
+        "y": 569
+      },
+      "frames": [
+        "jump_01",
+        "jump_02",
+        "jump_03",
+        "jump_04",
+        "jump_05",
+        "jump_06"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,333 @@
+{
+  "items": [
+    {
+      "id": "idle",
+      "file": "Bodies/idle/idle_01.png",
+      "anchors": [
+        {
+          "id": "root",
+          "point": {
+            "x": 288,
+            "y": 304
+          }
+        },
+        {
+          "id": "shoulderNear",
+          "point": {
+            "x": 247,
+            "y": 193
+          }
+        },
+        {
+          "id": "shoulderFar",
+          "point": {
+            "x": 314,
+            "y": 197
+          }
+        }
+      ]
+    },
+    {
+      "id": "run",
+      "file": "Bodies/run/run_01.png",
+      "anchors": [
+        {
+          "id": "root",
+          "point": {
+            "x": 288,
+            "y": 304
+          }
+        },
+        {
+          "id": "shoulderNear",
+          "point": {
+            "x": 260.4,
+            "y": 207.4
+          }
+        },
+        {
+          "id": "shoulderFar",
+          "point": {
+            "x": 317.44,
+            "y": 221.2
+          }
+        }
+      ]
+    },
+    {
+      "id": "jump",
+      "file": "Bodies/jump/jump_04.png",
+      "anchors": [
+        {
+          "id": "root",
+          "point": {
+            "x": 288,
+            "y": 240
+          }
+        },
+        {
+          "id": "shoulderNear",
+          "point": {
+            "x": 257.32,
+            "y": 153.86
+          }
+        },
+        {
+          "id": "shoulderFar",
+          "point": {
+            "x": 331.66,
+            "y": 163.3
+          }
+        }
+      ]
+    },
+    {
+      "id": "upper_near",
+      "file": "Parts/upper_near.png",
+      "anchors": [
+        {
+          "id": "shoulder",
+          "point": {
+            "x": 48,
+            "y": 24
+          }
+        },
+        {
+          "id": "elbow",
+          "point": {
+            "x": 37.12,
+            "y": 94.72
+          }
+        }
+      ]
+    },
+    {
+      "id": "upper_far",
+      "file": "Parts/upper_far.png",
+      "anchors": [
+        {
+          "id": "shoulder",
+          "point": {
+            "x": 48,
+            "y": 24
+          }
+        },
+        {
+          "id": "elbow",
+          "point": {
+            "x": 40.56,
+            "y": 94.99
+          }
+        }
+      ]
+    },
+    {
+      "id": "fore_near",
+      "file": "Parts/fore_near.png",
+      "anchors": [
+        {
+          "id": "elbow",
+          "point": {
+            "x": 48,
+            "y": 24
+          }
+        },
+        {
+          "id": "wrist",
+          "point": {
+            "x": 50.79,
+            "y": 76.7
+          }
+        }
+      ]
+    },
+    {
+      "id": "fore_far",
+      "file": "Parts/fore_far.png",
+      "anchors": [
+        {
+          "id": "elbow",
+          "point": {
+            "x": 48,
+            "y": 24
+          }
+        },
+        {
+          "id": "wrist",
+          "point": {
+            "x": 50.79,
+            "y": 76.7
+          }
+        }
+      ]
+    },
+    {
+      "id": "hand_pistol",
+      "file": "Parts/hand_pistol.png",
+      "anchors": [
+        {
+          "id": "wrist",
+          "point": {
+            "x": 17,
+            "y": 32
+          }
+        },
+        {
+          "id": "grip",
+          "point": {
+            "x": 33.6,
+            "y": 31.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "hand_support",
+      "file": "Parts/hand_support.png",
+      "anchors": [
+        {
+          "id": "wrist",
+          "point": {
+            "x": 17,
+            "y": 32
+          }
+        },
+        {
+          "id": "grip",
+          "point": {
+            "x": 37.8,
+            "y": 30.2
+          }
+        }
+      ]
+    },
+    {
+      "id": "hand_melee",
+      "file": "Parts/hand_melee.png",
+      "anchors": [
+        {
+          "id": "wrist",
+          "point": {
+            "x": 17,
+            "y": 32
+          }
+        },
+        {
+          "id": "grip",
+          "point": {
+            "x": 33.94,
+            "y": 32.22
+          }
+        }
+      ]
+    },
+    {
+      "id": "pistol",
+      "file": "Weapons/pistol.png",
+      "anchors": [
+        {
+          "id": "grip",
+          "point": {
+            "x": 111.33,
+            "y": 63.0
+          }
+        },
+        {
+          "id": "supportGrip",
+          "point": {
+            "x": 115.95,
+            "y": 64.62
+          }
+        },
+        {
+          "id": "muzzle",
+          "point": {
+            "x": 165.769,
+            "y": 48.96
+          }
+        }
+      ]
+    },
+    {
+      "id": "shotgun",
+      "file": "Weapons/shotgun.png",
+      "anchors": [
+        {
+          "id": "grip",
+          "point": {
+            "x": 94.63,
+            "y": 61.4
+          }
+        },
+        {
+          "id": "supportGrip",
+          "point": {
+            "x": 158.64,
+            "y": 62.2
+          }
+        },
+        {
+          "id": "muzzle",
+          "point": {
+            "x": 213.481,
+            "y": 51.4
+          }
+        }
+      ]
+    },
+    {
+      "id": "smg",
+      "file": "Weapons/smg.png",
+      "anchors": [
+        {
+          "id": "grip",
+          "point": {
+            "x": 118.47,
+            "y": 64.4
+          }
+        },
+        {
+          "id": "supportGrip",
+          "point": {
+            "x": 163.62,
+            "y": 56.0
+          }
+        },
+        {
+          "id": "muzzle",
+          "point": {
+            "x": 191.613,
+            "y": 46.9
+          }
+        }
+      ]
+    },
+    {
+      "id": "sniper",
+      "file": "Weapons/sniper.png",
+      "anchors": [
+        {
+          "id": "grip",
+          "point": {
+            "x": 88.65,
+            "y": 65.0
+          }
+        },
+        {
+          "id": "supportGrip",
+          "point": {
+            "x": 160.8,
+            "y": 64.0
+          }
+        },
+        {
+          "id": "muzzle",
+          "point": {
+            "x": 219.445,
+            "y": 55.0
+          }
+        }
+      ]
+    }
+  ]
+}

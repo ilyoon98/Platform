@@ -1,0 +1,90 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f6b03e1f9da943ecaf618f19be425b1e, type: 3}
+  m_Name: Stage00Weapons
+  m_EditorClassIdentifier: ForestGunPrototype::ForestGunPrototype.PrototypeWeaponLibrary
+  weapons:
+  - id: pistol
+    name: "\uC804\uB839\uC758 \uAD8C\uCD1D"
+    shortName: "\uAD8C\uCD1D"
+    color: {r: 0.94, g: 0.79, b: 0.39, a: 1}
+    damage: 20
+    shotInterval: 0.25
+    projectileSpeed: 0
+    spreadDegrees: 1.2
+    reloadTime: 1.15
+    range: 22
+    pellets: 1
+    magazineSize: 12
+    startingAmmo: 0
+    maxAmmo: 120
+    pierce: 0
+  - id: shotgun
+    name: "\uB098\uBB34\uAECD\uC9C8 \uC0B0\uD0C4\uCD1D"
+    shortName: "\uC0B0\uD0C4\uCD1D"
+    color: {r: 0.89, g: 0.47, b: 0.3, a: 1}
+    damage: 10
+    shotInterval: 0.72
+    projectileSpeed: 0
+    spreadDegrees: 9
+    reloadTime: 0.45
+    range: 11
+    pellets: 8
+    magazineSize: 6
+    startingAmmo: 0
+    maxAmmo: 48
+    pierce: 0
+  - id: smg
+    name: "\uBC18\uB527\uBD88 \uAE30\uAD00\uB2E8\uCD1D"
+    shortName: "\uAE30\uAD00\uB2E8\uCD1D"
+    color: {r: 0.46, g: 0.83, b: 0.7, a: 1}
+    damage: 8
+    shotInterval: 0.09
+    projectileSpeed: 0
+    spreadDegrees: 2.8
+    reloadTime: 1.55
+    range: 19
+    pellets: 1
+    magazineSize: 30
+    startingAmmo: 0
+    maxAmmo: 240
+    pierce: 0
+  - id: sniper
+    name: "\uB2EC\uAC00\uC2DC \uC800\uACA9\uCD1D"
+    shortName: "\uC800\uACA9\uCD1D"
+    color: {r: 0.62, g: 0.72, b: 0.96, a: 1}
+    damage: 60
+    shotInterval: 0.85
+    projectileSpeed: 0
+    spreadDegrees: 0.3
+    reloadTime: 1.85
+    range: 32
+    pellets: 1
+    magazineSize: 5
+    startingAmmo: 0
+    maxAmmo: 35
+    pierce: 2
+  - id: melee
+    name: "\uC804\uB839\uC758 \uB2E8\uAC80"
+    shortName: "\uADFC\uC811"
+    color: {r: 0.78, g: 0.87, b: 0.84, a: 1}
+    damage: 28
+    shotInterval: 0.38
+    projectileSpeed: 0
+    spreadDegrees: 0
+    reloadTime: 0
+    range: 1.8
+    pellets: 1
+    magazineSize: 0
+    startingAmmo: 0
+    maxAmmo: 0
+    pierce: 0

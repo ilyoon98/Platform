@@ -2,503 +2,241 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 
 namespace ForestGunPrototype
 {
-    [Serializable]
-    public sealed class WeaponDefinition
+    [Serializable] public sealed class WeaponDefinition
     {
-        public string name;
-        public string shortName;
+        public string id,name,shortName;
         public Color color;
-        public float damage;
-        public float shotInterval;
-        public float projectileSpeed;
-        public int pellets;
-        public float spreadDegrees;
-        public int magazineSize;
-        public int startingAmmo;
-        public int maxAmmo;
-        public int pierce;
+        public float damage, shotInterval, projectileSpeed, spreadDegrees, reloadTime, range;
+        public int pellets, magazineSize, startingAmmo, maxAmmo, pierce;
     }
 
     public sealed class PrototypePlayer : MonoBehaviour, IDamageable
     {
-        public const float MaxHealth = 100f;
+        public const float MaxHealth = 100;
+        readonly List<WeaponDefinition> definitions = new List<WeaponDefinition>();
+        readonly bool[] unlocked = new bool[PrototypeCatalog.Count];
+        readonly int[] ammo = new int[PrototypeCatalog.Count], magazines = new int[PrototypeCatalog.Count];
+        Rigidbody2D body;
+        CapsuleCollider2D bodyCollider;
+        Transform visual, gunPivot;
+        PrototypeCourierVisual courierVisual;
+        SpriteRenderer gun;GameObject shotgunVisual,gripVisual;
+        float health=100, lastDamage=-100, invincible, grace, jumpBuffer, slide, slideDir, reload, spread=1;
+        bool grounded, crouched, running, runToggle, reloading;
+        Vector2 wheelCursor, aim=Vector2.right;
+        int active, hover=-1;
+        readonly float[] nextFire=new float[PrototypeCatalog.Count]; bool shotBlocked; public bool Melee=>active==PrototypeCatalog.Melee; public bool CanSelect(int i)=>i>=0&&i<definitions.Count&&unlocked[i]&&(i==PrototypeCatalog.Melee||magazines[i]+ammo[i]>0);
 
-        private readonly List<WeaponDefinition> definitions = new List<WeaponDefinition>();
-        private readonly bool[] unlocked = new bool[4];
-        private readonly int[] ammo = new int[4];
-
-        private Rigidbody2D body;
-        private CapsuleCollider2D bodyCollider;
-        private Transform visualRoot;
-        private Transform gunPivot;
-        private SpriteRenderer gunRenderer;
-        private Camera mainCamera;
-        private float health = MaxHealth;
-        private float lastDamageTime = -100f;
-        private float lastShotTime = -100f;
-        private float groundedGrace;
-        private float jumpBuffer;
-        private float contactDamageLock;
-        private int activeWeapon;
-        private bool weaponWheelOpen;
-        private int wheelHoverIndex;
-        private bool dead;
-        private Vector2 aimDirection = Vector2.right;
-
-        public bool IsAlive { get { return !dead; } }
-        public float Health { get { return health; } }
-        public float HealthNormalized { get { return health / MaxHealth; } }
-        public int ActiveWeapon { get { return activeWeapon; } }
-        public string ActiveWeaponName { get { return definitions.Count == 0 ? "" : definitions[activeWeapon].name; } }
-        public int ActiveAmmo { get { return ammo[activeWeapon]; } }
-        public bool WeaponWheelOpen { get { return weaponWheelOpen; } }
-        public int WheelHoverIndex { get { return wheelHoverIndex; } }
-        public IReadOnlyList<WeaponDefinition> Definitions { get { return definitions; } }
-        public bool[] UnlockedWeapons { get { return unlocked; } }
-        public int[] Ammunition { get { return ammo; } }
+        PrototypeGame G => PrototypeGame.Instance;
+        public bool IsAlive => health>0;
+        public float Health => health;
+        public float HealthNormalized => health/100;
+        public int ActiveWeapon => active;
+        public string ActiveWeaponName => definitions[active].name;
+        public int ActiveAmmo => magazines[active];
+        public int ActiveReserve => ammo[active];
+        public bool WeaponWheelOpen => G.Mode==GameMode.WeaponWheel;
+        public int WheelHoverIndex => hover;
+        public Vector2 WheelCursor => wheelCursor;
+        public IReadOnlyList<WeaponDefinition> Definitions => definitions;
+        public bool[] UnlockedWeapons => unlocked;
+        public int[] Ammunition => ammo;
+        public int[] Magazines => magazines;
+        public bool Reloading => reloading;
+        public float ReloadProgress => reloading?1-reload/definitions[active].reloadTime:0;
+        public float Spread => definitions[active].spreadDegrees*spread;
+        public bool Grounded => grounded;
+        public bool Running => running;
+        public bool Crouched => crouched;
+        public bool Sliding => slide>0;
+        public Vector2 AimDirection => aim;
+        public string MotionState => !grounded?"공중":Sliding?"슬라이딩":crouched?"앉기":Mathf.Abs(body.linearVelocity.x)<.15f?"서기":running?"달리기":"걷기";
 
         public static PrototypePlayer Create(Vector2 position)
         {
-            GameObject root = new GameObject("Player - Cat Adventurer");
-            root.transform.position = position;
-            PrototypePlayer player = root.AddComponent<PrototypePlayer>();
-            player.BuildComponents();
-            return player;
+            var root=new GameObject("Player - Forest Courier");root.transform.position=position;
+            var p=root.AddComponent<PrototypePlayer>();p.Build();return p;
         }
-
-        private void BuildComponents()
+        void Build()
         {
-            body = gameObject.AddComponent<Rigidbody2D>();
-            body.gravityScale = 3.2f;
-            body.freezeRotation = true;
-            body.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
-
-            bodyCollider = gameObject.AddComponent<CapsuleCollider2D>();
-            bodyCollider.size = new Vector2(0.72f, 1.45f);
-            bodyCollider.offset = new Vector2(0f, 0.04f);
-
-            visualRoot = new GameObject("Cat Visual").transform;
-            visualRoot.SetParent(transform, false);
-            PrototypeArt.Block("Body", visualRoot, Vector2.zero, new Vector2(0.62f, 0.82f), new Color(0.91f, 0.74f, 0.36f), 20);
-            PrototypeArt.Dot("Head", visualRoot, new Vector2(0f, 0.58f), new Vector2(0.68f, 0.58f), new Color(0.96f, 0.79f, 0.42f), 21);
-            GameObject leftEar = PrototypeArt.Block("Left Ear", visualRoot, new Vector2(-0.21f, 0.92f), new Vector2(0.25f, 0.25f), new Color(0.96f, 0.79f, 0.42f), 20);
-            leftEar.transform.rotation = Quaternion.Euler(0f, 0f, 45f);
-            GameObject rightEar = PrototypeArt.Block("Right Ear", visualRoot, new Vector2(0.21f, 0.92f), new Vector2(0.25f, 0.25f), new Color(0.96f, 0.79f, 0.42f), 20);
-            rightEar.transform.rotation = Quaternion.Euler(0f, 0f, 45f);
-            PrototypeArt.Dot("Eye", visualRoot, new Vector2(0.19f, 0.64f), new Vector2(0.08f, 0.1f), new Color(0.08f, 0.09f, 0.1f), 23);
-            GameObject tail = PrototypeArt.Block("Tail", visualRoot, new Vector2(-0.4f, -0.1f), new Vector2(0.16f, 0.72f), new Color(0.83f, 0.62f, 0.27f), 18);
-            tail.transform.rotation = Quaternion.Euler(0f, 0f, -28f);
-
-            gunPivot = new GameObject("Gun Pivot").transform;
-            gunPivot.SetParent(transform, false);
-            gunPivot.localPosition = new Vector3(0f, 0.22f, 0f);
-            GameObject gun = PrototypeArt.Block("Weapon", gunPivot, new Vector2(0.42f, 0f), new Vector2(0.84f, 0.17f), Color.white, 25);
-            gun.transform.localPosition = new Vector3(0.42f, 0f, 0f);
-            gunRenderer = gun.GetComponent<SpriteRenderer>();
+            body=gameObject.AddComponent<Rigidbody2D>();body.gravityScale=4.66f;body.freezeRotation=true;body.collisionDetectionMode=CollisionDetectionMode2D.Continuous;
+            bodyCollider=gameObject.AddComponent<CapsuleCollider2D>();bodyCollider.size=new Vector2(.65f,1.45f);bodyCollider.offset=new Vector2(0,.025f);
+            bodyCollider.sharedMaterial=new PhysicsMaterial2D("Courier frictionless"){friction=0,bounciness=0};
+            visual=new GameObject("Courier Visual").transform;visual.SetParent(transform,false);
+            foreach(float x in new[]{-.18f,.18f}) PrototypeArt.Block("Boot",visual,new Vector2(x,-.57f),new Vector2(.23f,.26f),new Color(.15f,.18f,.2f),22);
+            PrototypeArt.Block("Coat",visual,new Vector2(0,-.12f),new Vector2(.58f,.72f),new Color(.17f,.39f,.38f),21);
+            PrototypeArt.Block("Satchel",visual,new Vector2(-.29f,-.05f),new Vector2(.23f,.4f),new Color(.49f,.27f,.17f),23);
+            PrototypeArt.Block("Scarf",visual,new Vector2(-.2f,.28f),new Vector2(.75f,.14f),new Color(.87f,.39f,.24f),23);
+            PrototypeArt.Dot("Head",visual,new Vector2(0,.53f),new Vector2(.64f,.55f),new Color(.94f,.73f,.43f),22);
+            foreach(float x in new[]{-.21f,.21f}) PrototypeArt.Block("Ear",visual,new Vector2(x,.83f),new Vector2(.24f,.24f),new Color(.9f,.65f,.35f),21).transform.localRotation=Quaternion.Euler(0,0,45);
+            PrototypeArt.Dot("Muzzle",visual,new Vector2(.21f,.43f),new Vector2(.25f,.2f),new Color(1,.9f,.68f),23);
+            PrototypeArt.Block("Eye",visual,new Vector2(.18f,.6f),new Vector2(.07f,.1f),new Color(.08f,.14f,.15f),24);
+            PrototypeArt.Block("Tail",visual,new Vector2(-.42f,-.25f),new Vector2(.14f,.59f),new Color(.9f,.65f,.35f),19).transform.localRotation=Quaternion.Euler(0,0,-40);
+            gunPivot=new GameObject("Gun Pivot").transform;gunPivot.SetParent(transform,false);gunPivot.localPosition=new Vector3(0,.18f,0);
+            gun=PrototypeArt.Block("Weapon",gunPivot,new Vector2(.4f,0),new Vector2(.7f,.17f),Color.white,26).GetComponent<SpriteRenderer>();
+            gripVisual=PrototypeArt.Block("Grip",gunPivot,new Vector2(.25f,-.12f),new Vector2(.13f,.25f),new Color(.27f,.23f,.19f),25);
+            shotgunVisual=PrototypeImportedArt.Model("shotgun",gunPivot,new Vector2(.42f,-.04f),new Vector2(1.08f,.4f),Color.white,26);
+            definitions.AddRange(PrototypeCatalog.CreateDefinitions());
+            Restore(PrototypeSave.Data.checkpoint.valid?PrototypeSave.Data.checkpoint:PrototypeSave.Data.stageStart,true);
+            courierVisual=PrototypeCourierVisual.Attach(this,visual,gunPivot);UpdateWeaponVisual();
         }
-
-        private void Awake()
+        public CheckpointData Snapshot(string id="live",int ordinal=0)
         {
-            if (body == null)
+            return new CheckpointData{valid=true,id=id,ordinal=ordinal,stageId=PrototypeSave.Data.activeStageId,areaId=G.AreaId,x=transform.position.x,y=transform.position.y,health=Mathf.Max(1,health),facing=aim.x<0?-1:1,activeWeapon=active,models=(int[])PrototypeSave.Data.models.Clone(),revisions=(int[])PrototypeSave.Data.revisions.Clone(),magazines=(int[])magazines.Clone(),reserves=(int[])ammo.Clone()};
+        }
+        public void Restore(CheckpointData c,bool mergePermanent)
+        {
+            var d=PrototypeSave.Data;
+            for(int i=0;i<definitions.Count;i++)
             {
-                body = GetComponent<Rigidbody2D>();
-                bodyCollider = GetComponent<CapsuleCollider2D>();
+                unlocked[i]=i==PrototypeCatalog.Melee||d.models[i]>0;
+                definitions[i].magazineSize=PrototypeCatalog.Capacity(i,d.models[i]);
+                bool exact=c!=null&&c.valid&&(!mergePermanent||c.revisions[i]>=d.revisions[i]);
+                magazines[i]=exact?c.magazines[i]:d.safeMagazine[i];ammo[i]=exact?c.reserves[i]:d.safeReserve[i];
             }
-
-            mainCamera = Camera.main;
-            CreateWeaponDefinitions();
-            unlocked[0] = true;
-            ammo[0] = definitions[0].startingAmmo;
-        }
-
-        private void Start()
-        {
-            ApplySnapshotIfPresent();
+            active=c!=null&&c.valid&&unlocked[c.activeWeapon]?c.activeWeapon:PrototypeCatalog.Melee;
+            health=c!=null&&c.valid?c.health:100;
+            if(c!=null&&c.valid){transform.position=new Vector2(c.x,c.y);aim=Vector2.right*c.facing;}
             UpdateWeaponVisual();
+            foreach(var e in FindObjectsByType<PrototypeEnemy>(FindObjectsSortMode.None))Physics2D.IgnoreCollision(bodyCollider,e.GetComponent<Collider2D>());
         }
-
-        private void CreateWeaponDefinitions()
+        void Update()
         {
-            if (definitions.Count > 0)
+            if(G.Mode!=GameMode.Playing&&G.Mode!=GameMode.WeaponWheel)return;
+            invincible-=Time.deltaTime;TickReload();
+            if(health<30&&Time.time-lastDamage>=3)health=Mathf.Min(30,health+10*Time.deltaTime);
+            if(WeaponWheelOpen){UpdateWheel();return;}
+            if(PrototypeInput.Down(GameAction.Wheel)){OpenWheel();return;}
+            if(Mouse.current!=null){Vector2 d=G.Follow.UnshakenScreenToWorld(Mouse.current.position.ReadValue())-gunPivot.position;if(d.sqrMagnitude>.01f)aim=d.normalized;}
+            gunPivot.rotation=Quaternion.Euler(0,0,Mathf.Atan2(aim.y,aim.x)*Mathf.Rad2Deg);gunPivot.localScale=new Vector3(1,aim.x<0?-1:1,1);
+            visual.localScale=new Vector3(aim.x<0?-1:1,crouched?.65f:1,1);visual.localPosition=new Vector3(0,crouched?-.25f:grounded?Mathf.Sin(Time.time*Mathf.Abs(body.linearVelocity.x)*3)*.025f:0,0);
+            if(PrototypeInput.Down(GameAction.Jump)){jumpBuffer=.13f;G.Learn("jump");}
+            if(PrototypeInput.Down(GameAction.Run))runToggle=!runToggle;
+            running=PrototypeSave.Settings.toggleRun?runToggle:PrototypeInput.Held(GameAction.Run);
+            if(PrototypeInput.Down(GameAction.Crouch)&&grounded&&running&&Mathf.Abs(body.linearVelocity.x)>4.6f){slide=.45f;slideDir=Mathf.Sign(body.linearVelocity.x);G.Learn("slide");}
+            bool reloadDown=PrototypeInput.Down(GameAction.Reload);
+            if(reloadDown)StartReload();
+            var mouse=Mouse.current;if(mouse==null||!mouse.leftButton.isPressed)shotBlocked=false;
+            if(mouse!=null&&!shotBlocked&&!reloadDown)
             {
-                return;
+                if(mouse.leftButton.wasPressedThisFrame&&reloading&&magazines[active]>0)reloading=false;
+                if(mouse.leftButton.isPressed&&!reloading)TryShoot();
             }
-
-            definitions.Add(new WeaponDefinition
-            {
-                name = "Trail Pistol",
-                shortName = "PISTOL",
-                color = new Color(0.95f, 0.83f, 0.3f),
-                damage = 20f,
-                shotInterval = 0.25f,
-                projectileSpeed = 27f,
-                pellets = 1,
-                spreadDegrees = 1f,
-                magazineSize = 12,
-                startingAmmo = 84,
-                maxAmmo = 120,
-                pierce = 0
-            });
-            definitions.Add(new WeaponDefinition
-            {
-                name = "Bark Scattergun",
-                shortName = "SHOTGUN",
-                color = new Color(0.82f, 0.42f, 0.2f),
-                damage = 11f,
-                shotInterval = 0.72f,
-                projectileSpeed = 23f,
-                pellets = 6,
-                spreadDegrees = 16f,
-                magazineSize = 6,
-                startingAmmo = 30,
-                maxAmmo = 54,
-                pierce = 0
-            });
-            definitions.Add(new WeaponDefinition
-            {
-                name = "Firefly SMG",
-                shortName = "SMG",
-                color = new Color(0.35f, 0.95f, 0.66f),
-                damage = 9f,
-                shotInterval = 0.085f,
-                projectileSpeed = 31f,
-                pellets = 1,
-                spreadDegrees = 5f,
-                magazineSize = 32,
-                startingAmmo = 180,
-                maxAmmo = 260,
-                pierce = 0
-            });
-            definitions.Add(new WeaponDefinition
-            {
-                name = "Moonspike Rifle",
-                shortName = "RIFLE",
-                color = new Color(0.62f, 0.72f, 1f),
-                damage = 58f,
-                shotInterval = 0.85f,
-                projectileSpeed = 40f,
-                pellets = 1,
-                spreadDegrees = 0f,
-                magazineSize = 4,
-                startingAmmo = 18,
-                maxAmmo = 32,
-                pierce = 2
-            });
+            if(PrototypeInput.Down(GameAction.Interact))G.Interact();
+            if(transform.position.y< -7)G.BeginDefeat("gallery.trap.fall");
+            float target=!grounded?1.65f:Sliding?1.3f:crouched?.75f:Mathf.Abs(body.linearVelocity.x)<.15f?1:running?1.45f:1.15f;
+            spread=Mathf.MoveTowards(spread,target,Time.deltaTime*10);
+            visual.gameObject.SetActive(invincible<=0||Mathf.FloorToInt(Time.time*18)%2==0);
         }
-
-        private void Update()
+        void FixedUpdate()
         {
-            if (dead || Keyboard.current == null || Mouse.current == null)
+            if(G.Mode!=GameMode.Playing&&G.Mode!=GameMode.WeaponWheel)return;
+            grounded=false;foreach(var h in Physics2D.BoxCastAll((Vector2)transform.position+Vector2.down*.67f,new Vector2(.48f,.04f),0,Vector2.down,.1f))if(Terrain(h.collider)){grounded=true;break;}
+            grace=grounded&&body.linearVelocity.y<=.2f?.12f:grace-Time.fixedDeltaTime;jumpBuffer-=Time.fixedDeltaTime;
+            if(WeaponWheelOpen){body.linearVelocity=new Vector2(0,body.linearVelocity.y);jumpBuffer=0;return;}
+            float input=(PrototypeInput.Held(GameAction.Right)?1:0)-(PrototypeInput.Held(GameAction.Left)?1:0);
+            if(input!=0)G.Learn(running?"run":"move");
+            SetCrouch(grounded&&(PrototypeInput.Held(GameAction.Crouch)||Sliding));if(crouched)G.Learn("crouch");
+            float target=input*(crouched?2.2f:running?7:4.5f);
+            if(Sliding){target=slideDir*Mathf.Lerp(2.2f,8,slide/.45f);slide-=Time.fixedDeltaTime;G.Effects.Dust(transform.position+Vector3.down*.65f);}
+            body.linearVelocity=new Vector2(Mathf.MoveTowards(body.linearVelocity.x,target,(grounded?35:30)*Time.fixedDeltaTime),body.linearVelocity.y);
+            if(jumpBuffer>0&&grace>0){SetCrouch(false);if(!crouched){body.linearVelocity=new Vector2(body.linearVelocity.x,16);jumpBuffer=0;grace=0;grounded=false;slide=0;G.Audio.Play("jump");G.ImportedEffects.Play("dust",(Vector2)transform.position+Vector2.down*.65f,.25f,.6f);}}
+            // Small ceiling-corner correction only into collision-free space.
+            if(body.linearVelocity.y>0&&!grounded)
             {
-                return;
-            }
-
-            UpdateAim();
-            UpdateWeaponWheel();
-            UpdateJumpInput();
-            UpdateRegeneration();
-            contactDamageLock -= Time.deltaTime;
-
-            if (!weaponWheelOpen && Mouse.current.leftButton.isPressed)
-            {
-                TryShoot();
-            }
-
-            if (Keyboard.current.rKey.wasPressedThisFrame)
-            {
-                BeginRespawn();
-            }
-
-            if (transform.position.y < -12f)
-            {
-                TakeDamage(999f, Vector2.up);
+                var above=Physics2D.OverlapBoxAll((Vector2)transform.position+Vector2.up*.79f,new Vector2(.56f,.08f),0);bool blocked=false;foreach(var c in above)if(Terrain(c))blocked=true;
+                if(blocked)foreach(float side in new[]{-.12f,.12f}){bool free=true;foreach(var c in Physics2D.OverlapBoxAll((Vector2)transform.position+new Vector2(side,.04f),new Vector2(.63f,1.48f),0))if(Terrain(c))free=false;if(free){body.position+=Vector2.right*side;break;}}
             }
         }
-
-        private void FixedUpdate()
+        bool Terrain(Collider2D c)=>c!=null&&c!=bodyCollider&&!c.isTrigger&&c.GetComponentInParent<PrototypeEnemy>()==null;
+        void SetCrouch(bool value)
         {
-            if (dead || Keyboard.current == null)
-            {
-                return;
-            }
-
-            float input = 0f;
-            if (Keyboard.current.aKey.isPressed)
-            {
-                input -= 1f;
-            }
-            if (Keyboard.current.dKey.isPressed)
-            {
-                input += 1f;
-            }
-
-            float targetSpeed = input * 7.2f;
-            body.linearVelocity = new Vector2(Mathf.MoveTowards(body.linearVelocity.x, targetSpeed, 35f * Time.fixedDeltaTime), body.linearVelocity.y);
-
-            bool grounded = IsGrounded();
-            groundedGrace = grounded ? 0.12f : groundedGrace - Time.fixedDeltaTime;
-            jumpBuffer -= Time.fixedDeltaTime;
-            if (jumpBuffer > 0f && groundedGrace > 0f)
-            {
-                body.linearVelocity = new Vector2(body.linearVelocity.x, 11.4f);
-                jumpBuffer = 0f;
-                groundedGrace = 0f;
-            }
-
-            if (input != 0f && Mathf.Abs(aimDirection.x) < 0.12f)
-            {
-                visualRoot.localScale = new Vector3(Mathf.Sign(input), 1f, 1f);
-            }
+            if(!value&&crouched)foreach(var c in Physics2D.OverlapBoxAll((Vector2)transform.position+Vector2.up*.42f,new Vector2(.6f,.58f),0))if(Terrain(c)){value=true;break;}
+            crouched=value;bodyCollider.size=new Vector2(.65f,value?.85f:1.45f);bodyCollider.offset=new Vector2(0,value?-.275f:.025f);gunPivot.localPosition=new Vector3(0,value?-.23f:.18f,0);
         }
-
-        private bool IsGrounded()
+        public void OpenWheel(){hover=-1;jumpBuffer=0;G.SetMode(GameMode.WeaponWheel);SampleWheel();G.Learn("wheel");}
+        void SampleWheel()
         {
-            Vector2 origin = (Vector2)transform.position + Vector2.down * 0.68f;
-            RaycastHit2D[] hits = Physics2D.BoxCastAll(origin, new Vector2(0.55f, 0.08f), 0f, Vector2.down, 0.12f);
-            for (int i = 0; i < hits.Length; i++)
-            {
-                if (hits[i].collider != null && hits[i].collider != bodyCollider && !hits[i].collider.isTrigger)
-                {
-                    return true;
-                }
-            }
-            return false;
+            float s=Mathf.Min(Screen.width/1280f,Screen.height/720f);
+            wheelCursor=Mouse.current==null?Vector2.zero:(Mouse.current.position.ReadValue()-new Vector2(Screen.width,Screen.height)*.5f)/s;
+            if(wheelCursor.magnitude<65){hover=-1;return;}
+            float angle=Mathf.Repeat(90-Mathf.Atan2(wheelCursor.y,wheelCursor.x)*Mathf.Rad2Deg,360);
+            hover=Mathf.RoundToInt(angle/(360f/definitions.Count))%definitions.Count;
         }
-
-        private void UpdateJumpInput()
+        void UpdateWheel(){SampleWheel();if(!PrototypeInput.Held(GameAction.Wheel))CloseWheel(true);}
+        public void CloseWheel(bool apply){if(apply&&CanSelect(hover))Equip(hover);hover=-1;G.SetMode(GameMode.Playing);}
+        public void Equip(int i){if(!CanSelect(i))return;if(i!=active)reloading=false;active=i;UpdateWeaponVisual();if(!Melee&&magazines[i]==0&&ammo[i]>0)StartReload();}
+        public void StartReload(){var w=definitions[active];if(Melee||reloading||magazines[active]>=w.magazineSize||ammo[active]<=0)return;reloading=true;reload=w.reloadTime;G.Audio.Play("reload");G.Learn("reload");}
+        void TickReload(){if(!reloading)return;reload-=Time.deltaTime;if(reload>0)return;var w=definitions[active];int n=Mathf.Min(ammo[active],active==1?1:w.magazineSize-magazines[active]);magazines[active]+=n;ammo[active]-=n;reloading=active==1&&ammo[active]>0&&magazines[active]<w.magazineSize;reload=w.reloadTime;G.Audio.Play("load");}
+        public void TryShoot()
         {
-            if (Keyboard.current.spaceKey.wasPressedThisFrame || Keyboard.current.wKey.wasPressedThisFrame)
+            if(G.Mode!=GameMode.Playing||Time.time<nextFire[active]||reloading)return;
+            if(!Melee&&magazines[active]<=0){if(ammo[active]>0){StartReload();return;}Equip(PrototypeCatalog.Fallback(active,unlocked,magazines,ammo));return;}
+            var w=definitions[active];nextFire[active]=Time.time+w.shotInterval;float damage=w.damage*(1+.12f*Mathf.Max(0,PrototypeSave.Data.models[active]-1));
+            if(courierVisual!=null)courierVisual.Shot(active);
+            bool hit=false;
+            if(Melee)
             {
-                jumpBuffer = 0.13f;
+                var seen=new HashSet<PrototypeEnemy>();foreach(var c in Physics2D.OverlapCircleAll(gunPivot.position,w.range))
+                {var e=c.GetComponentInParent<PrototypeEnemy>();if(e==null||!e.IsAlive||!seen.Add(e))continue;Vector2 d=c.bounds.center-gunPivot.position;if(Vector2.Angle(aim,d)>65||PrototypeCombat.Blocked(gunPivot.position,c.bounds.center))continue;e.TakeHit(damage,d.normalized,c.ClosestPoint(gunPivot.position),false);hit=true;}
+                G.Effects.Burst((Vector2)gunPivot.position+aim*.9f,w.color,5);
             }
-
-            if ((Keyboard.current.spaceKey.wasReleasedThisFrame || Keyboard.current.wKey.wasReleasedThisFrame) && body.linearVelocity.y > 3f)
+            else
             {
-                body.linearVelocity = new Vector2(body.linearVelocity.x, body.linearVelocity.y * 0.55f);
+                Vector2 muzzle=(Vector2)gunPivot.position+aim*.72f;
+                Vector2 attachedMuzzle=default;
+                bool rigMuzzle=courierVisual!=null&&courierVisual.TryGetShotMuzzle(out attachedMuzzle);
+                if(rigMuzzle)muzzle=attachedMuzzle;
+                Transform muzzleAnchor=rigMuzzle?courierVisual.Rig.MuzzleAnchor:null;
+                magazines[active]--;for(int i=0;i<w.pellets;i++){Vector2 d=Quaternion.Euler(0,0,UnityEngine.Random.Range(-Spread,Spread))*aim;hit|=PrototypeCombat.Hitscan(gunPivot.position,muzzle,d,w.range,damage,w.pierce,w.color,muzzleAnchor);}
+                G.Effects.Muzzle(rigMuzzle?muzzle:(Vector2)gunPivot.position+aim*.85f,aim,w.color);
             }
+            G.Audio.Play(Melee?"hit":"shot"+active);G.Follow.Kick(active==1?.12f:active==3?.1f:.025f);G.Learn("shoot");
+            if(hit&&(active==1||active==3))G.HitStop(.045f);
+            if(!Melee&&magazines[active]==0){if(ammo[active]>0)StartReload();else Equip(PrototypeCatalog.Fallback(active,unlocked,magazines,ammo));}
         }
-
-        private void UpdateAim()
+        public void TakeDamage(float n,Vector2 d)=>ReceiveAttack(n,d,null);
+        public void ReceiveAttack(float n,Vector2 d,PrototypeEnemy owner){G.QueueDamage(this,n,d,owner);}
+        readonly HashSet<int> receivedAttacks=new HashSet<int>(); public void ApplyDamage(float amount,Vector2 direction,PrototypeEnemy attacker,string trap="",int attackId=0)
         {
-            if (mainCamera == null)
-            {
-                mainCamera = Camera.main;
-            }
-
-            Vector3 mouseWorld = mainCamera.ScreenToWorldPoint(Mouse.current.position.ReadValue());
-            Vector2 direction = (Vector2)(mouseWorld - gunPivot.position);
-            if (direction.sqrMagnitude > 0.01f)
-            {
-                aimDirection = direction.normalized;
-            }
-
-            float angle = Mathf.Atan2(aimDirection.y, aimDirection.x) * Mathf.Rad2Deg;
-            gunPivot.rotation = Quaternion.Euler(0f, 0f, angle);
-            gunPivot.localScale = new Vector3(1f, aimDirection.x < 0f ? -1f : 1f, 1f);
-            visualRoot.localScale = new Vector3(aimDirection.x < 0f ? -1f : 1f, 1f, 1f);
+            if(!IsAlive||invincible>0||(G.Mode!=GameMode.Playing&&G.Mode!=GameMode.WeaponWheel)||G.BossDead)return;
+            if(attackId!=0&&!receivedAttacks.Add(attackId))return;if(receivedAttacks.Count>512)receivedAttacks.Clear();health=Mathf.Max(0,health-amount);lastDamage=Time.time;invincible=.7f;slide=0;body.linearVelocity=new Vector2(direction.x*4,Mathf.Max(body.linearVelocity.y,3));G.DamageFlash=.6f;G.DamageDirection=direction.x;G.Audio.Play("hurt");G.ImportedEffects.Play("hit",transform.position,.28f,.3f,new Color(.97f,.57f,.37f));G.Follow.Kick(.18f);
+            if(health<=0){reloading=false;if(attacker!=null)G.BeginStruggle(attacker);else G.BeginDefeat(string.IsNullOrEmpty(trap)?"gallery.trap.mist":trap);}
         }
-
-        private void UpdateWeaponWheel()
+        public void Escape(Vector2 d)
         {
-            bool qHeld = Keyboard.current.qKey.isPressed;
-            if (qHeld && !weaponWheelOpen)
-            {
-                weaponWheelOpen = true;
-                wheelHoverIndex = activeWeapon;
-                Time.timeScale = 0.06f;
-                Time.fixedDeltaTime = 0.02f * Time.timeScale;
-            }
-
-            if (weaponWheelOpen)
-            {
-                Vector2 fromCenter = Mouse.current.position.ReadValue() - new Vector2(Screen.width * 0.5f, Screen.height * 0.5f);
-                if (fromCenter.sqrMagnitude > 900f)
-                {
-                    float angle = Mathf.Atan2(fromCenter.y, fromCenter.x) * Mathf.Rad2Deg;
-                    if (angle < 0f)
-                    {
-                        angle += 360f;
-                    }
-                    wheelHoverIndex = Mathf.FloorToInt((angle + 45f) / 90f) % 4;
-                }
-            }
-
-            if (!qHeld && weaponWheelOpen)
-            {
-                weaponWheelOpen = false;
-                Time.timeScale = 1f;
-                Time.fixedDeltaTime = 0.02f;
-                if (unlocked[wheelHoverIndex])
-                {
-                    activeWeapon = wheelHoverIndex;
-                    UpdateWeaponVisual();
-                }
-            }
+            health=5;invincible=2;lastDamage=Time.time;slide=0;visual.gameObject.SetActive(true);BlockHeldShot();
+            float side=d.x<0?-1:1;Vector2 destination=(Vector2)transform.position+Vector2.right*side*.8f;bool safe=true;
+            foreach(var c in Physics2D.OverlapBoxAll(destination+bodyCollider.offset,new Vector2(.62f,crouched?.8f:1.39f),0))if(Terrain(c)||c.GetComponent<PrototypeHazard>()!=null||c.GetComponent<PrototypeStageHazard>()!=null)safe=false; foreach(var h in Physics2D.BoxCastAll((Vector2)transform.position+bodyCollider.offset,new Vector2(.6f,crouched?.78f:1.37f),0,Vector2.right*side,.8f))if(Terrain(h.collider))safe=false; bool supported=false;foreach(var h in Physics2D.RaycastAll(destination,Vector2.down,1))if(Terrain(h.collider))supported=true;if(!supported)safe=false;
+            if(safe)body.position=destination;body.linearVelocity=Vector2.zero;G.ImportedEffects.Play("escape",(Vector2)transform.position+Vector2.down*.65f,.45f,.8f);
         }
-
-        private void TryShoot()
+        public bool Heal(float n){if(health>=100)return false;health=Mathf.Min(100,health+n);G.ImportedEffects.Play("heal",transform.position,.3f,1.1f,new Color(.43f,.92f,.68f));return true;}
+        public int AcceptAmmo(int i,int amount){if(i<0||i>=PrototypeCatalog.Count||i==PrototypeCatalog.Melee)return 0;int n=Mathf.Min(amount,Mathf.Max(0,definitions[i].maxAmmo-ammo[i]));ammo[i]+=n;return n;}
+        public bool AddAmmo(int i,int amount)=>AcceptAmmo(i,amount)>0;
+        public bool UnlockWeapon(int i,int model=1,int supplyAmount=-1)
         {
-            WeaponDefinition weapon = definitions[activeWeapon];
-            if (Time.unscaledTime < lastShotTime + weapon.shotInterval || ammo[activeWeapon] <= 0)
-            {
-                return;
-            }
-
-            lastShotTime = Time.unscaledTime;
-            ammo[activeWeapon]--;
-            for (int i = 0; i < weapon.pellets; i++)
-            {
-                float spread = weapon.pellets == 1
-                    ? UnityEngine.Random.Range(-weapon.spreadDegrees, weapon.spreadDegrees)
-                    : Mathf.Lerp(-weapon.spreadDegrees, weapon.spreadDegrees, i / (float)(weapon.pellets - 1));
-                Vector2 direction = Quaternion.Euler(0f, 0f, spread) * aimDirection;
-                PrototypeProjectile.Create(
-                    (Vector2)gunPivot.position + direction * 0.82f,
-                    direction,
-                    weapon.projectileSpeed,
-                    weapon.damage,
-                    true,
-                    weapon.color,
-                    weapon.pierce);
-            }
-
-            body.AddForce(-aimDirection * (activeWeapon == 1 ? 1.7f : activeWeapon == 3 ? 1.1f : 0.25f), ForceMode2D.Impulse);
+            var d=PrototypeSave.Data;string id=PrototypeCatalog.ModelId(i,model);bool collected=!d.acquiredModels.Contains(id);if(collected){d.acquiredModels.Add(id);G.NewWeapons.Add(definitions[i].shortName+" Mk."+model);}
+            if(d.models[i]>=model){bool supplied=AddAmmo(i,supplyAmount<0?definitions[i].magazineSize:supplyAmount);if(collected)PrototypeSave.Save();return collected||supplied;}
+            unlocked[i]=true;d.models[i]=model;definitions[i].magazineSize=PrototypeCatalog.Capacity(i,model);magazines[i]=definitions[i].magazineSize;
+            d.revisions[i]++;d.safeMagazine[i]=magazines[i];d.safeReserve[i]=ammo[i];PrototypeSave.Save();Equip(i);G.ShowMessage(definitions[i].name+" Mk."+model+" 획득",3);G.Audio.Play("pickup");return true;
         }
-
-        public void TakeDamage(float amount, Vector2 hitDirection)
+        public void ActivateCheckpoint(Vector2 pos,string id,int ordinal=1)
         {
-            if (dead || contactDamageLock > 0f)
-            {
-                return;
-            }
-
-            health = Mathf.Max(0f, health - amount);
-            lastDamageTime = Time.time;
-            contactDamageLock = 0.35f;
-            body.AddForce((hitDirection.normalized + Vector2.up * 0.45f) * 4f, ForceMode2D.Impulse);
-            PrototypeGame.Instance.ShowMessage("OUCH!", 0.5f);
-            if (health <= 0f)
-            {
-                BeginRespawn();
-            }
+            health=100;var d=PrototypeSave.Data;
+            if(!d.checkpoint.valid||ordinal>d.checkpoint.ordinal){var c=Snapshot(id,ordinal);c.x=pos.x;c.y=pos.y;d.checkpoint=c;PrototypeSave.Save();G.ShowMessage("체크포인트 · 체력 회복 / 현재 탄약 저장",2.4f);}
+            else G.ShowMessage("등불 재방문 · 체력만 회복",2.4f);
+            G.Audio.Play("checkpoint");G.ImportedEffects.Play("checkpoint",pos+Vector2.up*.6f,.4f,1.2f);
         }
-
-        public void Heal(float amount)
-        {
-            health = Mathf.Min(MaxHealth, health + amount);
-        }
-
-        private void UpdateRegeneration()
-        {
-            const float regenerationCap = 30f;
-            if (health < regenerationCap && Time.time > lastDamageTime + 3f)
-            {
-                health = Mathf.MoveTowards(health, regenerationCap, 11f * Time.deltaTime);
-            }
-        }
-
-        public void UnlockWeapon(int index)
-        {
-            if (index < 0 || index >= unlocked.Length)
-            {
-                return;
-            }
-
-            bool firstUnlock = !unlocked[index];
-            unlocked[index] = true;
-            ammo[index] = Mathf.Min(definitions[index].maxAmmo, ammo[index] + definitions[index].startingAmmo);
-            activeWeapon = index;
-            UpdateWeaponVisual();
-            PrototypeGame.Instance.ShowMessage(firstUnlock ? definitions[index].name + " acquired" : definitions[index].shortName + " ammo", 2f);
-        }
-
-        public void AddAmmo(int weaponIndex, int amount)
-        {
-            if (weaponIndex < 0 || weaponIndex >= ammo.Length || !unlocked[weaponIndex])
-            {
-                return;
-            }
-            ammo[weaponIndex] = Mathf.Min(definitions[weaponIndex].maxAmmo, ammo[weaponIndex] + amount);
-        }
-
-        public void RefillUnlockedWeapons()
-        {
-            for (int i = 0; i < ammo.Length; i++)
-            {
-                if (unlocked[i])
-                {
-                    ammo[i] = Mathf.Max(ammo[i], Mathf.CeilToInt(definitions[i].startingAmmo * 0.65f));
-                }
-            }
-        }
-
-        public void ActivateCheckpoint(Vector2 respawnPosition)
-        {
-            health = MaxHealth;
-            RefillUnlockedWeapons();
-            PlayerSnapshot snapshot = new PlayerSnapshot
-            {
-                valid = true,
-                checkpointPosition = respawnPosition,
-                unlockedWeapons = (bool[])unlocked.Clone(),
-                ammunition = (int[])ammo.Clone(),
-                activeWeapon = activeWeapon
-            };
-            PrototypeSession.Snapshot = snapshot;
-            PrototypeGame.Instance.ShowMessage("CHECKPOINT  •  health and supplies restored", 2.5f);
-        }
-
-        private void ApplySnapshotIfPresent()
-        {
-            PlayerSnapshot snapshot = PrototypeSession.Snapshot;
-            if (!snapshot.valid)
-            {
-                return;
-            }
-
-            transform.position = snapshot.checkpointPosition;
-            if (snapshot.unlockedWeapons != null)
-            {
-                Array.Copy(snapshot.unlockedWeapons, unlocked, Mathf.Min(unlocked.Length, snapshot.unlockedWeapons.Length));
-            }
-            if (snapshot.ammunition != null)
-            {
-                Array.Copy(snapshot.ammunition, ammo, Mathf.Min(ammo.Length, snapshot.ammunition.Length));
-            }
-            activeWeapon = Mathf.Clamp(snapshot.activeWeapon, 0, unlocked.Length - 1);
-        }
-
-        private void UpdateWeaponVisual()
-        {
-            if (gunRenderer != null && definitions.Count > activeWeapon)
-            {
-                gunRenderer.color = definitions[activeWeapon].color;
-                Vector3 scale = gunRenderer.transform.localScale;
-                scale.x = activeWeapon == 1 ? 1.15f : activeWeapon == 3 ? 1.35f : activeWeapon == 2 ? 0.95f : 0.82f;
-                gunRenderer.transform.localScale = scale;
-            }
-        }
-
-        private void BeginRespawn()
-        {
-            if (dead)
-            {
-                return;
-            }
-            dead = true;
-            Time.timeScale = 1f;
-            Time.fixedDeltaTime = 0.02f;
-            PrototypeGame.Instance.ShowMessage("Returning to checkpoint...", 1f);
-            Invoke("ReloadScene", 0.85f);
-        }
-
-        private void ReloadScene()
-        {
-            SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
-        }
+        void UpdateWeaponVisual(){if(courierVisual!=null){gun.enabled=false;gripVisual.SetActive(false);if(shotgunVisual!=null)shotgunVisual.SetActive(false);return;}bool modeled=active==1&&shotgunVisual!=null;if(shotgunVisual!=null)shotgunVisual.SetActive(modeled);gun.enabled=!modeled;gripVisual.SetActive(!modeled&&!Melee);gun.color=definitions[active].color;gun.transform.localScale=new Vector3(Melee?.55f:active==3?1.2f:active==1?.95f:.7f,Melee?.09f:.17f,1);}
+        public void BlockHeldShot(){shotBlocked=true;}
+        public void ClearBufferedInput(){jumpBuffer=0;runToggle=false;} public void FreezeMotion(){body.linearVelocity=Vector2.zero;jumpBuffer=0;slide=0;reloading=false;visual.gameObject.SetActive(true);}
+        public void SetStrugglePosition(Vector2 position){body.position=position;transform.position=position;Physics2D.SyncTransforms();}
+        public void PrepareStrugglePose(){SetCrouch(false);grounded=true;FreezeMotion();visual.localScale=new Vector3(aim.x<0?-1:1,crouched?.65f:1,1);visual.localPosition=new Vector3(0,crouched?-.25f:0,0);}
+        public void WalkExit(float dt){transform.position+=Vector3.right*2*dt;}
+        public void DebugSetHealth(float value){health=value;invincible=0;}
+        public void DebugAim(Vector2 value){aim=value.normalized;}
     }
 }

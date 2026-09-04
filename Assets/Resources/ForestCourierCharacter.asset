@@ -1,0 +1,232 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b9b7fcd72b16814b8e8a2712be8441c, type: 3}
+  m_Name: ForestCourierCharacter
+  m_EditorClassIdentifier: ForestGunPrototype::ForestGunPrototype.PrototypeCourierArt
+  actions:
+  - id: idle
+    fps: 6
+    loop: 1
+    material: {fileID: 2100000, guid: bd7fa47d7c325ef4ba8cf7f123443e65, type: 2}
+    frames:
+    - mesh: {fileID: 4300000, guid: 781fd698aa9699645ad09b8486f64c01, type: 2}
+      legs: {fileID: 4300000, guid: e30238be704379948a43a1b32142bb01, type: 2}
+    - mesh: {fileID: 4300000, guid: 2d1aeb1284a3ece418c9ca86fcb40693, type: 2}
+      legs: {fileID: 4300000, guid: ea58b084ec0901f43b8cb2921d488aa5, type: 2}
+    - mesh: {fileID: 4300000, guid: 0ebbcdad65b48ef46b7a54a75320c3c6, type: 2}
+      legs: {fileID: 4300000, guid: bb0707dafda514c4d8b455afe42292cc, type: 2}
+    - mesh: {fileID: 4300000, guid: 8f8e73b97f4272e478f7c963d4f6b6a0, type: 2}
+      legs: {fileID: 4300000, guid: 9ce55d644b204454590d83cf59facbd1, type: 2}
+  - id: walk
+    fps: 10
+    loop: 1
+    material: {fileID: 2100000, guid: b2cd44bd6a2ad4c4fb7c761fb99c4096, type: 2}
+    frames:
+    - mesh: {fileID: 4300000, guid: 6efc017d14368254d965eb4fe671e32b, type: 2}
+      legs: {fileID: 4300000, guid: cc37d3f0270d95e449f3c4afbd5ed157, type: 2}
+    - mesh: {fileID: 4300000, guid: 43673dd27c5dfa744a8f6e5b43cbf304, type: 2}
+      legs: {fileID: 4300000, guid: 78aebfd5ebc231e4784731be2924ecf9, type: 2}
+    - mesh: {fileID: 4300000, guid: 1ddce549e54101a4bab426df813a1324, type: 2}
+      legs: {fileID: 4300000, guid: 3d4a69ddbc0c5124e808c439dc7a26a7, type: 2}
+    - mesh: {fileID: 4300000, guid: d78f9e37a4a6d6a469871bf16840782a, type: 2}
+      legs: {fileID: 4300000, guid: a1832dfae6d795442ac0a1ae7b815416, type: 2}
+    - mesh: {fileID: 4300000, guid: 36a54283e4a97a04a8914d515f4702aa, type: 2}
+      legs: {fileID: 4300000, guid: e2061709b9da43c4da79ec88e9dcc33d, type: 2}
+    - mesh: {fileID: 4300000, guid: a98a388400b54b545abea7efa8a838c1, type: 2}
+      legs: {fileID: 4300000, guid: fd469aaf7cd1d1341b9c4edebca97803, type: 2}
+    - mesh: {fileID: 4300000, guid: 9cf21f4d8b006604989ccdd5a0130918, type: 2}
+      legs: {fileID: 4300000, guid: 4c0bafff08bb66b4f943626b94c7267b, type: 2}
+    - mesh: {fileID: 4300000, guid: e18f5d8b35555e0468f77bd3aed5d9b0, type: 2}
+      legs: {fileID: 4300000, guid: 052fedbf5b1c6854d9b41debbc74c8ad, type: 2}
+  - id: run
+    fps: 12
+    loop: 1
+    material: {fileID: 2100000, guid: 98246f8ab3c95d245b9745817ef00531, type: 2}
+    frames:
+    - mesh: {fileID: 4300000, guid: f290ac8ab4ebd3946b7ff0094e293161, type: 2}
+      legs: {fileID: 4300000, guid: 751b47b2620b69a4f909d26b43f99761, type: 2}
+    - mesh: {fileID: 4300000, guid: 2fbfd715e70d0754facb1029b21bd1b0, type: 2}
+      legs: {fileID: 4300000, guid: 29e8800589fe1ab45918a5c82f709709, type: 2}
+    - mesh: {fileID: 4300000, guid: 0d9aee13ba1ab6b4aa22917b35a785c5, type: 2}
+      legs: {fileID: 4300000, guid: 9b096780683881c4aadd31106399995c, type: 2}
+    - mesh: {fileID: 4300000, guid: 558f2f71c906c8347a2efa310f73fbe8, type: 2}
+      legs: {fileID: 4300000, guid: f6cbda006c214674cbb1caea5f370b72, type: 2}
+    - mesh: {fileID: 4300000, guid: 9bbdac5da974e8242af77a887b41ecce, type: 2}
+      legs: {fileID: 4300000, guid: 772926009db7d7e4a9e1c91d9c1a7b1e, type: 2}
+    - mesh: {fileID: 4300000, guid: 9da0dbeb0f1b87541bf652fbf9906a6b, type: 2}
+      legs: {fileID: 4300000, guid: 032c983957ab9c84f937e3d9eab2d813, type: 2}
+    - mesh: {fileID: 4300000, guid: 7c35173962026cc478a1686d49bc68a2, type: 2}
+      legs: {fileID: 4300000, guid: 7fab240960e8e5d4a819b4b1a4feeb35, type: 2}
+    - mesh: {fileID: 4300000, guid: d3f140102ceb10d42aa1f5501fbc992e, type: 2}
+      legs: {fileID: 4300000, guid: 466ff625f165fc64588289e6ed76aa91, type: 2}
+  - id: jump
+    fps: 10
+    loop: 0
+    material: {fileID: 2100000, guid: ec6f8b83bedb3654da4680843b9c5aad, type: 2}
+    frames:
+    - mesh: {fileID: 4300000, guid: 416083e7c6daaf54b83deb27ccf92cab, type: 2}
+      legs: {fileID: 0}
+    - mesh: {fileID: 4300000, guid: a40007064aec4b746a4ff64ffe88fe0d, type: 2}
+      legs: {fileID: 0}
+    - mesh: {fileID: 4300000, guid: c577515e845f3684d952d2bdc052d28a, type: 2}
+      legs: {fileID: 0}
+    - mesh: {fileID: 4300000, guid: 59f4f7677ff0f494a989cf236c2aee57, type: 2}
+      legs: {fileID: 0}
+    - mesh: {fileID: 4300000, guid: 948852a5659a418498c0a55d1138a7b7, type: 2}
+      legs: {fileID: 0}
+    - mesh: {fileID: 4300000, guid: d9e6b25e12398eb4bbcfa25db3dc2c98, type: 2}
+      legs: {fileID: 0}
+  - id: crouch
+    fps: 10
+    loop: 0
+    material: {fileID: 2100000, guid: 8afc8e0e981db6044832b18e153a5bb6, type: 2}
+    frames:
+    - mesh: {fileID: 4300000, guid: 5076cedc904ef2248a31a5eece2c4223, type: 2}
+      legs: {fileID: 0}
+    - mesh: {fileID: 4300000, guid: 46e353e2603d6684b898aab788f28e11, type: 2}
+      legs: {fileID: 0}
+    - mesh: {fileID: 4300000, guid: a6b88781853847243a31697dcec2c086, type: 2}
+      legs: {fileID: 0}
+    - mesh: {fileID: 4300000, guid: 03f84e5564c91f24bad4beeea2d2f46c, type: 2}
+      legs: {fileID: 0}
+  - id: crouch-walk
+    fps: 8
+    loop: 1
+    material: {fileID: 2100000, guid: 0303f8c999169634bbf28e3804f13b13, type: 2}
+    frames:
+    - mesh: {fileID: 4300000, guid: d96c358484dae79459a205a30e200131, type: 2}
+      legs: {fileID: 0}
+    - mesh: {fileID: 4300000, guid: 583b79d9a1dce5042a042cf6c225d74d, type: 2}
+      legs: {fileID: 0}
+    - mesh: {fileID: 4300000, guid: 92c4bc40f8641f84e9525754480f7f23, type: 2}
+      legs: {fileID: 0}
+    - mesh: {fileID: 4300000, guid: ee743e42d40db714a962916dbfb498cc, type: 2}
+      legs: {fileID: 0}
+    - mesh: {fileID: 4300000, guid: 655af46f1a82dd040a6b0b6a81ca6e87, type: 2}
+      legs: {fileID: 0}
+    - mesh: {fileID: 4300000, guid: be0eba075a0bfdd4f85fd60e57d6283a, type: 2}
+      legs: {fileID: 0}
+  - id: slide
+    fps: 12
+    loop: 0
+    material: {fileID: 2100000, guid: 8a708a366cb9e4d45b5307d59bbe44d8, type: 2}
+    frames:
+    - mesh: {fileID: 4300000, guid: 414612423711f184a824e1a7d940c9f9, type: 2}
+      legs: {fileID: 0}
+    - mesh: {fileID: 4300000, guid: 5666af1b5b075b5449a7e5cf7e704906, type: 2}
+      legs: {fileID: 0}
+    - mesh: {fileID: 4300000, guid: 1a2d38d66c3fc2a48bd70ddc2e903ec3, type: 2}
+      legs: {fileID: 0}
+    - mesh: {fileID: 4300000, guid: a8a41d5421c9eb8418abb8768aeb809a, type: 2}
+      legs: {fileID: 0}
+    - mesh: {fileID: 4300000, guid: 2da8b566dbe7df5439ad821bd575e983, type: 2}
+      legs: {fileID: 0}
+    - mesh: {fileID: 4300000, guid: b735aff7a591f2b44a6821afb3422ace, type: 2}
+      legs: {fileID: 0}
+  - id: pistol-reload
+    fps: 8
+    loop: 0
+    material: {fileID: 2100000, guid: fc64024f58f7bee4eb335997f60f42ff, type: 2}
+    frames:
+    - mesh: {fileID: 4300000, guid: cbdfedf509be40944a18fe1a245ecd65, type: 2}
+      legs: {fileID: 0}
+    - mesh: {fileID: 4300000, guid: ceb080225e423d84da7e1d89460a8f0c, type: 2}
+      legs: {fileID: 0}
+    - mesh: {fileID: 4300000, guid: b6092a95d283dc34eb40d652ab86d8de, type: 2}
+      legs: {fileID: 0}
+    - mesh: {fileID: 4300000, guid: ef18f4ec93a60c848adaae3aaf4004d2, type: 2}
+      legs: {fileID: 0}
+    - mesh: {fileID: 4300000, guid: b133b4af08c5d7c4191adec74adc15a5, type: 2}
+      legs: {fileID: 0}
+    - mesh: {fileID: 4300000, guid: c910c7089c107964c89c1955cc9c9663, type: 2}
+      legs: {fileID: 0}
+  - id: shell-load
+    fps: 8
+    loop: 1
+    material: {fileID: 2100000, guid: 1ff75e9ffcb70334895edaa1c4c2448f, type: 2}
+    frames:
+    - mesh: {fileID: 4300000, guid: 2773969cfe7287a4f98229d9e21a8de1, type: 2}
+      legs: {fileID: 0}
+    - mesh: {fileID: 4300000, guid: c3d69785138df2e4da0a6103f3aedd44, type: 2}
+      legs: {fileID: 0}
+    - mesh: {fileID: 4300000, guid: 8e1c9d37ab76a764ea519794cb0dc66b, type: 2}
+      legs: {fileID: 0}
+    - mesh: {fileID: 4300000, guid: d80e39a37f546ac4d835c247a93c764d, type: 2}
+      legs: {fileID: 0}
+  - id: pump
+    fps: 12
+    loop: 0
+    material: {fileID: 2100000, guid: 1a96f35469171c9478e9dd80e649080f, type: 2}
+    frames:
+    - mesh: {fileID: 4300000, guid: fe94c0329e9af4245b486ac01b25dc51, type: 2}
+      legs: {fileID: 0}
+    - mesh: {fileID: 4300000, guid: 997cbd6dd50f1f445a395c91de7c839b, type: 2}
+      legs: {fileID: 0}
+    - mesh: {fileID: 4300000, guid: ad84571093b758643bb9d1b001042489, type: 2}
+      legs: {fileID: 0}
+    - mesh: {fileID: 4300000, guid: ebef3204aa981b5489d0ab974c4eec95, type: 2}
+      legs: {fileID: 0}
+  - id: bolt
+    fps: 10
+    loop: 0
+    material: {fileID: 2100000, guid: e6d903e309457474cab620668bf16dc3, type: 2}
+    frames:
+    - mesh: {fileID: 4300000, guid: 7290cbd3b491ee74fae32d9edf4aafab, type: 2}
+      legs: {fileID: 0}
+    - mesh: {fileID: 4300000, guid: 5015debd1be3bb4439f18b1da956f273, type: 2}
+      legs: {fileID: 0}
+    - mesh: {fileID: 4300000, guid: 45802e5bb0744084c85216bc747f7803, type: 2}
+      legs: {fileID: 0}
+    - mesh: {fileID: 4300000, guid: e6ef6c8c3906031488ed5fe7fdf500a2, type: 2}
+      legs: {fileID: 0}
+  - id: melee
+    fps: 12
+    loop: 0
+    material: {fileID: 2100000, guid: d26902cd44cc27041a7cd6512f9920a6, type: 2}
+    frames:
+    - mesh: {fileID: 4300000, guid: 77ffc9e8d80ce3146b9ba52288073fba, type: 2}
+      legs: {fileID: 0}
+    - mesh: {fileID: 4300000, guid: b26fb5160d832ae4e9912dfaba3e5a05, type: 2}
+      legs: {fileID: 0}
+    - mesh: {fileID: 4300000, guid: 3597a3735bf3be7489eb10bdfb563a18, type: 2}
+      legs: {fileID: 0}
+    - mesh: {fileID: 4300000, guid: eeb95bebf32c3dc45841a8185e235eae, type: 2}
+      legs: {fileID: 0}
+    - mesh: {fileID: 4300000, guid: ba68d0c6120a09240a7d45cb6ecd78f7, type: 2}
+      legs: {fileID: 0}
+    - mesh: {fileID: 4300000, guid: 553f4d9f4f483794d92c0ff1b45c5871, type: 2}
+      legs: {fileID: 0}
+  parts:
+  - id: torso
+    mesh: {fileID: 4300000, guid: 75be7303c4e13904da8be3044cae608f, type: 2}
+    material: {fileID: 2100000, guid: 4d6cec01b1ac1ef45b02f045d0cf920b, type: 2}
+  - id: tail
+    mesh: {fileID: 4300000, guid: 1effb61dabb0fb84cae1389052501370, type: 2}
+    material: {fileID: 2100000, guid: 4d6cec01b1ac1ef45b02f045d0cf920b, type: 2}
+  - id: upper-arm
+    mesh: {fileID: 4300000, guid: 90e87ec15d6645340b97236430c842a9, type: 2}
+    material: {fileID: 2100000, guid: 4d6cec01b1ac1ef45b02f045d0cf920b, type: 2}
+  - id: forearm
+    mesh: {fileID: 4300000, guid: c882a3283595538449af095996b08fc3, type: 2}
+    material: {fileID: 2100000, guid: 4d6cec01b1ac1ef45b02f045d0cf920b, type: 2}
+  - id: field-pistol
+    mesh: {fileID: 4300000, guid: cace1fb4f6dd2b54e99af1bcfc9ac9ef, type: 2}
+    material: {fileID: 2100000, guid: 9ac5b1fbb419a4c4983f9b4e4115b53d, type: 2}
+  - id: field-shotgun
+    mesh: {fileID: 4300000, guid: 4413bb14105072e4f8fe2525fe45efeb, type: 2}
+    material: {fileID: 2100000, guid: eb87046c813ff97499dd64bafa2ae8dc, type: 2}
+  - id: field-smg
+    mesh: {fileID: 4300000, guid: ac9325ba243f2174d83961b554f9ee47, type: 2}
+    material: {fileID: 2100000, guid: 619ab6d256c4ff243a338e02bcdca3c4, type: 2}
+  - id: field-sniper
+    mesh: {fileID: 4300000, guid: b22c7fba3ae2ad04ea01e17179f9509d, type: 2}
+    material: {fileID: 2100000, guid: 655ba68ed0793734a8577bc000dc778f, type: 2}

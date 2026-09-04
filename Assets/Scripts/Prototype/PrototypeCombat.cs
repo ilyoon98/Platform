@@ -1,0 +1,78 @@
+using System.Collections.Generic;
+using UnityEngine;
+namespace ForestGunPrototype
+{
+    public sealed class PrototypeBulletPass : MonoBehaviour {}
+    public static class PrototypeCombat
+    {
+        public static bool IsWall(Collider2D c)=>c!=null&&!c.isTrigger&&c.GetComponentInParent<PrototypePlayer>()==null&&c.GetComponentInParent<PrototypeEnemy>()==null&&c.GetComponent<PrototypeBulletPass>()==null;
+        public static bool Blocked(Vector2 from,Vector2 to){foreach(var h in Physics2D.RaycastAll(from,(to-from).normalized,Vector2.Distance(from,to)))if(IsWall(h.collider))return true;return false;}
+        public static bool Hitscan(Vector2 origin,Vector2 muzzle,Vector2 direction,float range,float damage,int pierce,Color color,Transform muzzleAnchor=null)
+        {
+            // Trace from the character first. This catches overlapping enemies and walls before the muzzle.
+            Vector2 end=muzzle+direction*range;bool any=false;var seen=new HashSet<PrototypeEnemy>();int left=pierce;
+            foreach(var h in Physics2D.RaycastAll(origin,(muzzle-origin).normalized,Vector2.Distance(origin,muzzle)))
+            {
+                var e=h.collider.GetComponentInParent<PrototypeEnemy>();
+                if(e!=null&&e.IsAlive&&seen.Add(e)){bool crit=e.IsWeakPoint(h.point);e.TakeHit(damage*(crit?1.5f:1),direction,h.point,crit);any=true;if(e.IsBoss||left--<=0){end=h.point;PrototypeTracer.Create(origin,end,color);return any;}}
+                else if(IsWall(h.collider)){PrototypeTracer.Create(origin,h.point,color);return any;}
+            }
+            foreach(var h in Physics2D.RaycastAll(muzzle,direction,range))
+            {
+                var e=h.collider.GetComponentInParent<PrototypeEnemy>();
+                if(e!=null){if(!e.IsAlive||!seen.Add(e))continue;bool crit=e.IsWeakPoint(h.point);e.TakeHit(damage*(crit?1.5f:1),direction,h.point,crit);any=true;if(e.IsBoss||left--<=0){end=h.point;break;}continue;}
+                if(IsWall(h.collider)){end=h.point;break;}
+            }
+            PrototypeTracer.Create(muzzle,end,color,muzzleAnchor);return any;
+        }
+    }
+    [DefaultExecutionOrder(100)]
+    public sealed class PrototypeTracer:MonoBehaviour
+    {
+        float life=.065f;
+        Transform anchor;Vector2 endpoint;
+        public static void Create(Vector2 from,Vector2 to,Color color,Transform muzzleAnchor=null){var d=to-from;var go=PrototypeArt.Block("Hitscan tracer",null,(from+to)*.5f,new Vector2(d.magnitude,.025f),new Color(color.r,color.g,color.b,.7f),29);go.transform.rotation=Quaternion.Euler(0,0,Mathf.Atan2(d.y,d.x)*Mathf.Rad2Deg);var tracer=go.AddComponent<PrototypeTracer>();tracer.anchor=muzzleAnchor;tracer.endpoint=to;}
+        void LateUpdate()
+        {
+            // The hit endpoint is fixed; only the short-lived visual tail follows the moving barrel.
+            if(anchor==null||!anchor.gameObject.activeInHierarchy)return;
+            Vector2 start=anchor.position,delta=endpoint-start;
+            transform.position=(start+endpoint)*.5f;transform.rotation=Quaternion.Euler(0,0,Mathf.Atan2(delta.y,delta.x)*Mathf.Rad2Deg);
+            transform.localScale=new Vector3(delta.magnitude,.025f,1);
+        }
+        void Update(){life-=Time.deltaTime;if(life<=0)Destroy(gameObject);}
+    }
+    public abstract class PrototypeInteraction:MonoBehaviour
+    {
+        public static readonly List<PrototypeInteraction> All=new List<PrototypeInteraction>();
+        public abstract string DisplayName{get;} public abstract int Priority{get;}
+        public virtual bool Useful(PrototypePlayer p)=>true;
+        public abstract void Use(PrototypePlayer p);
+        GameObject outline;
+        protected virtual void OnEnable(){All.Add(this);}
+        protected virtual void OnDisable(){All.Remove(this);}
+        public void Highlight(bool value)
+        {
+            if(outline==null&&value){outline=new GameObject("Interaction outline");outline.transform.SetParent(transform,false);foreach(float s in new[]{-1f,1f}){PrototypeArt.Block("Selection",outline.transform,new Vector2(s*.65f,0),new Vector2(.045f,1.3f),new Color(.96f,.81f,.46f),35);PrototypeArt.Block("Selection",outline.transform,new Vector2(0,s*.65f),new Vector2(1.3f,.045f),new Color(.96f,.81f,.46f),35);}}
+            if(outline!=null)outline.SetActive(value);
+        }
+    }
+    public sealed class PrototypePortal:PrototypeInteraction
+    {
+        public string Destination,Label;public Vector2 Spawn;
+        public override int Priority=>0;public override string DisplayName=>Label;
+        public static PrototypePortal Create(Vector2 p,string area,Vector2 spawn,string label)
+        {
+            var go=new GameObject("Portal "+area);go.transform.position=p;var portal=go.AddComponent<PrototypePortal>();portal.Destination=area;portal.Spawn=spawn;portal.Label=label;
+            foreach(float side in new[]{-1f,1f})PrototypeArt.Block("Arch",go.transform,new Vector2(side*.65f,.6f),new Vector2(.2f,2.5f),new Color(.34f,.55f,.51f),4);
+            PrototypeArt.Block("Lintel",go.transform,new Vector2(0,1.8f),new Vector2(1.5f,.25f),new Color(.62f,.66f,.47f),4);
+            PrototypeArt.Dot("Passage",go.transform,new Vector2(0,.55f),new Vector2(1.1f,2.3f),new Color(.39f,.8f,.73f,.16f),3);return portal;
+        }
+        public override void Use(PrototypePlayer p){PrototypeGame.Instance.ChangeArea(Destination,Spawn);}
+    }
+    public sealed class PrototypeStageLabel:MonoBehaviour
+    {
+        public string Text;TextMesh mesh;
+        public static void Create(Vector2 p,string text){var go=new GameObject("Area marker");go.transform.position=p;var t=go.AddComponent<PrototypeStageLabel>();t.Text=text;t.mesh=go.AddComponent<TextMesh>();t.mesh.text=text;t.mesh.fontSize=32;t.mesh.characterSize=.09f;t.mesh.anchor=TextAnchor.MiddleCenter;t.mesh.color=new Color(.81f,.87f,.74f);t.mesh.GetComponent<MeshRenderer>().sortingOrder=4;}
+    }
+}
