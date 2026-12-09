@@ -27,7 +27,7 @@ namespace ForestGunPrototype
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]static void Boot()
         {
             if(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name!="SampleScene")return;
-            if(System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"--prototype-smoke")>=0||System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"--character-smoke")>=0)PrototypeSave.StorageDirectory=System.IO.Path.GetFullPath("Logs/PrototypeValidation/Stage00RuntimeSave");
+            if(PrototypeSmoke.Requested)PrototypeSave.StorageDirectory=System.IO.Path.GetFullPath("Logs/PrototypeValidation/Stage00RuntimeSave");
             if(FindFirstObjectByType<PrototypeGame>()==null)new GameObject("Forest Courier Stage 00").AddComponent<PrototypeGame>();
         }
         void Awake()
@@ -36,7 +36,7 @@ namespace ForestGunPrototype
             c.orthographic=true;c.orthographicSize=PrototypeCameraFollow.GameplaySize;c.clearFlags=CameraClearFlags.SolidColor;c.backgroundColor=new Color(.08f,.16f,.2f);c.transform.position=new Vector3(0,1.5f,-10);
             Follow=c.gameObject.AddComponent<PrototypeCameraFollow>();Effects=gameObject.AddComponent<PrototypeEffects>();ImportedEffects=gameObject.AddComponent<PrototypeImportedEffects>();Audio=gameObject.AddComponent<PrototypeAudio>();gameObject.AddComponent<PrototypeUI>();gameObject.AddComponent<PrototypeRadialMenu>();gameObject.AddComponent<PrototypeSequenceArt>();
             BuildStage();SetMode(GameMode.MainMenu);
-            if(System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"--prototype-smoke")>=0||System.Array.IndexOf(System.Environment.GetCommandLineArgs(),"--character-smoke")>=0)gameObject.AddComponent<PrototypeSmoke>();
+            if(PrototypeSmoke.Requested)gameObject.AddComponent<PrototypeSmoke>();
         }
         public void SetMode(GameMode m)
         {
@@ -64,6 +64,12 @@ namespace ForestGunPrototype
             if(Mode==GameMode.Playing||Mode==GameMode.WeaponWheel)
             {
                 StageTime+=Time.deltaTime;UpdateNearest();SpawnNearby();UpdateRoom();
+                if(AreaId=="field.east"&&Player.Grounded)
+                {
+                    float x=Player.transform.position.x;
+                    if(x>GapEastEdge+.35f)Learn("gap");
+                    if(x>EastThornsX+1.5f)Learn("thorns");
+                }
                 if(AreaId=="field.east"&&!BossArena&&!BossDead&&Player.transform.position.x>139){BossArena=true;bossGate.SetActive(true);Player.FreezeMotion();SetMode(GameMode.BossIntro);Audio.Play("boss");}
             }
             if(Mode==GameMode.BossIntro&&ModeTime>2.5f)SetMode(GameMode.Playing);
@@ -94,7 +100,7 @@ namespace ForestGunPrototype
             }
             if(Nearest!=null)Nearest.Highlight(true);
         }
-        public void Interact(){if(Mode!=GameMode.Playing)return;UpdateNearest();if(Nearest!=null){Nearest.Use(Player);Learn("pickup");}}
+        public void Interact(){if(Mode!=GameMode.Playing)return;UpdateNearest();if(Nearest!=null)Nearest.Use(Player);}
         public void Pause(){if(Mode==GameMode.Paused)return;pauseReturn=Mode;pausedModeTime=ModeTime;SetMode(GameMode.Paused);}
         public void Resume(){SetMode(pauseReturn);ModeTime=pausedModeTime;Player.ClearBufferedInput();if(pauseReturn!=GameMode.WeaponWheel)Player.BlockHeldShot();}
         public void Open(GameMode m){ReturnMode=Mode;SetMode(m);}
@@ -114,7 +120,7 @@ namespace ForestGunPrototype
         void DestroyArea()
         {
             if(stageRoot!=null){stageRoot.SetActive(false);Destroy(stageRoot);}foreach(var p in FindObjectsByType<PrototypeProjectile>(FindObjectsSortMode.None))Destroy(p.gameObject);foreach(var t in FindObjectsByType<PrototypeTracer>(FindObjectsSortMode.None))Destroy(t.gameObject);
-            foreach(var i in new List<PrototypePickup>(PrototypePickup.All))if(i!=null){i.gameObject.SetActive(false);Destroy(i.gameObject);}pending.Clear();Effects.Clear();ImportedEffects.Clear();Boss=null;BossArena=false;RoomLocked=false;roomCleared=false;Nearest=null;
+            foreach(var i in new List<PrototypePickup>(PrototypePickup.All))if(i!=null){i.gameObject.SetActive(false);Destroy(i.gameObject);}pending.Clear();Effects.Clear();ImportedEffects.Clear();Boss=null;BossArena=false;RoomLocked=false;ArenaEnemiesRemaining=0;roomCleared=false;Nearest=null;
         }
         public void RestartStage()
         {

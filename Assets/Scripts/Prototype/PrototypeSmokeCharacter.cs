@@ -22,8 +22,14 @@ namespace ForestGunPrototype
             Keys(Key.D);yield return new WaitForSeconds(.22f);Check(v.ActionId=="walk","ART-03","Actual movement selects walk animation");
             int f=v.FrameIndex;yield return new WaitForSeconds(.12f);Check(v.FrameIndex!=f,"ART-04","Walk advances individual imported frames");yield return Capture("character-03-walk");Keys();Place(-5);yield return new WaitForSeconds(.1f);
             Keys(Key.D,Key.LeftShift);yield return new WaitForSeconds(.22f);Check(v.ActionId=="run","ART-05","Run input selects run animation");yield return Capture("character-04-run");Keys();Place(-5);yield return new WaitForSeconds(.15f);
-            Keys(Key.S);yield return new WaitForSeconds(.25f);Check(v.ActionId=="crouch"&&v.FrameIndex==3&&collider.size.y==.85f,"ART-06","Crouch reaches low pose without double scaling");yield return Capture("character-05-crouch");
-            Keys(Key.S,Key.D);yield return new WaitForSeconds(.18f);Check(v.ActionId=="crouch-walk","ART-07","Crouched movement selects dedicated cycle");yield return Capture("character-06-crouch-walk");Keys();Place(-5);yield return new WaitForSeconds(.12f);
+            Keys(Key.S);
+            float crouchDeadline=Time.realtimeSinceStartup+.65f;
+            while((v.ActionId!="crouch"||v.FrameIndex!=3)&&Time.realtimeSinceStartup<crouchDeadline)yield return null;
+            Check(v.ActionId=="crouch"&&v.FrameIndex==3&&collider.size.y==.85f,"ART-06","Crouch reaches low pose without double scaling");yield return Capture("character-05-crouch");
+            Keys(Key.S,Key.D);
+            float crouchWalkDeadline=Time.realtimeSinceStartup+.65f;
+            while(v.ActionId!="crouch-walk"&&Time.realtimeSinceStartup<crouchWalkDeadline)yield return null;
+            Check(v.ActionId=="crouch-walk","ART-07","Crouched movement selects dedicated cycle");yield return Capture("character-06-crouch-walk");Keys();Place(-5);yield return new WaitForSeconds(.12f);
             Keys(Key.Space);yield return new WaitForSeconds(.12f);Keys();Check(v.ActionId=="jump"&&v.FrameIndex==2,"ART-08","Ascending jump holds rise frame");yield return Capture("character-07-jump");Place(-5);yield return new WaitForSeconds(.15f);
             Keys(Key.D,Key.LeftShift);yield return new WaitForSeconds(.3f);Keys(Key.D,Key.LeftShift,Key.S);yield return new WaitForSeconds(.1f);Check(v.ActionId=="slide","ART-09","Slide selects low forward pose");yield return Capture("character-08-slide");Keys();Place(-5);yield return new WaitForSeconds(.15f);
             // Move the pointer into the real viewport so both aim rotation and facing execute normally.

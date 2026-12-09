@@ -113,7 +113,7 @@ namespace ForestGunPrototype
             if(Mouse.current!=null){Vector2 d=G.Follow.UnshakenScreenToWorld(Mouse.current.position.ReadValue())-gunPivot.position;if(d.sqrMagnitude>.01f)aim=d.normalized;}
             gunPivot.rotation=Quaternion.Euler(0,0,Mathf.Atan2(aim.y,aim.x)*Mathf.Rad2Deg);gunPivot.localScale=new Vector3(1,aim.x<0?-1:1,1);
             visual.localScale=new Vector3(aim.x<0?-1:1,crouched?.65f:1,1);visual.localPosition=new Vector3(0,crouched?-.25f:grounded?Mathf.Sin(Time.time*Mathf.Abs(body.linearVelocity.x)*3)*.025f:0,0);
-            if(PrototypeInput.Down(GameAction.Jump)){jumpBuffer=.13f;G.Learn("jump");}
+            if(PrototypeInput.Down(GameAction.Jump))jumpBuffer=.13f;
             if(PrototypeInput.Down(GameAction.Run))runToggle=!runToggle;
             running=PrototypeSave.Settings.toggleRun?runToggle:PrototypeInput.Held(GameAction.Run);
             if(PrototypeInput.Down(GameAction.Crouch)&&grounded&&running&&Mathf.Abs(body.linearVelocity.x)>4.6f){slide=.45f;slideDir=Mathf.Sign(body.linearVelocity.x);G.Learn("slide");}
@@ -138,12 +138,12 @@ namespace ForestGunPrototype
             grace=grounded&&body.linearVelocity.y<=.2f?.12f:grace-Time.fixedDeltaTime;jumpBuffer-=Time.fixedDeltaTime;
             if(WeaponWheelOpen){body.linearVelocity=new Vector2(0,body.linearVelocity.y);jumpBuffer=0;return;}
             float input=(PrototypeInput.Held(GameAction.Right)?1:0)-(PrototypeInput.Held(GameAction.Left)?1:0);
-            if(input!=0)G.Learn(running?"run":"move");
+            if(input!=0){G.Learn("move");if(running)G.Learn("run");}
             SetCrouch(grounded&&(PrototypeInput.Held(GameAction.Crouch)||Sliding));if(crouched)G.Learn("crouch");
             float target=input*(crouched?2.2f:running?7:4.5f);
             if(Sliding){target=slideDir*Mathf.Lerp(2.2f,8,slide/.45f);slide-=Time.fixedDeltaTime;G.Effects.Dust(transform.position+Vector3.down*.65f);}
             body.linearVelocity=new Vector2(Mathf.MoveTowards(body.linearVelocity.x,target,(grounded?35:30)*Time.fixedDeltaTime),body.linearVelocity.y);
-            if(jumpBuffer>0&&grace>0){SetCrouch(false);if(!crouched){body.linearVelocity=new Vector2(body.linearVelocity.x,16);jumpBuffer=0;grace=0;grounded=false;slide=0;G.Audio.Play("jump");G.ImportedEffects.Play("dust",(Vector2)transform.position+Vector2.down*.65f,.25f,.6f);}}
+            if(jumpBuffer>0&&grace>0){SetCrouch(false);if(!crouched){body.linearVelocity=new Vector2(body.linearVelocity.x,16);jumpBuffer=0;grace=0;grounded=false;slide=0;G.Learn("jump");G.Audio.Play("jump");G.ImportedEffects.Play("dust",(Vector2)transform.position+Vector2.down*.65f,.25f,.6f);}}
             // Small ceiling-corner correction only into collision-free space.
             if(body.linearVelocity.y>0&&!grounded)
             {
@@ -181,7 +181,7 @@ namespace ForestGunPrototype
             if(Melee)
             {
                 var seen=new HashSet<PrototypeEnemy>();foreach(var c in Physics2D.OverlapCircleAll(gunPivot.position,w.range))
-                {var e=c.GetComponentInParent<PrototypeEnemy>();if(e==null||!e.IsAlive||!seen.Add(e))continue;Vector2 d=c.bounds.center-gunPivot.position;if(Vector2.Angle(aim,d)>65||PrototypeCombat.Blocked(gunPivot.position,c.bounds.center))continue;e.TakeHit(damage,d.normalized,c.ClosestPoint(gunPivot.position),false);hit=true;}
+                {if(c.isTrigger)continue;var e=c.GetComponentInParent<PrototypeEnemy>();if(e==null||!e.IsAlive||!seen.Add(e))continue;Vector2 d=c.bounds.center-gunPivot.position;if(Vector2.Angle(aim,d)>65||PrototypeCombat.Blocked(gunPivot.position,c.bounds.center))continue;e.TakeHit(damage,d.normalized,c.ClosestPoint(gunPivot.position),false);hit=true;}
                 G.Effects.Burst((Vector2)gunPivot.position+aim*.9f,w.color,5);
             }
             else
@@ -194,7 +194,7 @@ namespace ForestGunPrototype
                 magazines[active]--;for(int i=0;i<w.pellets;i++){Vector2 d=Quaternion.Euler(0,0,UnityEngine.Random.Range(-Spread,Spread))*aim;hit|=PrototypeCombat.Hitscan(gunPivot.position,muzzle,d,w.range,damage,w.pierce,w.color,muzzleAnchor);}
                 G.Effects.Muzzle(rigMuzzle?muzzle:(Vector2)gunPivot.position+aim*.85f,aim,w.color);
             }
-            G.Audio.Play(Melee?"hit":"shot"+active);G.Follow.Kick(active==1?.12f:active==3?.1f:.025f);G.Learn("shoot");
+            G.Audio.Play(Melee?"hit":"shot"+active);G.Follow.Kick(active==1?.12f:active==3?.1f:.025f);if(!Melee)G.Learn("shoot");
             if(hit&&(active==1||active==3))G.HitStop(.045f);
             if(!Melee&&magazines[active]==0){if(ammo[active]>0)StartReload();else Equip(PrototypeCatalog.Fallback(active,unlocked,magazines,ammo));}
         }

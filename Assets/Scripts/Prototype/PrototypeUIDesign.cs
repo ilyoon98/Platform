@@ -83,7 +83,7 @@ namespace ForestGunPrototype
             if (!G.BossArena)
             {
                 GUI.Label(new Rect(910, 30, 334, 27), G.AreaName, rightSmall);
-                GUI.Label(new Rect(910, 58, 334, 23), G.RoomLocked ? "봉쇄 전투" : "STAGE 00", rightSmall);
+                GUI.Label(new Rect(910, 58, 334, 23), G.RoomLocked ? "봉쇄 전투 · 남은 적 " + G.ArenaEnemiesRemaining : "STAGE 00", rightSmall);
             }
             if (G.BossArena && G.Boss != null && G.Boss.IsAlive)
             {
@@ -93,18 +93,11 @@ namespace ForestGunPrototype
             }
             if (G.Mode == GameMode.Playing)
             {
-                if (Mouse.current != null)
+                var interaction = G.Nearest;
+                if (interaction != null)
                 {
-                    Vector2 cursor = ScreenPoint(Mouse.current.position.ReadValue());
-                    float r = 8 + p.Spread * 1.3f;
-                    Box(new Rect(cursor.x-r-5,cursor.y-1,5,2),Paper);Box(new Rect(cursor.x+r,cursor.y-1,5,2),Paper);
-                    Box(new Rect(cursor.x-1,cursor.y-r-5,2,5),Paper);Box(new Rect(cursor.x-1,cursor.y+r,2,5),Paper);
-                    if (G.HitMarker > 0) Label(cursor.x-12,cursor.y-17,24,32,"×",text,true);
-                }
-                if (G.Nearest != null)
-                {
-                    Vector2 pos = WorldPoint(p.transform.position + Vector3.up * 1.65f);
-                    string key = PrototypeInput.Label(GameAction.Interact), action = G.Nearest.DisplayName;
+                    Vector2 pos = WorldPoint(interaction.transform.position + Vector3.up * 1.1f);
+                    string key = PrototypeInput.Label(GameAction.Interact), action = interaction.DisplayName;
                     float kw = Mathf.Max(28, small.CalcSize(new GUIContent(key)).x + 14);
                     float width = Mathf.Clamp(hudText.CalcSize(new GUIContent(action)).x + kw + 40, 120, 420);
                     float x = Mathf.Clamp(pos.x - width / 2, 20, 1260 - width), y = Mathf.Clamp(pos.y - 45, 100, 530);
@@ -117,9 +110,33 @@ namespace ForestGunPrototype
             foreach (var point in G.Effects.CriticalPoints)
             {
                 Vector2 pos = WorldPoint(new Vector3(point.x, point.y, 0));
-                Label(pos.x-80,pos.y-40,160,30,"⌖ CRITICAL!",new GUIStyle(small){normal={textColor=Gold}},true);
+                Label(pos.x-80,pos.y-40,160,30,"약점 명중",new GUIStyle(small){normal={textColor=Gold}},true);
             }
             if (G.DamageFlash > 0) Box(new Rect(G.DamageDirection>0?0:1245,0,35,720),new Color(.9f,.17f,.12f,G.DamageFlash*PrototypeSave.Settings.flash));
+        }
+
+        void DrawReticle(PrototypePlayer player)
+        {
+            if (Mouse.current == null || Event.current.type != EventType.Repaint) return;
+
+            Vector2 cursor = ScreenPoint(Mouse.current.position.ReadValue());
+            var viewport = new Rect(0, 0, 1280, 720);
+            if (!viewport.Contains(cursor)) return;
+
+            float radius = 8 + player.Spread * 1.3f;
+            GUI.BeginGroup(viewport);
+            ReticleStroke(new Rect(cursor.x - radius - 5, cursor.y - 1, 5, 2));
+            ReticleStroke(new Rect(cursor.x + radius, cursor.y - 1, 5, 2));
+            ReticleStroke(new Rect(cursor.x - 1, cursor.y - radius - 5, 2, 5));
+            ReticleStroke(new Rect(cursor.x - 1, cursor.y + radius, 2, 5));
+            if (G.HitMarker > 0) Label(cursor.x - 12, cursor.y - 17, 24, 32, "×", text, true);
+            GUI.EndGroup();
+        }
+
+        void ReticleStroke(Rect stroke)
+        {
+            Box(new Rect(stroke.x - 1, stroke.y - 1, stroke.width + 2, stroke.height + 2), Ink);
+            Box(stroke, Paper);
         }
 
         void Struggle()

@@ -1,16 +1,20 @@
-# Forest Gun Prototype
+# Forest Courier · Stage 00
 
-> This file describes the currently runnable early prototype, not the latest agreed design. The authoritative planning documents are [`GAME_SYSTEM_DESIGN_WORKING.md`](../../../Docs/GAME_SYSTEM_DESIGN_WORKING.md) and [`PROTOTYPE_ACCEPTANCE_CHECKLIST.md`](../../../Docs/PROTOTYPE_ACCEPTANCE_CHECKLIST.md).
+Open `Assets/Scenes/SampleScene.unity` in Unity and press Play. To build a Windows player, choose `Forest Courier > Build character preview`. The menu builds `Builds/ForestCourier/ForestCourier.exe`.
 
-Open `Assets/Scenes/SampleScene.unity` and press Play.
+The V09 character rig loads by default for armed idle, movement and jumping. Launch the Windows player with `--courier-v8` or `--courier-v6` to compare earlier character art.
 
 - `A` / `D`: move
-- `W` or `Space`: jump
+- `Shift`: run
+- `Space`: jump
+- `S`: crouch, or slide while running
 - Mouse: aim
-- Left mouse button: fire
+- Hold the left mouse button: attack
+- `E`: pick up an item or use a nearby device
+- `R`: reload
 - Hold `Q`: slow time and choose a weapon with the mouse
-- `R`: return to the latest checkpoint
+- `Esc`: pause and access checkpoint restart
 
 The stage ends after defeating the Forest Guardian at the far right.
 
-All visuals are procedural placeholders so the combat loop can be tested before committing to final pixel art.
+See the [system design](../../../Docs/GAME_SYSTEM_DESIGN_WORKING.md) and [prototype acceptance checklist](../../../Docs/PROTOTYPE_ACCEPTANCE_CHECKLIST.md) for the game's rules.

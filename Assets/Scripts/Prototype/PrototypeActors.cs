@@ -19,8 +19,9 @@ namespace ForestGunPrototype
             if(owner!=null&&!owner.IsAlive){Destroy(gameObject);return;}if(Time.deltaTime<=0)return;
             float distance=Mathf.Min(remaining,velocity.magnitude*Time.deltaTime);
             var hits=Physics2D.RaycastAll(transform.position,velocity.normalized,distance);
-            foreach(var hit in hits)
+            for(int i=0;i<hits.Length;i++)
             {
+                var hit=hits[i];
                 var c=hit.collider;var enemy=c.GetComponentInParent<PrototypeEnemy>();var player=c.GetComponentInParent<PrototypePlayer>();
                 if(friendly)
                 {
@@ -28,7 +29,8 @@ namespace ForestGunPrototype
                     if(enemy!=null)
                     {
                         if(!enemy.IsAlive||!hitIds.Add(enemy.GetInstanceID()))continue;
-                        bool critical=enemy.IsWeakPoint(hit.point);
+                        hit=PrototypeCombat.PreferWeakPoint(enemy,hits,i);
+                        bool critical=enemy.IsWeakPoint(hit);
                         enemy.TakeHit(damage*(critical?1.5f:1),velocity.normalized,hit.point,critical);
                         if(enemy.IsBoss||pierces--<=0){Destroy(gameObject);return;}continue;
                     }
@@ -54,6 +56,11 @@ namespace ForestGunPrototype
         public string GalleryId=>"gallery.enemy."+Kind;
         public int Room; public int AttackId{get;private set;}static int nextAttackId;
         public bool Activated;
+        const float BrambleWindupDuration = .5f;
+        const float BrambleStrikeDuration = .24f;
+        PrototypeBrambleVisual bramble;
+        float brambleStrikeRemaining;
+        internal CircleCollider2D BrambleWeakPoint => bramble?.WeakCollider;
         Rigidbody2D body;CapsuleCollider2D hitbox;SpriteRenderer sprite,weak;float health,maxHealth,cooldown=.8f,windup=-1,flash;int pattern;Color baseColor;Vector2 spawn,attackDirection;
         PrototypeGame G=>PrototypeGame.Instance;
         public static PrototypeEnemy Create(EnemyKind kind,Vector2 p,int room=0)
@@ -62,38 +69,72 @@ namespace ForestGunPrototype
             Vector2 size=kind==EnemyKind.ForestGuardian?new Vector2(2.5f,3.3f):kind==EnemyKind.LanternMoth?new Vector2(1.1f,.65f):new Vector2(.95f,1.2f);
             var root=new GameObject(kind.ToString());root.transform.position=p;
             var e=root.AddComponent<PrototypeEnemy>();e.Kind=kind;e.Room=room;e.spawn=p;e.baseColor=color;
-            e.sprite=PrototypeArt.Dot("Body",root.transform,Vector2.zero,size,color,15).GetComponent<SpriteRenderer>();
             e.hitbox=root.AddComponent<CapsuleCollider2D>();e.hitbox.size=size;
             e.body=root.AddComponent<Rigidbody2D>();e.body.freezeRotation=true;e.body.gravityScale=kind==EnemyKind.LanternMoth?0:2;
             e.body.collisionDetectionMode=CollisionDetectionMode2D.Continuous;
             e.health=e.maxHealth=kind==EnemyKind.ForestGuardian?640:kind==EnemyKind.SporeShooter?75:kind==EnemyKind.LanternMoth?42:60;
-            Vector2 weakPos=kind==EnemyKind.ForestGuardian?new Vector2(0,.7f):new Vector2(0,size.y*.28f);
-            e.weak=PrototypeArt.Dot("Visible Weak Point",root.transform,weakPos,Vector2.one*(e.IsBoss?.55f:.22f),new Color(1,.8f,.42f),18).GetComponent<SpriteRenderer>();
-            if(kind==EnemyKind.LanternMoth)foreach(float x in new[]{-.6f,.6f})PrototypeArt.Dot("Wing",root.transform,new Vector2(x,.12f),new Vector2(.65f,.55f),new Color(.74f,.62f,.43f),14);
-            else foreach(float x in new[]{-.3f,.3f})PrototypeArt.Block("Horn",root.transform,new Vector2(x*(e.IsBoss?2.5f:1),size.y*.5f),new Vector2(.2f,e.IsBoss?.8f:.35f),new Color(.79f,.74f,.55f),14).transform.localRotation=Quaternion.Euler(0,0,x*80);
+            if(kind==EnemyKind.BrambleRunner)e.bramble=PrototypeBrambleVisual.Create(root.transform,size.y);
+            if(e.bramble==null)
+            {
+                e.sprite=PrototypeArt.Dot("Body",root.transform,Vector2.zero,size,color,15).GetComponent<SpriteRenderer>();
+                Vector2 weakPos=kind==EnemyKind.ForestGuardian?new Vector2(0,.7f):new Vector2(0,size.y*.28f);
+                e.weak=PrototypeArt.Dot("Visible Weak Point",root.transform,weakPos,Vector2.one*(e.IsBoss?.55f:.22f),new Color(1,.8f,.42f),18).GetComponent<SpriteRenderer>();
+                if(kind==EnemyKind.LanternMoth)foreach(float x in new[]{-.6f,.6f})PrototypeArt.Dot("Wing",root.transform,new Vector2(x,.12f),new Vector2(.65f,.55f),new Color(.74f,.62f,.43f),14);
+                else foreach(float x in new[]{-.3f,.3f})PrototypeArt.Block("Horn",root.transform,new Vector2(x*(e.IsBoss?2.5f:1),size.y*.5f),new Vector2(.2f,e.IsBoss?.8f:.35f),new Color(.79f,.74f,.55f),14).transform.localRotation=Quaternion.Euler(0,0,x*80);
+            }
             if(e.IsBoss)GStatic().RegisterBoss(e);if(GStatic().Player!=null)Physics2D.IgnoreCollision(e.hitbox,GStatic().Player.GetComponent<Collider2D>());return e;
         }
         static PrototypeGame GStatic()=>PrototypeGame.Instance;
         void Update()
         {
             if(!IsAlive||G.Player==null)return;
-            flash=Mathf.MoveTowards(flash,0,Time.deltaTime*8);sprite.color=Color.Lerp(baseColor,Color.white,flash);
+            flash=Mathf.MoveTowards(flash,0,Time.deltaTime*8);
+            if(bramble!=null)bramble.Tint(flash);
+            else sprite.color=Color.Lerp(baseColor,Color.white,flash);
             if(G.Mode!=GameMode.Playing&&G.Mode!=GameMode.WeaponWheel)return;
             var p=G.Player;Vector2 delta=p.transform.position-transform.position;
             float screenWidth=Camera.main.orthographicSize*2*Camera.main.aspect;
             if(!Activated&&Mathf.Abs(delta.x)<screenWidth*.5f+.5f)Activated=true;
-            if(!Activated)return;
+            if(!Activated){bramble?.Idle(delta.x,Time.time);return;}
             if(IsBoss&&!G.BossArena)return;
             cooldown-=Time.deltaTime;
+            if(brambleStrikeRemaining>0)
+            {
+                brambleStrikeRemaining=Mathf.Max(0,brambleStrikeRemaining-Time.deltaTime);
+                if(brambleStrikeRemaining>0)
+                {
+                    bramble.Strike(1-brambleStrikeRemaining/BrambleStrikeDuration);
+                    return;
+                }
+            }
             if(windup>=0)
             {
-                windup-=Time.deltaTime;sprite.color=Color.Lerp(baseColor,new Color(1,.5f,.24f),.6f+Mathf.Sin(Time.time*24)*.2f);
+                windup-=Time.deltaTime;
                 body.linearVelocity=new Vector2(0,body.linearVelocity.y);
-                if(windup<=0){Attack(attackDirection);windup=-1;cooldown=IsBoss?1.5f:Kind==EnemyKind.BrambleRunner?1.1f:1.8f;}
+                if(windup<=0)
+                {
+                    if(bramble!=null){brambleStrikeRemaining=BrambleStrikeDuration;bramble.Strike(0);}
+                    Attack(attackDirection);windup=-1;cooldown=IsBoss?1.5f:Kind==EnemyKind.BrambleRunner?1.1f:1.8f;
+                }
+                else if(bramble!=null)bramble.Windup(attackDirection.x,1-windup/BrambleWindupDuration);
+                else sprite.color=Color.Lerp(baseColor,new Color(1,.5f,.24f),.6f+Mathf.Sin(Time.time*24)*.2f);
                 return;
             }
             float distance=delta.magnitude;bool inRange=Kind==EnemyKind.BrambleRunner?distance<1.5f:distance<12;
-            if(cooldown<=0&&inRange&&G.Follow.Visible(transform.position,.5f)){attackDirection=delta.normalized;windup=IsBoss?.85f:.5f;G.Audio.Play("warn",.35f);if(Kind!=EnemyKind.BrambleRunner)G.ImportedEffects.Play("cast",transform.position,IsBoss?.22f:.12f,.45f);return;}
+            if(cooldown<=0&&inRange&&G.Follow.Visible(transform.position,.5f))
+            {
+                attackDirection=delta.normalized;
+                windup=IsBoss?.85f:Kind==EnemyKind.BrambleRunner?BrambleWindupDuration:.5f;
+                if(bramble!=null)
+                {
+                    body.linearVelocity=new Vector2(0,body.linearVelocity.y);
+                    bramble.Windup(attackDirection.x,0);
+                }
+                G.Audio.Play("warn",.35f);
+                if(Kind!=EnemyKind.BrambleRunner)G.ImportedEffects.Play("cast",transform.position,IsBoss?.22f:.12f,.45f);
+                return;
+            }
+            bramble?.Idle(delta.x,Time.time);
             if(Kind==EnemyKind.LanternMoth)
             {
                 Vector2 desired=(Vector2)p.transform.position+new Vector2(-Mathf.Sign(delta.x)*4,2.6f+Mathf.Sin(Time.time*1.7f)*.4f);
@@ -122,7 +163,11 @@ namespace ForestGunPrototype
             else {Fire(direction,Kind==EnemyKind.LanternMoth?7:8,Kind==EnemyKind.LanternMoth?15:20);if(Kind==EnemyKind.SporeShooter&&++pattern%3==0)PrototypeStageHazard.Create((Vector2)transform.position+direction*2,StageHazardKind.Mist,this);}
         }
         void Fire(Vector2 d,float speed,float damage){PrototypeProjectile.Create(transform.position,d,speed,damage,false,new Color(.94f,.48f,.57f),0,this,28);G.Audio.Play("enemy",.5f);}
-        public bool IsWeakPoint(Vector2 hit)=>IsBoss?Vector2.Distance(hit,weak.transform.position)<.55f:hit.y>transform.position.y+hitbox.size.y*.18f;
+        internal bool IsWeakPoint(RaycastHit2D hit)
+        {
+            if(bramble!=null)return hit.collider==bramble.WeakCollider;
+            return IsBoss?Vector2.Distance(hit.point,weak.transform.position)<.55f:hit.point.y>transform.position.y+hitbox.size.y*.18f;
+        }
         public void TakeDamage(float amount,Vector2 d)=>TakeHit(amount,d,transform.position,false);
         public void TakeHit(float amount,Vector2 d,Vector2 position,bool critical)
         {
@@ -189,7 +234,10 @@ namespace ForestGunPrototype
     }
     public sealed class PrototypeCheckpoint : PrototypeInteraction
     {
-        bool activated;string id;int ordinal;SpriteRenderer glow; public override int Priority=>1;public override string DisplayName=>"등불 · 체력 회복";public override void Use(PrototypePlayer p){activated=true;glow.color=new Color(.4f,1,.8f,.4f);p.ActivateCheckpoint(new Vector2(transform.position.x,.78f),id,ordinal);}
+        bool activated;string id;int ordinal;SpriteRenderer glow; public override int Priority=>1;
+        public override string DisplayName => !PrototypeSave.Data.checkpoint.valid || ordinal > PrototypeSave.Data.checkpoint.ordinal
+            ? "등불 · 저장 및 체력 회복" : "등불 · 체력 회복";
+        public override void Use(PrototypePlayer p){activated=true;glow.color=new Color(.4f,1,.8f,.4f);p.ActivateCheckpoint(new Vector2(transform.position.x,.78f),id,ordinal);}
         public static PrototypeCheckpoint Create(Vector2 p,int order=1)
         {
             var root=new GameObject("Checkpoint Lantern");root.transform.position=p;var cp=root.AddComponent<PrototypeCheckpoint>();cp.ordinal=order;cp.id="checkpoint.prototype."+order;

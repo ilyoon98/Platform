@@ -45,7 +45,7 @@ namespace ForestGunPrototype
             Styles();scale=Mathf.Min(Screen.width/1280f,Screen.height/720f);float bx=(Screen.width-1280*scale)/2,by=(Screen.height-720*scale)/2;Box(new Rect(0,0,bx,Screen.height),Color.black);Box(new Rect(Screen.width-bx,0,bx,Screen.height),Color.black);Box(new Rect(0,0,Screen.width,by),Color.black);Box(new Rect(0,Screen.height-by,Screen.width,by),Color.black);
             GUI.enabled=string.IsNullOrEmpty(confirm);
             GUI.matrix=Matrix4x4.TRS(new Vector3((Screen.width-1280*scale)/2,(Screen.height-720*scale)/2,0),Quaternion.identity,Vector3.one*scale);
-            if(G.Mode==GameMode.Playing||G.Mode==GameMode.WeaponWheel||G.Mode==GameMode.Paused||G.Mode==GameMode.Struggle||G.Mode==GameMode.BossIntro||G.Mode==GameMode.Exit)Hud();
+            if(G.Mode==GameMode.Playing||G.Mode==GameMode.Paused||G.Mode==GameMode.Struggle||G.Mode==GameMode.BossIntro||G.Mode==GameMode.Exit)Hud();
             if(G.Mode==GameMode.MainMenu)MainMenu();
             else if(G.Mode==GameMode.WorldMap)WorldMap();
             else if(G.Mode==GameMode.Paused)Pause();
@@ -59,6 +59,7 @@ namespace ForestGunPrototype
             if(G.Mode!=GameMode.Defeat&&G.Mode!=GameMode.Gallery&&Time.unscaledTime<G.MessageUntil){float toastY=G.BossArena&&G.Mode==GameMode.Playing?104:24;Panel(new Rect(360,toastY,560,44));Label(375,toastY+9,530,30,G.Message,small,true);}
             if(PrototypeSave.Pending){Label(400,660,470,28,PrototypeSave.Notice,small,true);if(G.Mode==GameMode.Settings&&Button(670,621,180,"저장 재시도"))PrototypeSave.Save();}
             if(!PrototypeSave.Pending&&G.Mode!=GameMode.Defeat&&Time.unscaledTime-PrototypeSave.SavedAt<2.5f)Label(575,692,145,24,"◇ 저장 완료",small,true);
+            if(G.Mode==GameMode.Playing&&G.Player!=null)DrawReticle(G.Player);
             if(G.Fade>0)Box(new Rect(0,0,1280,720),new Color(0,0,0,G.Fade));
             GUI.enabled=true;
             if(!string.IsNullOrEmpty(confirm))Confirmation();
@@ -99,9 +100,23 @@ namespace ForestGunPrototype
         Vector2 WorldPoint(Vector3 p)=>ScreenPoint(Camera.main.WorldToScreenPoint(p));
         void Tutorial()
         {
-            string[] ids={"move","run","jump","shoot","pickup","wheel","crouch","slide","reload"};
-            string[] hints={PrototypeInput.Label(GameAction.Left)+" / "+PrototypeInput.Label(GameAction.Right)+"  ·  이동",PrototypeInput.Label(GameAction.Run)+"  ·  달리기",PrototypeInput.Label(GameAction.Jump)+"  ·  점프","마우스 조준  /  좌클릭 유지 · 사격",PrototypeInput.Label(GameAction.Interact)+"  ·  가까운 아이템 획득",PrototypeInput.Label(GameAction.Wheel)+" 유지  ·  마우스로 총기 선택",PrototypeInput.Label(GameAction.Crouch)+"  ·  앉기 / 낮은 길 통과","달리면서 "+PrototypeInput.Label(GameAction.Crouch)+"  ·  슬라이딩",PrototypeInput.Label(GameAction.Reload)+"  ·  재장전"};
-            for(int i=0;i<ids.Length;i++)if(!PrototypeSave.Data.tutorials.Contains(ids[i])){Panel(new Rect(28,24,320,48));Label(44,37,300,28,hints[i],small);break;}
+            string hint = G.StageTutorial() switch
+            {
+                "move" => PrototypeInput.Label(GameAction.Left) + " / " + PrototypeInput.Label(GameAction.Right) + "  ·  이동",
+                "run" => PrototypeInput.Label(GameAction.Run) + "  ·  달리기",
+                "shoot" => "마우스 조준  /  좌클릭 유지 · 사격",
+                "crouch" => PrototypeInput.Label(GameAction.Crouch) + " 유지  ·  낮은 길 통과",
+                "wheel" => PrototypeInput.Label(GameAction.Wheel) + " 유지  ·  마우스로 총기 선택",
+                "jump" => PrototypeInput.Label(GameAction.Jump) + "  ·  발판으로 점프",
+                "slide" => "달리면서 " + PrototypeInput.Label(GameAction.Crouch) + "  ·  슬라이딩",
+                "gap" => PrototypeInput.Label(GameAction.Run) + "로 달리며 " + PrototypeInput.Label(GameAction.Jump) + "  ·  틈 건너기",
+                "thorns" => PrototypeInput.Label(GameAction.Jump) + "  ·  앞쪽 가시 넘기",
+                "reload" => PrototypeInput.Label(GameAction.Reload) + "  ·  재장전",
+                _ => null
+            };
+            if(hint==null)return;
+            Panel(new Rect(28,24,320,48));
+            Label(44,37,288,28,hint,small);
         }
         void Pause()
         {

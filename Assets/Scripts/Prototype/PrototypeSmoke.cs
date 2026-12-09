@@ -7,9 +7,13 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.LowLevel;
 namespace ForestGunPrototype
 {
-    // Test-only entry: --prototype-smoke. No production save is read or modified.
+    // Test-only entries use a save directory local to the test's working directory.
     public sealed partial class PrototypeSmoke:MonoBehaviour
     {
+        static readonly string[] Arguments = Environment.GetCommandLineArgs();
+        static readonly bool StageRouteRequested = Array.IndexOf(Arguments, "--stage-route-smoke") >= 0;
+        internal static bool Requested => StageRouteRequested || Array.IndexOf(Arguments, "--prototype-smoke") >= 0 ||
+            Array.IndexOf(Arguments, "--character-smoke") >= 0;
         readonly List<string> report=new List<string>();int failures;float started;Keyboard keyboard;Mouse mouse;
         readonly List<InputDevice> mutedDevices=new List<InputDevice>();InputSettings.BackgroundBehavior previousBackground;
         PrototypeGame G=>PrototypeGame.Instance;string Output=>Path.GetFullPath("Logs/PrototypeValidation");
@@ -33,11 +37,38 @@ namespace ForestGunPrototype
         IEnumerator Capture(string name)
         {
             yield return null;yield return new WaitForEndOfFrame();var t=ScreenCapture.CaptureScreenshotAsTexture();
-            if(t!=null){File.WriteAllBytes(Path.Combine(Output,"stage00-"+name+".png"),t.EncodeToPNG());Destroy(t);}else Check(false,"CAPTURE",name);
+            if(t!=null&&t.GetPixel(t.width/2,t.height/2).a>0)File.WriteAllBytes(Path.Combine(Output,"stage00-"+name+".png"),t.EncodeToPNG());
+            else Check(false,"CAPTURE",name+" did not return a rendered frame");
+            if(t!=null)Destroy(t);
         }
         IEnumerator Transfer(string area,Vector2 p){G.ChangeArea(area,p);yield return new WaitForSecondsRealtime(.85f);StillEnemies();yield return new WaitForSeconds(.2f);}
+        float measuredMovement;
+        IEnumerator MeasureMovement(params Key[] input)
+        {
+            var body=G.Player.GetComponent<Rigidbody2D>();
+            Keys(input);
+            float deadline=Time.realtimeSinceStartup+1;
+            while(body.linearVelocity.x<=.01f&&Time.realtimeSinceStartup<deadline)yield return new WaitForFixedUpdate();
+            float x=body.position.x;
+            for(int step=0;step<25;step++)yield return new WaitForFixedUpdate();
+            measuredMovement=body.position.x-x;
+            Keys();yield return null;
+        }
         IEnumerator Start()
         {
+            // A Windows player launched hidden can have an empty back buffer until it changes display mode.
+            Screen.SetResolution(1024,768,FullScreenMode.Windowed);
+            yield return new WaitForSecondsRealtime(.35f);
+            Screen.SetResolution(1280,720,FullScreenMode.Windowed);
+            yield return new WaitForSecondsRealtime(.35f);
+            if(StageRouteRequested)
+            {
+                yield return StageRouteChecks();
+                report.Add("TOTAL FAILURES: " + failures);
+                File.WriteAllLines(Path.Combine(Output,"stage00-runtime-tests.txt"),report);
+                Application.Quit(failures == 0 ? 0 : 1);
+                yield break;
+            }
             if(Array.IndexOf(Environment.GetCommandLineArgs(),"--character-smoke")>=0)
             {yield return CharacterChecks();if(PrototypeCourierRigVisual.Requested)yield return V08Checks();if(PrototypeCourierRigVisual.V09Requested)yield return V09Checks();report.Add("TOTAL FAILURES: "+failures);File.WriteAllLines(Path.Combine(Output,"character-runtime-tests.txt"),report);Application.Quit(failures==0?0:1);yield break;}
             yield return null;Pointer(new Vector2(Screen.width*.75f,Screen.height*.45f));
@@ -45,8 +76,8 @@ namespace ForestGunPrototype
             PrototypeSave.Data=new ProgressData();PrototypeSave.Settings=new PrototypeSettings();G.StartGame(true);yield return new WaitForSeconds(.4f);StillEnemies();
             Check(G.Player.Melee&&G.Player.ActiveAmmo==0&&G.Player.UnlockedWeapons.Length==5,"WPN-01a","Fresh stage starts with melee only");
             Check(G.Player.Grounded,"MOV-01a","Player settles on imported floor");Check(PrototypeSave.Data.stageStart.valid&&!PrototypeSave.Data.checkpoint.valid,"CP-05a","Fresh stage entry snapshot exists");
-            float x=G.Player.transform.position.x;Keys(Key.D);yield return new WaitForSeconds(.5f);Keys();yield return null;float walking=G.Player.transform.position.x-x;Check(walking>1.5f&&walking<2.5f,"MOV-01b","A/D produces walking motion");
-            Place(-5);x=G.Player.transform.position.x;Keys(Key.D,Key.LeftShift);yield return new WaitForSeconds(.5f);Keys();yield return null;Check(G.Player.transform.position.x-x>walking+.6f,"MOV-01c","Shift moves faster than walking");
+            yield return MeasureMovement(Key.D);float walking=measuredMovement;Check(walking>1.5f&&walking<2.5f,"MOV-01b","A/D produces walking motion");
+            Place(-5);yield return MeasureMovement(Key.D,Key.LeftShift);Check(measuredMovement>walking+.6f,"MOV-01c","Shift moves faster than walking");
             Place(-5);yield return new WaitForSeconds(.2f);Keys(Key.W);yield return new WaitForSeconds(.2f);Keys();Check(G.Player.Grounded,"MOV-02a","W has no climb/jump action");
             float floorY=G.Player.transform.position.y,maxY=floorY;Keys(Key.Space);yield return null;
             // Sample a complete jump in physics time, regardless of rendering speed.
@@ -112,6 +143,7 @@ namespace ForestGunPrototype
             yield return Refinements();
             yield return UIDesignChecks();
             yield return CharacterChecks();
+            yield return BrambleChecks();
             report.Add("TOTAL FAILURES: "+failures);File.WriteAllLines(Path.Combine(Output,"stage00-runtime-tests.txt"),report);Application.Quit(failures==0?0:1);
         }
     }

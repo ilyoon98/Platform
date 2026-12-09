@@ -36,7 +36,7 @@ namespace ForestGunPrototype
             visual.Renderer=renderer;return visual;
         }
 
-        public static bool Ground(Transform parent,float a,float b)
+        public static bool Ground(Transform parent,float a,float b,float? routeSignX=null)
         {
             var assets=PrototypePlatformAssets.Current;
             if(assets==null||!assets.Ready)return false;
@@ -46,10 +46,10 @@ namespace ForestGunPrototype
                 float width=Mathf.Min(4,b-x);
                 Create("Moss platform module",group,assets.ground,new Rect(x,-4,width,4),1.35f,new Color(.48f,.63f,.56f),0,true);
             }
-            // Direction sign beside the first checkpoint. It has no gameplay collision.
+            // Keep route cues separate from collision and let authored stretches move them past hazards.
             float signWidth=1.35f;
             float signHeight=assets.sign.bounds.size.y*signWidth/assets.sign.bounds.size.x;
-            Create("Forest route sign",group,assets.sign,new Rect(a<0?4.8f:a+2.8f,.02f,signWidth,signHeight),.3f,new Color(.76f,.83f,.76f),-1,false);
+            Create("Forest route sign",group,assets.sign,new Rect(routeSignX??(a<0?4.8f:a+2.8f),.02f,signWidth,signHeight),.3f,new Color(.76f,.83f,.76f),-1,false);
             return true;
         }
 

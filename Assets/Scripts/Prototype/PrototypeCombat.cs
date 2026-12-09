@@ -7,20 +7,52 @@ namespace ForestGunPrototype
     {
         public static bool IsWall(Collider2D c)=>c!=null&&!c.isTrigger&&c.GetComponentInParent<PrototypePlayer>()==null&&c.GetComponentInParent<PrototypeEnemy>()==null&&c.GetComponent<PrototypeBulletPass>()==null;
         public static bool Blocked(Vector2 from,Vector2 to){foreach(var h in Physics2D.RaycastAll(from,(to-from).normalized,Vector2.Distance(from,to)))if(IsWall(h.collider))return true;return false;}
+
+        internal static RaycastHit2D PreferWeakPoint(PrototypeEnemy enemy, RaycastHit2D[] hits, int index)
+        {
+            var first = hits[index];
+            var weak = enemy.BrambleWeakPoint;
+            if (weak == null || first.collider == weak) return first;
+
+            // A round aimed at the visible core can enter its owner's body first.
+            // Only promote the hit if the same ray reaches the core before another obstruction.
+            for (int i = index + 1; i < hits.Length; i++)
+            {
+                var collider = hits[i].collider;
+                if (collider == weak) return hits[i];
+                if (IsWall(collider)) break;
+                var other = collider.GetComponentInParent<PrototypeEnemy>();
+                if (other != null && other != enemy && other.IsAlive) break;
+            }
+            return first;
+        }
+
+        static Vector2 HitEnemy(PrototypeEnemy enemy, RaycastHit2D[] hits, int index, float damage, Vector2 direction)
+        {
+            var hit = PreferWeakPoint(enemy, hits, index);
+            bool critical = enemy.IsWeakPoint(hit);
+            enemy.TakeHit(damage * (critical ? 1.5f : 1), direction, hit.point, critical);
+            return hit.point;
+        }
+
         public static bool Hitscan(Vector2 origin,Vector2 muzzle,Vector2 direction,float range,float damage,int pierce,Color color,Transform muzzleAnchor=null)
         {
             // Trace from the character first. This catches overlapping enemies and walls before the muzzle.
             Vector2 end=muzzle+direction*range;bool any=false;var seen=new HashSet<PrototypeEnemy>();int left=pierce;
-            foreach(var h in Physics2D.RaycastAll(origin,(muzzle-origin).normalized,Vector2.Distance(origin,muzzle)))
+            var nearHits=Physics2D.RaycastAll(origin,(muzzle-origin).normalized,Vector2.Distance(origin,muzzle));
+            for(int i=0;i<nearHits.Length;i++)
             {
+                var h=nearHits[i];
                 var e=h.collider.GetComponentInParent<PrototypeEnemy>();
-                if(e!=null&&e.IsAlive&&seen.Add(e)){bool crit=e.IsWeakPoint(h.point);e.TakeHit(damage*(crit?1.5f:1),direction,h.point,crit);any=true;if(e.IsBoss||left--<=0){end=h.point;PrototypeTracer.Create(origin,end,color);return any;}}
+                if(e!=null&&e.IsAlive&&seen.Add(e)){Vector2 point=HitEnemy(e,nearHits,i,damage,direction);any=true;if(e.IsBoss||left--<=0){PrototypeTracer.Create(origin,point,color);return any;}}
                 else if(IsWall(h.collider)){PrototypeTracer.Create(origin,h.point,color);return any;}
             }
-            foreach(var h in Physics2D.RaycastAll(muzzle,direction,range))
+            var farHits=Physics2D.RaycastAll(muzzle,direction,range);
+            for(int i=0;i<farHits.Length;i++)
             {
+                var h=farHits[i];
                 var e=h.collider.GetComponentInParent<PrototypeEnemy>();
-                if(e!=null){if(!e.IsAlive||!seen.Add(e))continue;bool crit=e.IsWeakPoint(h.point);e.TakeHit(damage*(crit?1.5f:1),direction,h.point,crit);any=true;if(e.IsBoss||left--<=0){end=h.point;break;}continue;}
+                if(e!=null){if(!e.IsAlive||!seen.Add(e))continue;Vector2 point=HitEnemy(e,farHits,i,damage,direction);any=true;if(e.IsBoss||left--<=0){end=point;break;}continue;}
                 if(IsWall(h.collider)){end=h.point;break;}
             }
             PrototypeTracer.Create(muzzle,end,color,muzzleAnchor);return any;

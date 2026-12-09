@@ -53,7 +53,7 @@ namespace ForestGunPrototype
     public sealed class PrototypeStageHazard:MonoBehaviour
     {
         public StageHazardKind Kind;public bool Consumed{get;private set;}public PrototypeEnemy Owner;
-        float clock,tick,groundY,restY;bool armed=true,triggered;int phase;Vector2 origin;SpriteRenderer sprite,plate,progress;BoxCollider2D zone;
+        float clock,tick,groundY,restY,arrowRange,sawHalfTravel;bool armed=true,triggered;int phase;Vector2 origin;SpriteRenderer sprite,plate,progress;BoxCollider2D zone;
         public bool Armed=>armed&&!Consumed;
         public bool Triggered=>triggered;
         public int ShotsFired{get;private set;}
@@ -61,10 +61,10 @@ namespace ForestGunPrototype
         public Bounds TriggerBounds{get;private set;}
         public bool InstantLethal=>!Consumed&&(Kind==StageHazardKind.Log||Kind==StageHazardKind.Crusher)&&(phase==1||(Kind==StageHazardKind.Crusher&&phase==2&&clock<=.5f));
         public string DefeatId=>"gallery.trap."+(Kind==StageHazardKind.Log?"log":Kind==StageHazardKind.Crusher?"crusher":Kind==StageHazardKind.Periodic?"periodic":Kind==StageHazardKind.Arrow?"arrow":"mist");
-        public static PrototypeStageHazard Create(Vector2 p,StageHazardKind kind,PrototypeEnemy owner=null)
+        public static PrototypeStageHazard Create(Vector2 p,StageHazardKind kind,PrototypeEnemy owner=null,float arrowRange=8,float sawHalfTravel=1.2f,float mistWidth=2)
         {
-            var go=new GameObject("Hazard "+kind);go.transform.position=p;var h=go.AddComponent<PrototypeStageHazard>();h.Kind=kind;h.Owner=owner;h.origin=p;
-            var size=kind==StageHazardKind.Log?new Vector2(2.1f,.65f):kind==StageHazardKind.Crusher?new Vector2(1.5f,.55f):kind==StageHazardKind.Mist?new Vector2(2,1.1f):kind==StageHazardKind.Periodic?new Vector2(.7f,.7f):new Vector2(.65f,.5f);
+            var go=new GameObject("Hazard "+kind);go.transform.position=p;var h=go.AddComponent<PrototypeStageHazard>();h.Kind=kind;h.Owner=owner;h.origin=p;h.arrowRange=arrowRange;h.sawHalfTravel=sawHalfTravel;
+            var size=kind==StageHazardKind.Log?new Vector2(2.1f,.65f):kind==StageHazardKind.Crusher?new Vector2(1.5f,.55f):kind==StageHazardKind.Mist?new Vector2(mistWidth,1.1f):kind==StageHazardKind.Periodic?new Vector2(.7f,.7f):new Vector2(.65f,.5f);
             h.sprite=PrototypeArt.Block("Telegraph",go.transform,Vector2.zero,size,kind==StageHazardKind.Mist?new Color(.6f,.4f,.7f,.42f):new Color(.88f,.49f,.28f,.55f),8).GetComponent<SpriteRenderer>();
             h.zone=go.AddComponent<BoxCollider2D>();h.zone.isTrigger=true;h.zone.size=size;
             h.groundY=p.y-.7f;
@@ -72,10 +72,10 @@ namespace ForestGunPrototype
             h.restY=h.groundY-p.y+size.y*.5f+.025f;
             if(kind==StageHazardKind.Periodic)
             {
-                PrototypeArt.Block("Saw travel path",go.transform,Vector2.zero,new Vector2(3.1f,.055f),new Color(.92f,.68f,.35f,.8f),6);
-                foreach(float x in new[]{-1.2f,1.2f})PrototypeArt.Block("Travel endpoint",go.transform,new Vector2(x,0),new Vector2(.08f,.32f),new Color(.95f,.74f,.38f),7);
+                PrototypeArt.Block("Saw travel path",go.transform,Vector2.zero,new Vector2(sawHalfTravel*2+size.x,.055f),new Color(.92f,.68f,.35f,.8f),6);
+                foreach(float x in new[]{-sawHalfTravel,sawHalfTravel})PrototypeArt.Block("Travel endpoint",go.transform,new Vector2(x,0),new Vector2(.08f,.32f),new Color(.95f,.74f,.38f),7);
                 PrototypeArt.Block("Saw spoke",h.sprite.transform,Vector2.zero,new Vector2(.16f,1.2f),new Color(.96f,.74f,.43f),9);
-                h.SetHead(new Vector2(-1.2f,0));
+                h.SetHead(new Vector2(-sawHalfTravel,0));
             }
             else if(kind!=StageHazardKind.Mist)
             {
@@ -104,7 +104,7 @@ namespace ForestGunPrototype
             clock+=Time.deltaTime;tick-=Time.deltaTime;
             if(Kind==StageHazardKind.Periodic)
             {
-                Vector2 before=HeadPosition;SetHead(new Vector2(-1.2f+Mathf.PingPong(clock*1.5f,2.4f),0));sprite.transform.localRotation=Quaternion.Euler(0,0,clock*250);
+                Vector2 before=HeadPosition;SetHead(new Vector2(-sawHalfTravel+Mathf.PingPong(clock*1.5f,sawHalfTravel*2),0));sprite.transform.localRotation=Quaternion.Euler(0,0,clock*250);
                 if(tick<=0&&SweptPlayer(before,HeadPosition,g.Player)){tick=.5f;g.QueueDamage(g.Player,24,Vector2.right*Mathf.Sign(g.Player.transform.position.x-HeadPosition.x),null,DefeatId);}
                 return;
             }
@@ -121,7 +121,7 @@ namespace ForestGunPrototype
                 progress.transform.localScale=new Vector3(.8f*(triggered?Mathf.Clamp01(clock/warning):1),.035f,1);
                 if(!triggered||clock<warning)return;
                 armed=false;phase=1;clock=0;
-                if(Kind==StageHazardKind.Arrow){PrototypeProjectile.Create(origin,Vector2.left,13,28,false,new Color(.95f,.7f,.3f),0,null,8);ShotsFired++;}
+                if(Kind==StageHazardKind.Arrow){PrototypeProjectile.Create(origin,Vector2.left,13,28,false,new Color(.95f,.7f,.3f),0,null,arrowRange);ShotsFired++;}
             }
             if(Kind==StageHazardKind.Arrow)
             {

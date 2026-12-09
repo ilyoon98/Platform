@@ -7,8 +7,10 @@ namespace ForestGunPrototype
 {
     public sealed class PrototypeCourierRigVisual : MonoBehaviour
     {
-        public static bool V09Requested=>Array.IndexOf(Environment.GetCommandLineArgs(),"--courier-v9")>=0;
-        public static bool Requested=>V09Requested||Array.IndexOf(Environment.GetCommandLineArgs(),"--courier-v8")>=0;
+        static readonly string[] Arguments = Environment.GetCommandLineArgs();
+        public static bool Requested { get; } = Array.IndexOf(Arguments, "--courier-v6") < 0;
+        public static bool V09Requested { get; } = Requested &&
+            (Array.IndexOf(Arguments, "--courier-v9") >= 0 || Array.IndexOf(Arguments, "--courier-v8") < 0);
         PrototypeCourierRigArt art;Transform parts;Camera capture;RenderTexture texture;GameObject output;
         readonly Dictionary<string,SpriteRenderer> renderers=new Dictionary<string,SpriteRenderer>();
         Material composite;Camera mainCamera;

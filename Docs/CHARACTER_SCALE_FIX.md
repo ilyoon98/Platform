@@ -10,7 +10,7 @@
 
 편의 실행: `Builds/ForestCourier/V09-preview.cmd`. 실행 중인 기존 게임은 자동 종료하지 않는다.
 
-새로 받은 저장소에서는 Unity 6000.3.13f1로 프로젝트를 열어 `Forest Courier/Build character preview` 메뉴로 빌드한다. 생성된 `Builds/ForestCourier/ForestCourier.exe`에 위 인자를 전달한다. 빌드·캐시·검사 로그는 Git에서 제외되어 있다.
+새로 받은 저장소에서는 Unity 6000.3.13f1로 프로젝트를 열어 `Forest Courier/Build character preview` 메뉴로 빌드한다. 에디터의 Play와 새로 빌드한 `Builds/ForestCourier/ForestCourier.exe`에서는 V09가 기본이다. 이전 디자인과 비교할 때는 `--courier-v8` 또는 `--courier-v6`를 사용한다. 빌드·캐시·검사 로그는 Git에서 제외되어 있다.
 
 런타임에 필요한 이전 캐릭터/UI/이펙트 변경도 함께 커밋한다. 원본 디자인 작업 폴더와 별개로 게임에 쓰는 PNG, 메타데이터, 메시와 머티리얼은 Assets에 포함한다.
 
