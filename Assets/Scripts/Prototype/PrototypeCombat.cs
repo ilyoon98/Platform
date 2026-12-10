@@ -63,14 +63,14 @@ namespace ForestGunPrototype
     {
         float life=.065f;
         Transform anchor;Vector2 endpoint;
-        public static void Create(Vector2 from,Vector2 to,Color color,Transform muzzleAnchor=null){var d=to-from;var go=PrototypeArt.Block("Hitscan tracer",null,(from+to)*.5f,new Vector2(d.magnitude,.025f),new Color(color.r,color.g,color.b,.7f),29);go.transform.rotation=Quaternion.Euler(0,0,Mathf.Atan2(d.y,d.x)*Mathf.Rad2Deg);var tracer=go.AddComponent<PrototypeTracer>();tracer.anchor=muzzleAnchor;tracer.endpoint=to;}
+        public static void Create(Vector2 from,Vector2 to,Color color,Transform muzzleAnchor=null){var d=to-from;var go=PrototypeArt.Block("Hitscan tracer",null,(from+to)*.5f,new Vector2(d.magnitude,.045f),new Color(color.r,color.g,color.b,.7f),29);PrototypeWorldArt.Fit(go,"Tracer",new Color(color.r,color.g,color.b,.7f));go.transform.rotation=Quaternion.Euler(0,0,Mathf.Atan2(d.y,d.x)*Mathf.Rad2Deg);var tracer=go.AddComponent<PrototypeTracer>();tracer.anchor=muzzleAnchor;tracer.endpoint=to;}
         void LateUpdate()
         {
             // The hit endpoint is fixed; only the short-lived visual tail follows the moving barrel.
             if(anchor==null||!anchor.gameObject.activeInHierarchy)return;
             Vector2 start=anchor.position,delta=endpoint-start;
             transform.position=(start+endpoint)*.5f;transform.rotation=Quaternion.Euler(0,0,Mathf.Atan2(delta.y,delta.x)*Mathf.Rad2Deg);
-            transform.localScale=new Vector3(delta.magnitude,.025f,1);
+            transform.localScale=new Vector3(delta.magnitude,.045f,1);
         }
         void Update(){life-=Time.deltaTime;if(life<=0)Destroy(gameObject);}
     }
@@ -81,24 +81,44 @@ namespace ForestGunPrototype
         public virtual bool Useful(PrototypePlayer p)=>true;
         public abstract void Use(PrototypePlayer p);
         GameObject outline;
+        protected virtual Vector2 FocusCenter => Vector2.zero;
+        protected virtual Vector2 FocusSize => Vector2.one * 1.3f;
         protected virtual void OnEnable(){All.Add(this);}
         protected virtual void OnDisable(){All.Remove(this);}
-        public void Highlight(bool value)
+        public virtual void Highlight(bool value)
         {
-            if(outline==null&&value){outline=new GameObject("Interaction outline");outline.transform.SetParent(transform,false);foreach(float s in new[]{-1f,1f}){PrototypeArt.Block("Selection",outline.transform,new Vector2(s*.65f,0),new Vector2(.045f,1.3f),new Color(.96f,.81f,.46f),35);PrototypeArt.Block("Selection",outline.transform,new Vector2(0,s*.65f),new Vector2(1.3f,.045f),new Color(.96f,.81f,.46f),35);}}
+            if (outline == null && value)
+                outline = PrototypeWorldArt.Place("FocusCorners", transform, FocusCenter, 35, FocusSize);
             if(outline!=null)outline.SetActive(value);
         }
     }
     public sealed class PrototypePortal:PrototypeInteraction
     {
         public string Destination,Label;public Vector2 Spawn;
+        SpriteRenderer opening;
+        readonly Sprite[] frames = new Sprite[3];
+        int currentFrame;
+        protected override Vector2 FocusCenter => new Vector2(0, .53f);
+        protected override Vector2 FocusSize => new Vector2(1.98f, 2.77f);
         public override int Priority=>0;public override string DisplayName=>Label;
         public static PrototypePortal Create(Vector2 p,string area,Vector2 spawn,string label)
         {
             var go=new GameObject("Portal "+area);go.transform.position=p;var portal=go.AddComponent<PrototypePortal>();portal.Destination=area;portal.Spawn=spawn;portal.Label=label;
-            foreach(float side in new[]{-1f,1f})PrototypeArt.Block("Arch",go.transform,new Vector2(side*.65f,.6f),new Vector2(.2f,2.5f),new Color(.34f,.55f,.51f),4);
-            PrototypeArt.Block("Lintel",go.transform,new Vector2(0,1.8f),new Vector2(1.5f,.25f),new Color(.62f,.66f,.47f),4);
-            PrototypeArt.Dot("Passage",go.transform,new Vector2(0,.55f),new Vector2(1.1f,2.3f),new Color(.39f,.8f,.73f,.16f),3);return portal;
+            var art = PrototypeWorldArt.Place("Portal0", go.transform, portal.FocusCenter, 4);
+            if (art != null)
+            {
+                portal.opening = art.GetComponent<SpriteRenderer>();
+                for (int i = 0; i < portal.frames.Length; i++) portal.frames[i] = PrototypeWorldArt.Load("Portal" + i);
+            }
+            return portal;
+        }
+        void Update()
+        {
+            if (opening == null) return;
+            int frame = Mathf.FloorToInt(Time.time * 5) % frames.Length;
+            if (frame == currentFrame || frames[frame] == null) return;
+            opening.sprite = frames[frame];
+            currentFrame = frame;
         }
         public override void Use(PrototypePlayer p){PrototypeGame.Instance.ChangeArea(Destination,Spawn);}
     }

@@ -6,13 +6,17 @@ namespace ForestGunPrototype
 {
     public sealed class PrototypeProjectile : MonoBehaviour
     {
-        int attackId;public string TrapId="gallery.trap.arrow"; Vector2 velocity; float damage, remaining;bool friendly;int pierces;PrototypeEnemy owner;
+        int attackId;public string TrapId="gallery.trap.arrow"; Vector2 velocity; float damage, remaining;bool friendly,sporeVisual;int pierces;PrototypeEnemy owner;
         public static void CancelOwner(PrototypeEnemy e){foreach(var p in FindObjectsByType<PrototypeProjectile>(FindObjectsSortMode.None))if(p.owner==e){p.enabled=false;Destroy(p.gameObject);}} readonly HashSet<int> hitIds=new HashSet<int>();
         public static PrototypeProjectile Create(Vector2 p,Vector2 d,float speed,float damage,bool friendly,Color color,int pierce=0,PrototypeEnemy owner=null,float range=24)
         {
             var root=PrototypeArt.Block("Projectile",null,p,friendly?new Vector2(.38f,.055f):new Vector2(.23f,.23f),color,30);
+            var asset = owner == null && !friendly ? "TrapArrow" : owner != null && owner.Kind == EnemyKind.SporeShooter ? "SporeShot" : "AmberShot";
+            if (asset == "TrapArrow") root.transform.localScale = new Vector3(.48f, .18f, 1);
+            bool spore=asset=="SporeShot"&&!friendly&&PrototypeSporeProjectileVisual.AttachFlight(root);
+            if(!spore)PrototypeWorldArt.Fit(root, asset, friendly ? color : null);
             root.transform.rotation=Quaternion.Euler(0,0,Mathf.Atan2(d.y,d.x)*Mathf.Rad2Deg);
-            var b=root.AddComponent<PrototypeProjectile>();b.velocity=d.normalized*speed;b.damage=damage;b.friendly=friendly;b.pierces=pierce;b.owner=owner;b.attackId=owner!=null?owner.AttackId:0;b.remaining=range;if(!friendly)PrototypeImportedEffects.Attach("projectile",root.transform,Vector3.zero,.13f,new Color(.65f,.54f,.87f),Quaternion.Euler(0,90,0));return b;
+            var b=root.AddComponent<PrototypeProjectile>();b.sporeVisual=spore;b.velocity=d.normalized*speed;b.damage=damage;b.friendly=friendly;b.pierces=pierce;b.owner=owner;b.attackId=owner!=null?owner.AttackId:0;b.remaining=range;return b;
         }
         void Update()
         {
@@ -38,10 +42,10 @@ namespace ForestGunPrototype
                 else
                 {
                     if(enemy!=null)continue;
-                    if(player!=null){PrototypeGame.Instance.QueueDamage(player,damage,velocity.normalized,owner,owner==null?TrapId:"",attackId);PrototypeGame.Instance.ImportedEffects.Play("impact",hit.point,.2f,.6f);Destroy(gameObject);return;}
+                    if(player!=null){PrototypeGame.Instance.QueueDamage(player,damage,velocity.normalized,owner,owner==null?TrapId:"",attackId);if(sporeVisual)PrototypeSporeProjectileVisual.Impact(hit.point);else PrototypeGame.Instance.ImportedEffects.Play("impact",hit.point,.2f,.6f);Destroy(gameObject);return;}
                 }
                 if(c.isTrigger||c.GetComponent<PrototypeBulletPass>()!=null)continue;
-                PrototypeGame.Instance.Effects.Burst(hit.point,new Color(.85f,.76f,.5f),3);Destroy(gameObject);return;
+                if(sporeVisual)PrototypeSporeProjectileVisual.Impact(hit.point);else PrototypeGame.Instance.Effects.Burst(hit.point,new Color(.85f,.76f,.5f),3);Destroy(gameObject);return;
             }
             transform.position+=(Vector3)(velocity.normalized*distance);remaining-=distance;if(remaining<=0)Destroy(gameObject);
         }
@@ -61,7 +65,12 @@ namespace ForestGunPrototype
         PrototypeBrambleVisual bramble;
         float brambleStrikeRemaining;
         internal CircleCollider2D BrambleWeakPoint => bramble?.WeakCollider;
-        Rigidbody2D body;CapsuleCollider2D hitbox;SpriteRenderer sprite,weak;float health,maxHealth,cooldown=.8f,windup=-1,flash;int pattern;Color baseColor;Vector2 spawn,attackDirection;
+        public bool PreparingAttack=>windup>=0;
+        public bool RecoveringAttack=>attackRecovery>0;
+        float attackRecovery;
+        Rigidbody2D body;CapsuleCollider2D hitbox;SpriteRenderer sprite;float health,maxHealth,cooldown=.8f,windup=-1,flash;int pattern;Color baseColor,bodyTint;Vector2 spawn,attackDirection;
+        Transform visual;Transform[] wings;Vector3 wingRest;Vector2 weakRest;float foot,windupTotal,gait;PrototypeSpring squash,sway,knock;
+        PrototypeSporeVisual mushroom;readonly RaycastHit2D[] groundHits=new RaycastHit2D[8];
         PrototypeGame G=>PrototypeGame.Instance;
         public static PrototypeEnemy Create(EnemyKind kind,Vector2 p,int room=0)
         {
@@ -69,19 +78,41 @@ namespace ForestGunPrototype
             Vector2 size=kind==EnemyKind.ForestGuardian?new Vector2(2.5f,3.3f):kind==EnemyKind.LanternMoth?new Vector2(1.1f,.65f):new Vector2(.95f,1.2f);
             var root=new GameObject(kind.ToString());root.transform.position=p;
             var e=root.AddComponent<PrototypeEnemy>();e.Kind=kind;e.Room=room;e.spawn=p;e.baseColor=color;
+            var bodyArt = PrototypeWorldArt.Load(kind.ToString());
+            e.bodyTint = bodyArt == null ? color : Color.white;
+            if (bodyArt == null) e.sprite = PrototypeArt.Dot("Body", root.transform, Vector2.zero, size, color, 15).GetComponent<SpriteRenderer>();
+            else
+            {
+                Vector2 artSize = bodyArt.bounds.size;
+                Vector2 artCenter = kind == EnemyKind.LanternMoth ? Vector2.zero : Vector2.up * ((artSize.y - size.y) * .5f);
+                e.sprite = PrototypeScenery.SpriteObject("Body", root.transform, bodyArt, artCenter, artSize, e.bodyTint, 15)
+                    .GetComponent<SpriteRenderer>();
+            }
             e.hitbox=root.AddComponent<CapsuleCollider2D>();e.hitbox.size=size;
             e.body=root.AddComponent<Rigidbody2D>();e.body.freezeRotation=true;e.body.gravityScale=kind==EnemyKind.LanternMoth?0:2;
             e.body.collisionDetectionMode=CollisionDetectionMode2D.Continuous;
             e.health=e.maxHealth=kind==EnemyKind.ForestGuardian?640:kind==EnemyKind.SporeShooter?75:kind==EnemyKind.LanternMoth?42:60;
-            if(kind==EnemyKind.BrambleRunner)e.bramble=PrototypeBrambleVisual.Create(root.transform,size.y);
-            if(e.bramble==null)
+            Vector2 weakPos=kind==EnemyKind.ForestGuardian?new Vector2(0,.7f):new Vector2(0,size.y*.28f);
+            if (kind != EnemyKind.SporeShooter && kind != EnemyKind.BrambleRunner)
+                PrototypeWorldArt.Place("WeakRune", root.transform, weakPos, 18, Vector2.one * (e.IsBoss ? .4f : .15f));
+            if (kind == EnemyKind.LanternMoth)
             {
-                e.sprite=PrototypeArt.Dot("Body",root.transform,Vector2.zero,size,color,15).GetComponent<SpriteRenderer>();
-                Vector2 weakPos=kind==EnemyKind.ForestGuardian?new Vector2(0,.7f):new Vector2(0,size.y*.28f);
-                e.weak=PrototypeArt.Dot("Visible Weak Point",root.transform,weakPos,Vector2.one*(e.IsBoss?.55f:.22f),new Color(1,.8f,.42f),18).GetComponent<SpriteRenderer>();
-                if(kind==EnemyKind.LanternMoth)foreach(float x in new[]{-.6f,.6f})PrototypeArt.Dot("Wing",root.transform,new Vector2(x,.12f),new Vector2(.65f,.55f),new Color(.74f,.62f,.43f),14);
-                else foreach(float x in new[]{-.3f,.3f})PrototypeArt.Block("Horn",root.transform,new Vector2(x*(e.IsBoss?2.5f:1),size.y*.5f),new Vector2(.2f,e.IsBoss?.8f:.35f),new Color(.79f,.74f,.55f),14).transform.localRotation=Quaternion.Euler(0,0,x*80);
+                foreach (float x in new[] { -.43f, .43f })
+                {
+                    var wing = PrototypeWorldArt.Place("MothWing", root.transform, new Vector2(x, .03f), 14);
+                    if (wing == null) continue;
+                    wing.name = "Wing";
+                    wing.GetComponent<SpriteRenderer>().flipX = x > 0;
+                }
             }
+            // One animated child root, pivoting at the feet. Physics and hit tests stay on the unmoved root.
+            e.weakRest=weakPos;e.foot=kind==EnemyKind.LanternMoth?0:size.y*.5f;
+            e.visual=new GameObject("Visual").transform;e.visual.SetParent(root.transform,false);e.visual.localPosition=Vector3.down*e.foot;
+            var parts=new List<Transform>();foreach(Transform child in root.transform)if(child!=e.visual)parts.Add(child);
+            foreach(var t in parts)t.SetParent(e.visual,true);
+            e.wings=parts.FindAll(t=>t.name=="Wing").ToArray();e.wingRest=e.wings.Length>0?e.wings[0].localScale:Vector3.one;
+            if(kind==EnemyKind.SporeShooter)e.mushroom=PrototypeSporeVisual.Attach(e.visual);
+            if(kind==EnemyKind.BrambleRunner){e.bramble=PrototypeBrambleVisual.Create(root.transform,size.y);if(e.bramble!=null)e.sprite.enabled=false;}
             if(e.IsBoss)GStatic().RegisterBoss(e);if(GStatic().Player!=null)Physics2D.IgnoreCollision(e.hitbox,GStatic().Player.GetComponent<Collider2D>());return e;
         }
         static PrototypeGame GStatic()=>PrototypeGame.Instance;
@@ -90,14 +121,21 @@ namespace ForestGunPrototype
             if(!IsAlive||G.Player==null)return;
             flash=Mathf.MoveTowards(flash,0,Time.deltaTime*8);
             if(bramble!=null)bramble.Tint(flash);
-            else sprite.color=Color.Lerp(baseColor,Color.white,flash);
+            else sprite.color=Color.Lerp(bodyTint,new Color(1,.70f,.57f),flash);
             if(G.Mode!=GameMode.Playing&&G.Mode!=GameMode.WeaponWheel)return;
             var p=G.Player;Vector2 delta=p.transform.position-transform.position;
+            if (Kind == EnemyKind.BrambleRunner && Mathf.Abs(delta.x) > .05f) sprite.flipX = (PreparingAttack ? attackDirection.x : delta.x) < 0;
+            if(mushroom!=null)mushroom.Face(PreparingAttack||RecoveringAttack?attackDirection.x:delta.x);
             float screenWidth=Camera.main.orthographicSize*2*Camera.main.aspect;
             if(!Activated&&Mathf.Abs(delta.x)<screenWidth*.5f+.5f)Activated=true;
             if(!Activated){bramble?.Idle(delta.x,Time.time);return;}
             if(IsBoss&&!G.BossArena)return;
             cooldown-=Time.deltaTime;
+            if(RecoveringAttack)
+            {
+                attackRecovery=Mathf.Max(0,attackRecovery-Time.deltaTime);
+                body.linearVelocity=new Vector2(0,body.linearVelocity.y);return;
+            }
             if(brambleStrikeRemaining>0)
             {
                 brambleStrikeRemaining=Mathf.Max(0,brambleStrikeRemaining-Time.deltaTime);
@@ -114,24 +152,24 @@ namespace ForestGunPrototype
                 if(windup<=0)
                 {
                     if(bramble!=null){brambleStrikeRemaining=BrambleStrikeDuration;bramble.Strike(0);}
-                    Attack(attackDirection);windup=-1;cooldown=IsBoss?1.5f:Kind==EnemyKind.BrambleRunner?1.1f:1.8f;
+                    Attack(attackDirection);windup=-1;attackRecovery=Kind==EnemyKind.SporeShooter?PrototypeSporeVisual.RecoveryDuration:0;cooldown=IsBoss?1.5f:Kind==EnemyKind.BrambleRunner?1.1f:1.8f;
                 }
                 else if(bramble!=null)bramble.Windup(attackDirection.x,1-windup/BrambleWindupDuration);
-                else sprite.color=Color.Lerp(baseColor,new Color(1,.5f,.24f),.6f+Mathf.Sin(Time.time*24)*.2f);
+                else sprite.color=Color.Lerp(bodyTint,new Color(1,.5f,.24f),.6f+Mathf.Sin(Time.time*24)*.2f);
                 return;
             }
             float distance=delta.magnitude;bool inRange=Kind==EnemyKind.BrambleRunner?distance<1.5f:distance<12;
             if(cooldown<=0&&inRange&&G.Follow.Visible(transform.position,.5f))
             {
                 attackDirection=delta.normalized;
-                windup=IsBoss?.85f:Kind==EnemyKind.BrambleRunner?BrambleWindupDuration:.5f;
+                windupTotal=windup=IsBoss?.85f:Kind==EnemyKind.BrambleRunner?BrambleWindupDuration:.5f;
                 if(bramble!=null)
                 {
                     body.linearVelocity=new Vector2(0,body.linearVelocity.y);
                     bramble.Windup(attackDirection.x,0);
                 }
                 G.Audio.Play("warn",.35f);
-                if(Kind!=EnemyKind.BrambleRunner)G.ImportedEffects.Play("cast",transform.position,IsBoss?.22f:.12f,.45f);
+                if(Kind==EnemyKind.SporeShooter)PrototypeSporeMistVisual.Attach(transform,true);else if(Kind!=EnemyKind.BrambleRunner)G.ImportedEffects.Play("cast",transform.position,IsBoss?.22f:.12f,.45f);
                 return;
             }
             bramble?.Idle(delta.x,Time.time);
@@ -144,11 +182,16 @@ namespace ForestGunPrototype
             if((Kind==EnemyKind.SporeShooter&&Mathf.Abs(delta.x)<7)||Mathf.Abs(delta.x)<1.2f)speed=0;
             bool floor=false;
             foreach(var h in Physics2D.RaycastAll((Vector2)transform.position+new Vector2(direction*(hitbox.size.x*.5f+.18f),-.1f),Vector2.down,hitbox.size.y*.5f+.55f))if(!h.collider.isTrigger&&h.collider.GetComponentInParent<PrototypeEnemy>()==null&&h.collider.GetComponent<PrototypePlayer>()==null){floor=true;break;}
-            body.linearVelocity=new Vector2(floor?direction*speed:0,body.linearVelocity.y);
+            bool wall=false;
+            // Probe only the torso, above the feet, so supporting ground does not count as a wall.
+            int wallHits=Physics2D.BoxCast((Vector2)transform.position+Vector2.up*.08f,new Vector2(hitbox.size.x*.9f,hitbox.size.y*.65f),0,Vector2.right*direction,new ContactFilter2D{useTriggers=false},groundHits,.18f);
+            for(int i=0;i<wallHits;i++)if(PrototypeStrugglePlacement.Solid(groundHits[i].collider)){wall=true;break;}
+            body.linearVelocity=new Vector2(floor&&!wall?direction*speed:0,body.linearVelocity.y);
         }
         void Attack(Vector2 delta)
         {
-            AttackId=++nextAttackId;
+            if(mushroom!=null)mushroom.Release(delta.x);
+            AttackId=++nextAttackId;squash.Set(IsBoss?.1f:.22f);sway.Set(-Mathf.Sign(delta.x)*(IsBoss?4:12)); // Release: stretch and lunge at the target.
             if(Kind==EnemyKind.BrambleRunner)
             {if(Vector2.Distance(G.Player.transform.position,transform.position)<1.75f&&Vector2.Dot((G.Player.transform.position-transform.position).normalized,delta)>.2f)G.QueueDamage(G.Player,24,delta.normalized,this,"",AttackId);G.Effects.Burst((Vector2)transform.position+delta.normalized*.7f,new Color(.95f,.5f,.3f),5);return;}
             Vector2 direction=delta.normalized;
@@ -160,22 +203,54 @@ namespace ForestGunPrototype
                 else {Fire(direction,14,28);Fire(Quaternion.Euler(0,0,22)*direction,10,18);Fire(Quaternion.Euler(0,0,-22)*direction,10,18);}
                 G.ImportedEffects.Play("boss",(Vector2)transform.position+Vector2.down*1.5f,.22f,1);G.Follow.Kick(.1f);
             }
-            else {Fire(direction,Kind==EnemyKind.LanternMoth?7:8,Kind==EnemyKind.LanternMoth?15:20);if(Kind==EnemyKind.SporeShooter&&++pattern%3==0)PrototypeStageHazard.Create((Vector2)transform.position+direction*2,StageHazardKind.Mist,this);}
+            else {Fire(direction,Kind==EnemyKind.LanternMoth?7:8,Kind==EnemyKind.LanternMoth?15:20);if(Kind==EnemyKind.SporeShooter&&++pattern%3==0)PrototypeStageHazard.Create((Vector2)transform.position+Vector2.up*(PrototypeSporeMistVisual.Footprint.y*.5f-foot),StageHazardKind.Mist,this);}
         }
-        void Fire(Vector2 d,float speed,float damage){PrototypeProjectile.Create(transform.position,d,speed,damage,false,new Color(.94f,.48f,.57f),0,this,28);G.Audio.Play("enemy",.5f);}
+        void Fire(Vector2 d,float speed,float damage){PrototypeProjectile.Create(mushroom!=null?mushroom.Muzzle:(Vector2)transform.position,d,speed,damage,false,mushroom!=null?new Color(.95f,.8f,.3f):new Color(.94f,.48f,.57f),0,this,28);G.Audio.Play("enemy",.5f);}
+        public bool IsWeakPoint(Vector2 hit)=>IsBoss?Vector2.Distance(hit,(Vector2)transform.position+weakRest)<.55f:hit.y>transform.position.y+hitbox.size.y*.18f;
+        void LateUpdate()
+        {
+            if(bramble!=null)return;
+            if(mushroom!=null)
+            {
+                if(G.Mode!=GameMode.Playing&&G.Mode!=GameMode.WeaponWheel)return;
+                visual.localPosition=Vector3.down*foot;visual.localRotation=Quaternion.identity;visual.localScale=Vector3.one;
+                bool grounded=false;
+                int hits=Physics2D.Raycast((Vector2)transform.position+Vector2.down*(foot-.05f),Vector2.down,new ContactFilter2D{useTriggers=false},groundHits,.15f);
+                for(int i=0;i<hits;i++){var c=groundHits[i].collider;if(!c.isTrigger&&c.GetComponentInParent<PrototypeEnemy>()==null&&c.GetComponent<PrototypePlayer>()==null){grounded=true;break;}}
+                mushroom.Tick(Time.deltaTime,body.linearVelocity,grounded,windup,windupTotal);return;
+            }
+            if(!IsAlive||visual==null)return;var mode=G.Mode;
+            if(mode==GameMode.Paused||mode==GameMode.Settings)return;
+            if(mode!=GameMode.Playing&&mode!=GameMode.WeaponWheel){visual.localPosition=Vector3.down*foot;visual.localRotation=Quaternion.identity;visual.localScale=Vector3.one;return;}
+            // Presentation only: breathing, gait, wind-up anticipation and hit reactions.
+            float dt=Time.deltaTime,t=Time.time+spawn.x*.37f,amp=IsBoss?.45f:1,vx=body.linearVelocity.x;
+            bool flyer=Kind==EnemyKind.LanternMoth,walking=!flyer&&Mathf.Abs(vx)>.1f;
+            gait+=dt*Mathf.Abs(vx)*(Kind==EnemyKind.BrambleRunner?4.2f:3);
+            // Wind-up crouches and leans away from the target, so the existing warning reads from the silhouette too.
+            float charge=windup>=0&&windupTotal>0?Mathf.SmoothStep(0,1,1-windup/windupTotal):0,side=Mathf.Sign(attackDirection.x);
+            squash.Step(-.17f*charge*amp,5,.4f,dt);
+            sway.Step((flyer?-vx*4:walking?-Mathf.Sign(vx)*5*amp:0)+side*9*charge*amp,4,.5f,dt);
+            knock.Step(0,6,.5f,dt);
+            float s=squash.value+Mathf.Sin(t*(IsBoss?1.6f:2.4f))*.035f*amp;
+            float hop=walking?Mathf.Abs(Mathf.Sin(gait))*.07f*amp:0,tremble=Mathf.Sin(t*70)*.025f*charge*(IsBoss?2:1);
+            visual.localScale=new Vector3(1-s*.6f,1+s,1);visual.localRotation=Quaternion.Euler(0,0,sway.value);
+            visual.localPosition=new Vector3(knock.value+tremble,hop-foot,0);
+            foreach(var w in wings)w.localScale=new Vector3(wingRest.x,wingRest.y*(.35f+.65f*Mathf.Abs(Mathf.Sin(t*16))),1);
+        }
         internal bool IsWeakPoint(RaycastHit2D hit)
         {
             if(bramble!=null)return hit.collider==bramble.WeakCollider;
-            return IsBoss?Vector2.Distance(hit.point,weak.transform.position)<.55f:hit.point.y>transform.position.y+hitbox.size.y*.18f;
+            return IsWeakPoint(hit.point);
         }
         public void TakeDamage(float amount,Vector2 d)=>TakeHit(amount,d,transform.position,false);
         public void TakeHit(float amount,Vector2 d,Vector2 position,bool critical)
         {
-            if(!IsAlive)return;Activated=true;health-=amount;flash=1;G.ImportedEffects.Play(critical?"critical":"hit",position,critical?.3f:.22f,.35f,critical?new Color(1,.82f,.4f):baseColor);G.HitMarker=.13f;G.Audio.Play(critical?"critical":"hit",.55f);if(critical)G.Critical(position);
+            if(!IsAlive)return;Activated=true;health-=amount;flash=1;squash.Set(IsBoss?-.06f:-.18f);knock.Set(Mathf.Clamp(d.x,-1,1)*(IsBoss?.05f:.14f));G.ImportedEffects.Play(critical?"critical":"hit",position,critical?.3f:.22f,.35f,critical?new Color(1,.82f,.4f):baseColor);G.HitMarker=.13f;G.Audio.Play(critical?"critical":"hit",.55f);if(critical)G.Critical(position);
+            if(mushroom!=null)mushroom.Hit();
             if(health>0)return;
-            IsAlive=false;PrototypeProjectile.CancelOwner(this);PrototypeStageHazard.CancelOwner(this);body.linearVelocity=Vector2.zero;body.simulated=false;hitbox.enabled=false;G.Kills++;G.Effects.Corpse(transform.position,baseColor,IsBoss?2:1);G.Audio.Play("kill");
+            IsAlive=false;PrototypeProjectile.CancelOwner(this);PrototypeStageHazard.CancelOwner(this);body.linearVelocity=Vector2.zero;body.simulated=false;hitbox.enabled=false;G.Kills++;if(mushroom==null)G.Effects.Corpse(transform.position,baseColor,IsBoss?2:1);G.Audio.Play("kill");
             if(IsBoss)G.BossDefeated();else PrototypePickup.CreateAmmo(PrototypePickup.SafeDropPosition(transform.position),Kind==EnemyKind.SporeShooter?1:0,Kind==EnemyKind.SporeShooter?8:18);
-            Destroy(gameObject);
+            if(mushroom!=null)mushroom.Die();else Destroy(gameObject);
         }
     }
     public sealed class PrototypePickup : PrototypeInteraction
@@ -183,6 +258,8 @@ namespace ForestGunPrototype
         public new static readonly List<PrototypePickup> All=new List<PrototypePickup>();
         public int WeaponIndex=-1;public bool Weapon,Healing;public int Amount,Model=1;Vector2 origin;GameObject presentation;Color itemColor;
         public override int Priority=>Weapon?2:Healing?4:3;
+        protected override Vector2 FocusSize => Weapon ? new Vector2(1.28f, .65f) :
+            Healing ? new Vector2(.76f, .9f) : new Vector2(.95f, .76f);
         public override string DisplayName=>Healing?"회복약 +"+Amount:Weapon?PrototypeCatalog.Names[WeaponIndex]+" Mk."+Model:PrototypeCatalog.Names[WeaponIndex]+" 탄약 +"+Amount;
         public override bool Useful(PrototypePlayer p)=>Healing?p.Health<100:Weapon&&!PrototypeSave.Data.acquiredModels.Contains(PrototypeCatalog.ModelId(WeaponIndex,Model))||p.Ammunition[WeaponIndex]<p.Definitions[WeaponIndex].maxAmmo;
         public override void Use(PrototypePlayer p)=>Collect(p);
@@ -199,7 +276,8 @@ namespace ForestGunPrototype
         {
             if(presentation!=null){presentation.SetActive(false);Destroy(presentation);}
             presentation=new GameObject("Pickup appearance");presentation.transform.SetParent(transform,false);var t=presentation.transform;
-            PrototypeArt.Dot("Glow",t,Vector2.zero,Vector2.one*(Weapon?1.2f:.7f),new Color(itemColor.r,itemColor.g,itemColor.b,.13f),10);
+            PrototypeWorldArt.Place("PickupGlint", t, new Vector2(Weapon ? .35f : .26f, Weapon ? .16f : .23f),
+                13, Vector2.one * .14f);
             bool imported=PrototypeImportedArt.Pickup(t,Healing,Weapon,WeaponIndex);
             if(!imported)PrototypeArt.Block("Item",t,Vector2.zero,Weapon?new Vector2(.9f,.21f):new Vector2(.4f,.4f),itemColor,12);
             if(Healing&&!imported){PrototypeArt.Block("Cross",t,Vector2.zero,new Vector2(.08f,.26f),Color.white,13);PrototypeArt.Block("Cross",t,Vector2.zero,new Vector2(.26f,.08f),Color.white,13);}
@@ -234,22 +312,26 @@ namespace ForestGunPrototype
     }
     public sealed class PrototypeCheckpoint : PrototypeInteraction
     {
-        bool activated;string id;int ordinal;SpriteRenderer glow; public override int Priority=>1;
-        public override string DisplayName => !PrototypeSave.Data.checkpoint.valid || ordinal > PrototypeSave.Data.checkpoint.ordinal
-            ? "등불 · 저장 및 체력 회복" : "등불 · 체력 회복";
-        public override void Use(PrototypePlayer p){activated=true;glow.color=new Color(.4f,1,.8f,.4f);p.ActivateCheckpoint(new Vector2(transform.position.x,.78f),id,ordinal);}
+        string id;
+        int ordinal;
+        SpriteRenderer lamp;
+        public override int Priority=>1;
+        public override string DisplayName => !PrototypeSave.Data.checkpoint.valid || ordinal > PrototypeSave.Data.checkpoint.ordinal ? "등불 · 저장 및 체력 회복" : "등불 · 체력 회복";
+        protected override Vector2 FocusCenter => new Vector2(.12f, .62f);
+        protected override Vector2 FocusSize => new Vector2(.75f, 1.1f);
+        public override void Use(PrototypePlayer p)
+        {
+            if (lamp != null) lamp.sprite = PrototypeWorldArt.Load("LanternLit") ?? lamp.sprite;
+            p.ActivateCheckpoint(new Vector2(transform.position.x,.78f),id,ordinal);
+        }
         public static PrototypeCheckpoint Create(Vector2 p,int order=1)
         {
             var root=new GameObject("Checkpoint Lantern");root.transform.position=p;var cp=root.AddComponent<PrototypeCheckpoint>();cp.ordinal=order;cp.id="checkpoint.prototype."+order;
             var col=root.AddComponent<BoxCollider2D>();col.isTrigger=true;col.size=new Vector2(1.4f,3);
-            PrototypeArt.Block("Post",root.transform,Vector2.zero,new Vector2(.13f,2.5f),new Color(.4f,.29f,.2f),5);
-            cp.glow=PrototypeScenery.Halo(root.transform,Vector2.up*.9f,Vector2.one*2.4f,new Color(.96f,.65f,.3f,.28f),6).GetComponent<SpriteRenderer>();
-            PrototypeArt.Block("Lantern roof",root.transform,new Vector2(0,1.17f),new Vector2(.5f,.08f),new Color(.25f,.25f,.2f),8);
-            PrototypeArt.Block("Lantern base",root.transform,new Vector2(0,.65f),new Vector2(.44f,.08f),new Color(.25f,.25f,.2f),8);
-            foreach(float side in new[]{-.17f,.17f})PrototypeArt.Block("Lantern frame",root.transform,new Vector2(side,.9f),new Vector2(.045f,.5f),new Color(.35f,.3f,.2f),8);
-            PrototypeArt.Block("Lantern",root.transform,Vector2.up*.9f,new Vector2(.35f,.43f),new Color(.97f,.75f,.38f),7);
-            PrototypeImportedEffects.Attach("fire",root.transform,new Vector3(0,.73f,0),.1f,null,null,8);
-            cp.activated=PrototypeSave.Data.checkpoint.valid&&PrototypeSave.Data.checkpoint.id==cp.id;if(cp.activated)cp.glow.color=new Color(.4f,1,.8f,.4f);return cp;
+            bool active = PrototypeSave.Data.checkpoint.valid && PrototypeSave.Data.checkpoint.id == cp.id;
+            var lantern = PrototypeWorldArt.Place(active ? "LanternLit" : "Lantern", root.transform, Vector2.zero, 8);
+            if (lantern != null) cp.lamp = lantern.GetComponent<SpriteRenderer>();
+            return cp;
         }
 
     }
@@ -258,15 +340,14 @@ namespace ForestGunPrototype
         public static PrototypeHazard CreateSpikes(Vector2 p,Vector2 size,float ignored)
         {
             var root=PrototypeArt.Block("Thorn Trap",null,p,size,new Color(.56f,.24f,.25f),8);var c=root.AddComponent<BoxCollider2D>();c.isTrigger=true;var h=root.AddComponent<PrototypeHazard>();
-            var model=PrototypeImportedArt.Model("spikes",null,p,size,new Color(.88f,.6f,.4f),9);
-            if(model!=null)
+            var art = PrototypeWorldArt.Place("Thorns", null, p + Vector2.up * .06f, 9, new Vector2(size.x, .42f));
+            if (art != null)
             {
-                var bounds=model.GetComponent<MeshFilter>().sharedMesh.bounds;
-                model.transform.localScale=new Vector3(size.x/bounds.size.x,.5f/bounds.size.y,.45f/Mathf.Max(.001f,bounds.size.z));
-                model.transform.position=p+Vector2.up*.11f;model.transform.SetParent(root.transform,true);root.GetComponent<SpriteRenderer>().enabled=false;
+                art.transform.SetParent(root.transform, true);
+                root.GetComponent<SpriteRenderer>().enabled = false;
             }
-            else for(float x=-size.x*.5f;x<size.x*.5f;x+=.4f)PrototypeArt.Block("Visible Thorn",null,p+new Vector2(x,.14f),new Vector2(.28f,.28f),new Color(.95f,.69f,.42f),9).transform.rotation=Quaternion.Euler(0,0,45);
-            foreach(float x in new[]{-size.x*.5f-.65f,size.x*.5f+.65f}){PrototypeArt.Block("Danger Stake",null,p+new Vector2(x,.3f),new Vector2(.09f,.9f),new Color(.62f,.42f,.26f),6);PrototypeArt.Block("Warning",null,p+new Vector2(x,.7f),new Vector2(.45f,.35f),new Color(.95f,.49f,.27f),7);}
+            foreach (float x in new[] { -size.x * .5f - .65f, size.x * .5f + .65f })
+                PrototypeWorldArt.Place("WarningStake", null, p + new Vector2(x, .36f), 7);
             return h;
         }
         void OnTriggerEnter2D(Collider2D other){if(other.GetComponent<PrototypePlayer>()!=null)PrototypeGame.Instance.BeginDefeat("gallery.trap.thorns");}

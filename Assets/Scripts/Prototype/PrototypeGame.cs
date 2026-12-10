@@ -120,7 +120,7 @@ namespace ForestGunPrototype
         void DestroyArea()
         {
             if(stageRoot!=null){stageRoot.SetActive(false);Destroy(stageRoot);}foreach(var p in FindObjectsByType<PrototypeProjectile>(FindObjectsSortMode.None))Destroy(p.gameObject);foreach(var t in FindObjectsByType<PrototypeTracer>(FindObjectsSortMode.None))Destroy(t.gameObject);
-            foreach(var i in new List<PrototypePickup>(PrototypePickup.All))if(i!=null){i.gameObject.SetActive(false);Destroy(i.gameObject);}pending.Clear();Effects.Clear();ImportedEffects.Clear();Boss=null;BossArena=false;RoomLocked=false;ArenaEnemiesRemaining=0;roomCleared=false;Nearest=null;
+            foreach(var i in new List<PrototypePickup>(PrototypePickup.All))if(i!=null){i.gameObject.SetActive(false);Destroy(i.gameObject);}pending.Clear();Effects.Clear();ImportedEffects.Clear();PrototypeSporeProjectileVisual.ClearImpacts();Boss=null;BossArena=false;RoomLocked=false;ArenaEnemiesRemaining=0;roomCleared=false;Nearest=null;
         }
         public void RestartStage()
         {

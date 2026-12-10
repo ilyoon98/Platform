@@ -24,6 +24,15 @@ namespace ForestGunPrototype
         }
         public static bool Pickup(Transform parent,bool healing,bool weapon,int index)
         {
+            if (!weapon)
+                return PrototypeWorldArt.Place(healing ? "Potion" : "Ammo" + index, parent, Vector2.zero, 12) != null;
+
+            if(weapon&&index>=0&&index<4&&PrototypeCourierRigVisual.UsesSD)
+            {
+                var art=PrototypeCourierRigArt.SD;var item=art.Find(PrototypeCourierRigArt.WeaponId(index));var go=new GameObject("SD weapon pickup "+item.id);go.transform.SetParent(parent,false);
+                var renderer=go.AddComponent<SpriteRenderer>();renderer.sprite=item.sprite;renderer.sharedMaterial=art.partMaterial;renderer.sortingOrder=12;
+                go.transform.localScale=Vector3.one*1.4f;go.transform.localPosition=-item.sprite.bounds.center*1.4f;return true;
+            }
             if(weapon&&PrototypeCourierArt.Current!=null&&index>=0&&index<4)
             {
                 string family=index==0?"pistol":index==1?"shotgun":index==2?"smg":"sniper";
@@ -33,12 +42,7 @@ namespace ForestGunPrototype
                 go.transform.localPosition=-part.mesh.bounds.center;go.transform.localScale=Vector3.one;
                 return true;
             }
-            string id=healing?"potion":weapon?"shotgun":"ammo";
-            var model=Model(id,parent,Vector2.zero,healing?new Vector2(.45f,.65f):weapon?new Vector2(1.3f,.6f):new Vector2(.62f,.5f),Color.white,12);
-            if(model==null)return false;
-            if(!healing&&!weapon)
-                PrototypeArt.Block("Ammo band",parent,new Vector2(0,-.24f),new Vector2(.48f,.055f),index==0?new Color(.94f,.79f,.39f):new Color(.89f,.47f,.3f),13);
-            return true;
+            return false;
         }
         public static void DressStage(Transform parent)
         {

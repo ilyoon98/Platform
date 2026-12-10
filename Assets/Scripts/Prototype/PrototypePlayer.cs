@@ -192,10 +192,10 @@ namespace ForestGunPrototype
                 if(rigMuzzle)muzzle=attachedMuzzle;
                 Transform muzzleAnchor=rigMuzzle?courierVisual.Rig.MuzzleAnchor:null;
                 magazines[active]--;for(int i=0;i<w.pellets;i++){Vector2 d=Quaternion.Euler(0,0,UnityEngine.Random.Range(-Spread,Spread))*aim;hit|=PrototypeCombat.Hitscan(gunPivot.position,muzzle,d,w.range,damage,w.pierce,w.color,muzzleAnchor);}
-                G.Effects.Muzzle(rigMuzzle?muzzle:(Vector2)gunPivot.position+aim*.85f,aim,w.color);
+                if(courierVisual==null||courierVisual.Rig==null||!courierVisual.Rig.IsSD)G.Effects.Muzzle(rigMuzzle?muzzle:(Vector2)gunPivot.position+aim*.85f,aim,w.color);
             }
-            G.Audio.Play(Melee?"hit":"shot"+active);G.Follow.Kick(active==1?.12f:active==3?.1f:.025f);if(!Melee)G.Learn("shoot");
-            if(hit&&(active==1||active==3))G.HitStop(.045f);
+            G.Audio.Play(Melee?"hit":"shot"+active);G.Follow.Kick(active==1?.12f:active==3?.15f:active==2?.012f:.025f);if(!Melee)G.Learn("shoot");
+            if(hit&&(active==1||active==3))G.HitStop(active==3?.055f:.035f);
             if(!Melee&&magazines[active]==0){if(ammo[active]>0)StartReload();else Equip(PrototypeCatalog.Fallback(active,unlocked,magazines,ammo));}
         }
         public void TakeDamage(float n,Vector2 d)=>ReceiveAttack(n,d,null);

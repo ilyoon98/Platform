@@ -32,6 +32,8 @@ namespace ForestGunPrototype
             if (icons.TryGetValue(index, out var icon)) return icon;
             var definitions = PrototypeCatalog.CreateDefinitions();
             if (index < 0 || index >= definitions.Count) return null;
+            if(PrototypeCourierRigVisual.UsesSD&&index<4)
+            {icon=PrototypeCourierRigArt.SD.Find(PrototypeCourierRigArt.WeaponId(index)).sprite.texture;icons[index]=icon;return icon;}
             var source = Resources.Load<Texture2D>("ForestCourierUI/" + definitions[index].id);
             if (source != null && source.isReadable)
             {

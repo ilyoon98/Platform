@@ -122,6 +122,9 @@ namespace ForestGunPrototype.Editor
         [MenuItem("Forest Courier/Build character preview")]
         public static void ValidateAndBuildCharacter()
         {BuildTo("Builds/ForestCourier/ForestCourier.exe");}
+        [MenuItem("Forest Courier/Build motion preview")]
+        public static void ValidateAndBuildMotion()
+        {BuildTo("Builds/ForestCourier/MotionPass/ForestCourier.exe");}
         static void BuildTo(string outputPath)
         {
             Validate();Directory.CreateDirectory(Path.GetDirectoryName(outputPath));

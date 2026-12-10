@@ -41,7 +41,7 @@ namespace ForestGunPrototype
             bool safe=AreaId.StartsWith("safe");
             if(safe)
             {
-                AreaBounds=new Rect(-10,-3,34,15);AddGround(terrain,-10,24);Wall(terrain,-10);Wall(terrain,24);
+                AreaBounds=new Rect(-10,-3,34,15);AddGround(terrain,-10,24,1.8f);Wall(terrain,-10);Wall(terrain,24);
                 bool second=AreaId=="safe.2";PrototypeCheckpoint.Create(new Vector2(7,1.25f),second?2:1);
                 PrototypePortal.Create(new Vector2(-5,.8f),second?"field.east":"field.west",new Vector2(second?EastCheckpointReturnX:33,.8f),"필드로 나가기");
                 PrototypeStageLabel.Create(new Vector2(7,4.2f),second?"CP 02 / SAFE ROOM":"CP 01 / SAFE ROOM");
@@ -164,15 +164,15 @@ namespace ForestGunPrototype
             if(ArenaEnemiesRemaining>0)return;
             RoomLocked=false;roomCleared=true;leftGate.SetActive(false);rightGate.SetActive(false);ShowMessage("길이 열렸습니다 · 승강기 구역으로",2.4f);Audio.Play("checkpoint");
         }
-        GameObject Gate(float x){var g=PrototypeArt.Block("Root Gate",null,new Vector2(x,4),new Vector2(.55f,8),new Color(.49f,.33f,.26f),9,true);g.SetActive(false);g.transform.SetParent(stageRoot.transform);return g;}
-        void Wall(Transform t,float x){PrototypeArt.Block("Area Boundary",t,new Vector2(x,4),new Vector2(.5f,15),new Color(.13f,.24f,.22f),0,true);}
-        void Ledge(Transform t,Vector2 p,float width){var l=PrototypeArt.Block("Root Ledge",t,p,new Vector2(width,.4f),new Color(.16f,.25f,.22f),2,true);if(!PrototypePlatformVisual.Ledge(l))PrototypeScenery.DressLedge(l);}
-        void AddGround(Transform parent,float a,float b,float? routeSignX=null){var e=PrototypeArt.Block("Earth",parent,new Vector2((a+b)/2,-2),new Vector2(b-a,4),new Color(.095f,.145f,.15f),0,true);bool modeled=PrototypePlatformVisual.Ground(parent,a,b,routeSignX);if(modeled)e.GetComponent<SpriteRenderer>().enabled=false;PrototypeScenery.DressGround(parent,a,b,modeled);}
+        GameObject Gate(float x){var g=PrototypeArt.Block("Root Gate",null,new Vector2(x,4),new Vector2(.55f,8),new Color(.49f,.33f,.26f),9,true);PrototypeWorldArt.Fit(g,"RootGate");g.SetActive(false);g.transform.SetParent(stageRoot.transform);return g;}
+        void Wall(Transform t,float x){var wall=PrototypeArt.Block("Area Boundary",t,new Vector2(x,4),new Vector2(.5f,15),new Color(.13f,.24f,.22f),0,true);PrototypeWorldArt.Fit(wall,"Boundary");}
+        void Ledge(Transform t,Vector2 p,float width){var l=PrototypeArt.Block("Root Ledge",t,p,new Vector2(width,.4f),new Color(.16f,.25f,.22f),2,true);PrototypePlatformVisual.Ledge(l);}
+        void AddGround(Transform parent,float a,float b,float? routeSignX=null){var e=PrototypeArt.Block("Earth",parent,new Vector2((a+b)/2,-2),new Vector2(b-a,4),new Color(.095f,.145f,.15f),0,true);PrototypePlatformVisual.Ground(e,a,b,routeSignX);}
     }
     public sealed class PrototypeArenaSwitch:PrototypeInteraction
     {
         public override int Priority=>1;public override string DisplayName=>"봉쇄 구역 재도전";public override bool Useful(PrototypePlayer p)=>!PrototypeGame.Instance.RoomLocked;
         public override void Use(PrototypePlayer p)=>PrototypeGame.Instance.RestartArena();
-        public static void Create(Vector2 pos){var go=PrototypeArt.Block("Arena rematch",null,pos,new Vector2(.45f,.9f),new Color(.74f,.57f,.3f),8);go.AddComponent<PrototypeArenaSwitch>();}
+        public static void Create(Vector2 pos){var go=PrototypeArt.Block("Arena rematch",null,pos,new Vector2(.6f,.95f),new Color(.74f,.57f,.3f),8);PrototypeWorldArt.Fit(go,"Rematch");go.AddComponent<PrototypeArenaSwitch>();}
     }
 }

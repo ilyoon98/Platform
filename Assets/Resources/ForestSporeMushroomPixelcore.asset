@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0d8d2a4f18e5e24c956d066de29f663, type: 3}
+  m_Name: ForestSporeMushroomPixelcore
+  m_EditorClassIdentifier: ForestGunPrototype::ForestGunPrototype.PrototypeSporeArt
+  clips:
+  - id: idle
+    fps: 7.54717
+    material: {fileID: 2100000, guid: c4e3751e2b4eb03438a592d043766c11, type: 2}
+    frames:
+    - {fileID: 4300000, guid: f5506295689bb1e4abc4d10bf76b56c7, type: 2}
+    - {fileID: 4300000, guid: 2bb9a4d8890d3ef48bb63f5f62e40eca, type: 2}
+    - {fileID: 4300000, guid: 6265f47c555fde94fb09a6a26a19bce9, type: 2}
+    - {fileID: 4300000, guid: a0d22826002cb3146a0c0333f19507ad, type: 2}
+    - {fileID: 4300000, guid: 7fec7aa4aa5c34b4da5626a3315e090f, type: 2}
+    - {fileID: 4300000, guid: e9b00f4c1f1542649900ea74064ab12c, type: 2}
+    - {fileID: 4300000, guid: 7b019ef1d717bf341abc35bb0760d2fe, type: 2}
+    - {fileID: 4300000, guid: 8b802792fbc6859488f7d9437dba5f4b, type: 2}
+    frameDurations:
+    - 0.22
+    - 0.1
+    - 0.16
+    - 0.08
+    - 0.15
+    - 0.09
+    - 0.1
+    - 0.16
+  - id: walk
+    fps: 9
+    material: {fileID: 2100000, guid: c4e3751e2b4eb03438a592d043766c11, type: 2}
+    frames:
+    - {fileID: 4300000, guid: ed3a2711b5b164449b080aaa3a444ebd, type: 2}
+    - {fileID: 4300000, guid: 3851fe0cce1c04f4483f6496879affd3, type: 2}
+    - {fileID: 4300000, guid: 472506fe54547c342964c2b917013d20, type: 2}
+    - {fileID: 4300000, guid: 3790aa864c082e941994c166a1a90973, type: 2}
+    - {fileID: 4300000, guid: c4e1b976c6139d64c9e606f75a475625, type: 2}
+    - {fileID: 4300000, guid: fd18703f75b05fb4cb8c380106cc9c14, type: 2}
+    frameDurations: []
+  - id: attack
+    fps: 10
+    material: {fileID: 2100000, guid: c4e3751e2b4eb03438a592d043766c11, type: 2}
+    frames:
+    - {fileID: 4300000, guid: 888a141f14e9b764e98ccf9336af8ac7, type: 2}
+    - {fileID: 4300000, guid: c27eb5eb2b891eb4ab7d51e0c9842545, type: 2}
+    - {fileID: 4300000, guid: 16dcc5a0860dcf94584c0279dc8b1dea, type: 2}
+    - {fileID: 4300000, guid: 0ce940f0401eb774a87b547e65cffed3, type: 2}
+    - {fileID: 4300000, guid: 71bf9ff524d6f0645a412d64c4b89e60, type: 2}
+    - {fileID: 4300000, guid: 682fff6f0d00c954cac2756255291e34, type: 2}
+    frameDurations: []
+  - id: jump
+    fps: 8
+    material: {fileID: 2100000, guid: c4e3751e2b4eb03438a592d043766c11, type: 2}
+    frames:
+    - {fileID: 4300000, guid: b6ad871388828ec459735469079e1b81, type: 2}
+    - {fileID: 4300000, guid: f9268487b3041d541b58729f87c22176, type: 2}
+    - {fileID: 4300000, guid: 0698454757f379249898f8618bbc007d, type: 2}
+    - {fileID: 4300000, guid: 9264e5e4bba7cbf4ab94bf6e48974e63, type: 2}
+    frameDurations: []
+  - id: hit
+    fps: 10
+    material: {fileID: 2100000, guid: c4e3751e2b4eb03438a592d043766c11, type: 2}
+    frames:
+    - {fileID: 4300000, guid: e03ff98544da9a64697a09a0ac8286d4, type: 2}
+    - {fileID: 4300000, guid: ea0c665f044c7d34ba4e9a4c2e0629f2, type: 2}
+    frameDurations: []
+  - id: death
+    fps: 8
+    material: {fileID: 2100000, guid: c4e3751e2b4eb03438a592d043766c11, type: 2}
+    frames:
+    - {fileID: 4300000, guid: 2f79bdf057c2d7b48b11b22d91e31d42, type: 2}
+    - {fileID: 4300000, guid: 2cf81aa3c7c4dc843aafefd5d6c73f88, type: 2}
+    - {fileID: 4300000, guid: 968045f32476d5b40a685f82fb12c109, type: 2}
+    - {fileID: 4300000, guid: 88335f81627b1db4aa097de988d762ee, type: 2}
+    - {fileID: 4300000, guid: b1b1a3f0139ec534b895d331d8574379, type: 2}
+    - {fileID: 4300000, guid: dd9a11eed524f0b4e87ce0216b8569b1, type: 2}
+    frameDurations: []
+  proceduralPixelSize: 0.042857144

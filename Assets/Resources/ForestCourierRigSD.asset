@@ -1,0 +1,709 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c8137ada472fb384da1c33d8d217d354, type: 3}
+  m_Name: ForestCourierRigSD
+  m_EditorClassIdentifier: ForestGunPrototype::ForestGunPrototype.PrototypeCourierRigArt
+  items:
+  - id: sd_idle_01
+    file: Bodies/idle/sd_idle_01.png
+    sprite: {fileID: 21300000, guid: eae17fead91601640a32e0143dc120c6, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 386.83643}
+    - id: shoulderNear
+      point: {x: 249, y: 309.83643}
+    - id: shoulderFar
+      point: {x: 320, y: 309.83643}
+  - id: sd_idle_02
+    file: Bodies/idle/sd_idle_02.png
+    sprite: {fileID: 21300000, guid: 8843f4e6f29268d419477c229455d401, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 381.0845}
+    - id: shoulderNear
+      point: {x: 249, y: 304.0845}
+    - id: shoulderFar
+      point: {x: 320, y: 304.0845}
+  - id: sd_idle_03
+    file: Bodies/idle/sd_idle_03.png
+    sprite: {fileID: 21300000, guid: ff0211ccb001300438f9c5bcccdc6d99, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 378.49533}
+    - id: shoulderNear
+      point: {x: 249, y: 301.49533}
+    - id: shoulderFar
+      point: {x: 320, y: 301.49533}
+  - id: sd_idle_04
+    file: Bodies/idle/sd_idle_04.png
+    sprite: {fileID: 21300000, guid: 0c77be79cf2fe7142a2e6f7060b0259b, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 390.3268}
+    - id: shoulderNear
+      point: {x: 249, y: 313.3268}
+    - id: shoulderFar
+      point: {x: 320, y: 313.3268}
+  - id: sd_run_01
+    file: Bodies/run/sd_run_01.png
+    sprite: {fileID: 21300000, guid: 6a28bdd11b98f7b488b40c8c6ccd0244, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 402.27185}
+    - id: shoulderNear
+      point: {x: 249, y: 325.27185}
+    - id: shoulderFar
+      point: {x: 320, y: 325.27185}
+  - id: sd_run_02
+    file: Bodies/run/sd_run_02.png
+    sprite: {fileID: 21300000, guid: 8ff605c9cf2a2b344aa729ca60de4f4a, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 402.96115}
+    - id: shoulderNear
+      point: {x: 249.00003, y: 325.96115}
+    - id: shoulderFar
+      point: {x: 320.00003, y: 325.96115}
+  - id: sd_run_03
+    file: Bodies/run/sd_run_03.png
+    sprite: {fileID: 21300000, guid: 7926ae5eaf79ea3498abf8a15f61bf71, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 403.55103}
+    - id: shoulderNear
+      point: {x: 249.00006, y: 326.55103}
+    - id: shoulderFar
+      point: {x: 320.00006, y: 326.55103}
+  - id: sd_run_04
+    file: Bodies/run/sd_run_04.png
+    sprite: {fileID: 21300000, guid: 1969afe86d9b09a4ea4a42bc3739a3ea, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 400.50125}
+    - id: shoulderNear
+      point: {x: 249, y: 323.50125}
+    - id: shoulderFar
+      point: {x: 320, y: 323.50125}
+  - id: sd_run_05
+    file: Bodies/run/sd_run_05.png
+    sprite: {fileID: 21300000, guid: 7f9c5cfdfa04c4142b0b436db28f2416, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 402.349}
+    - id: shoulderNear
+      point: {x: 249, y: 325.349}
+    - id: shoulderFar
+      point: {x: 320, y: 325.349}
+  - id: sd_run_06
+    file: Bodies/run/sd_run_06.png
+    sprite: {fileID: 21300000, guid: eb9ae765c63baba41853ef7e3c5ce8bd, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 406.68097}
+    - id: shoulderNear
+      point: {x: 248.99997, y: 329.68097}
+    - id: shoulderFar
+      point: {x: 319.99997, y: 329.68097}
+  - id: sd_run_07
+    file: Bodies/run/sd_run_07.png
+    sprite: {fileID: 21300000, guid: fab88a5472d96414a8ca9f8c0e4b2dd4, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 407.96405}
+    - id: shoulderNear
+      point: {x: 249.00006, y: 330.96405}
+    - id: shoulderFar
+      point: {x: 320.00006, y: 330.96405}
+  - id: sd_run_08
+    file: Bodies/run/sd_run_08.png
+    sprite: {fileID: 21300000, guid: 8df3edfe04a7d9d4eb60177ad74d19f9, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 405.72943}
+    - id: shoulderNear
+      point: {x: 249, y: 328.72943}
+    - id: shoulderFar
+      point: {x: 320, y: 328.72943}
+  - id: sd_jump_01
+    file: Bodies/jump/sd_jump_01.png
+    sprite: {fileID: 21300000, guid: 579b330b53958a343bc82899368e9aa3, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 483.33334}
+    - id: shoulderNear
+      point: {x: 249, y: 406.33334}
+    - id: shoulderFar
+      point: {x: 320, y: 406.33334}
+  - id: sd_jump_02
+    file: Bodies/jump/sd_jump_02.png
+    sprite: {fileID: 21300000, guid: fa8bec271986a944cbca66ae66467a8a, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 402.16818}
+    - id: shoulderNear
+      point: {x: 249.00003, y: 325.16818}
+    - id: shoulderFar
+      point: {x: 320.00003, y: 325.16818}
+  - id: sd_jump_03
+    file: Bodies/jump/sd_jump_03.png
+    sprite: {fileID: 21300000, guid: 0ef0f65e96de1e04f93a34e701bb5cdd, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 398.75592}
+    - id: shoulderNear
+      point: {x: 249, y: 321.75592}
+    - id: shoulderFar
+      point: {x: 320, y: 321.75592}
+  - id: sd_jump_04
+    file: Bodies/jump/sd_jump_04.png
+    sprite: {fileID: 21300000, guid: f6680944450098b45983ef1a3b3124aa, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 400.98566}
+    - id: shoulderNear
+      point: {x: 249, y: 323.98566}
+    - id: shoulderFar
+      point: {x: 320, y: 323.98566}
+  - id: sd_jump_05
+    file: Bodies/jump/sd_jump_05.png
+    sprite: {fileID: 21300000, guid: fdc8ad5357697df43b0e7c7ed36a5bcc, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 399.1648}
+    - id: shoulderNear
+      point: {x: 249, y: 322.1648}
+    - id: shoulderFar
+      point: {x: 320, y: 322.1648}
+  - id: sd_jump_06
+    file: Bodies/jump/sd_jump_06.png
+    sprite: {fileID: 21300000, guid: 6577f6b6ed7cd7a49a779272ea495c81, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 486.8238}
+    - id: shoulderNear
+      point: {x: 249.00006, y: 409.8238}
+    - id: shoulderFar
+      point: {x: 320.00006, y: 409.8238}
+  - id: upper_near
+    file: Parts/upper_near.png
+    sprite: {fileID: 21300000, guid: f101d1a0bf96e674c8ca81349f3dfb71, type: 3}
+    anchors:
+    - id: shoulder
+      point: {x: 22, y: 30.5}
+    - id: elbow
+      point: {x: 68, y: 30.5}
+  - id: upper_far
+    file: Parts/upper_far.png
+    sprite: {fileID: 21300000, guid: 0d8402676c4bc81428743e3cf7e6ac22, type: 3}
+    anchors:
+    - id: shoulder
+      point: {x: 22, y: 31}
+    - id: elbow
+      point: {x: 68, y: 31}
+  - id: fore_near
+    file: Parts/fore_near.png
+    sprite: {fileID: 21300000, guid: 27aa2c94e6ba4b94f81a5bd2bd86bf76, type: 3}
+    anchors:
+    - id: elbow
+      point: {x: 22, y: 32}
+    - id: wrist
+      point: {x: 68, y: 32}
+  - id: fore_far
+    file: Parts/fore_far.png
+    sprite: {fileID: 21300000, guid: 0e99191ba39e414498bdb299e98eccb9, type: 3}
+    anchors:
+    - id: elbow
+      point: {x: 22, y: 31.5}
+    - id: wrist
+      point: {x: 68, y: 31.5}
+  - id: hand_pistol
+    file: Parts/hand_pistol.png
+    sprite: {fileID: 21300000, guid: 6b1948c9cdf93be49b31e4b6834f991b, type: 3}
+    anchors:
+    - id: wrist
+      point: {x: 13, y: 24}
+    - id: grip
+      point: {x: 32, y: 24}
+  - id: hand_support
+    file: Parts/hand_support.png
+    sprite: {fileID: 21300000, guid: da7992ee4ad2ab5459203bdfc3f17b55, type: 3}
+    anchors:
+    - id: wrist
+      point: {x: 13, y: 21.5}
+    - id: grip
+      point: {x: 32, y: 21.5}
+  - id: hand_melee
+    file: Parts/hand_melee.png
+    sprite: {fileID: 21300000, guid: 779981b413787c44b969e34c3c83108d, type: 3}
+    anchors:
+    - id: wrist
+      point: {x: 13, y: 24}
+    - id: grip
+      point: {x: 32, y: 24}
+  - id: sd_walk_01
+    file: Bodies/walk/sd_walk_01.png
+    sprite: {fileID: 21300000, guid: c61fe9676444eb34fafe8eb1136db6b4, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 409.5258}
+    - id: shoulderNear
+      point: {x: 249, y: 332.5258}
+    - id: shoulderFar
+      point: {x: 320, y: 332.5258}
+  - id: sd_walk_02
+    file: Bodies/walk/sd_walk_02.png
+    sprite: {fileID: 21300000, guid: 2c6e42400a3290e40ae2fa74c0d79e1f, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 409.0993}
+    - id: shoulderNear
+      point: {x: 249.00003, y: 332.0993}
+    - id: shoulderFar
+      point: {x: 320.00003, y: 332.0993}
+  - id: sd_walk_03
+    file: Bodies/walk/sd_walk_03.png
+    sprite: {fileID: 21300000, guid: 126e4a30ac8e2f64f9547f3185afede5, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 409.4511}
+    - id: shoulderNear
+      point: {x: 249.00006, y: 332.4511}
+    - id: shoulderFar
+      point: {x: 320.00006, y: 332.4511}
+  - id: sd_walk_04
+    file: Bodies/walk/sd_walk_04.png
+    sprite: {fileID: 21300000, guid: eaae4b90647f29f4b8730f1f1de8ba37, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 412.3015}
+    - id: shoulderNear
+      point: {x: 249, y: 335.3015}
+    - id: shoulderFar
+      point: {x: 320, y: 335.3015}
+  - id: sd_walk_05
+    file: Bodies/walk/sd_walk_05.png
+    sprite: {fileID: 21300000, guid: 3aa1993788227a345b9c127c1b3e8c3a, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 410.61072}
+    - id: shoulderNear
+      point: {x: 248.99997, y: 333.61072}
+    - id: shoulderFar
+      point: {x: 319.99997, y: 333.61072}
+  - id: sd_walk_06
+    file: Bodies/walk/sd_walk_06.png
+    sprite: {fileID: 21300000, guid: c4edecdccde94374eb059ac46c061cbf, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 412.19855}
+    - id: shoulderNear
+      point: {x: 249, y: 335.19855}
+    - id: shoulderFar
+      point: {x: 320, y: 335.19855}
+  - id: sd_hit_01
+    file: Bodies/hit/sd_hit_01.png
+    sprite: {fileID: 21300000, guid: ecc8ce58243059149879b48cb5ae41dc, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 409.07465}
+    - id: shoulderNear
+      point: {x: 249, y: 332.07465}
+    - id: shoulderFar
+      point: {x: 320, y: 332.07465}
+  - id: sd_hit_02
+    file: Bodies/hit/sd_hit_02.png
+    sprite: {fileID: 21300000, guid: bbb4b12ba7e2bf5488203dcc7f7cef9a, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 394.35364}
+    - id: shoulderNear
+      point: {x: 248.99997, y: 317.35364}
+    - id: shoulderFar
+      point: {x: 319.99997, y: 317.35364}
+  - id: sd_hit_03
+    file: Bodies/hit/sd_hit_03.png
+    sprite: {fileID: 21300000, guid: 17450fd85d283fb49aee8086a252e06f, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 439.21344}
+    - id: shoulderNear
+      point: {x: 249, y: 362.21344}
+    - id: shoulderFar
+      point: {x: 320, y: 362.21344}
+  - id: sd_hit_04
+    file: Bodies/hit/sd_hit_04.png
+    sprite: {fileID: 21300000, guid: 9002d2dce5386334a93f2ce71c1f3edb, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 385.74896}
+    - id: shoulderNear
+      point: {x: 249, y: 308.74896}
+    - id: shoulderFar
+      point: {x: 320, y: 308.74896}
+  - id: sd_crouch-walk_01
+    file: Bodies/crouch-walk/sd_crouch-walk_01.png
+    sprite: {fileID: 21300000, guid: be9700e4d68e3f54986fb17b793d7228, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 453.28348}
+    - id: shoulderNear
+      point: {x: 257.5753, y: 376.28348}
+    - id: shoulderFar
+      point: {x: 328.5753, y: 376.28348}
+  - id: sd_crouch-walk_02
+    file: Bodies/crouch-walk/sd_crouch-walk_02.png
+    sprite: {fileID: 21300000, guid: 798c13243eca43c4096f44bca598c676, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 453.72565}
+    - id: shoulderNear
+      point: {x: 257.57526, y: 376.72565}
+    - id: shoulderFar
+      point: {x: 328.57526, y: 376.72565}
+  - id: sd_crouch-walk_03
+    file: Bodies/crouch-walk/sd_crouch-walk_03.png
+    sprite: {fileID: 21300000, guid: dc93a4d9743203242a861bd22a3a7b70, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 457.82385}
+    - id: shoulderNear
+      point: {x: 257.57526, y: 380.82385}
+    - id: shoulderFar
+      point: {x: 328.57526, y: 380.82385}
+  - id: sd_crouch-walk_04
+    file: Bodies/crouch-walk/sd_crouch-walk_04.png
+    sprite: {fileID: 21300000, guid: 03ebf0271544bca4588d8910232b2c97, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 454.0052}
+    - id: shoulderNear
+      point: {x: 257.57532, y: 377.0052}
+    - id: shoulderFar
+      point: {x: 328.57532, y: 377.0052}
+  - id: sd_crouch-walk_05
+    file: Bodies/crouch-walk/sd_crouch-walk_05.png
+    sprite: {fileID: 21300000, guid: 1b7abed7691a6044db490dad7a85335c, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 455.66205}
+    - id: shoulderNear
+      point: {x: 257.5753, y: 378.66205}
+    - id: shoulderFar
+      point: {x: 328.5753, y: 378.66205}
+  - id: sd_crouch-walk_06
+    file: Bodies/crouch-walk/sd_crouch-walk_06.png
+    sprite: {fileID: 21300000, guid: 151940acd5a94ad4b9889d34dabedf59, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 460.35236}
+    - id: shoulderNear
+      point: {x: 257.57532, y: 383.35236}
+    - id: shoulderFar
+      point: {x: 328.57532, y: 383.35236}
+  - id: sd_slide_01
+    file: Bodies/slide/sd_slide_01.png
+    sprite: {fileID: 21300000, guid: ed31ea3f8408d764d91f6a9ecb7f29c5, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 437.38574}
+    - id: shoulderNear
+      point: {x: 234.15094, y: 360.38574}
+    - id: shoulderFar
+      point: {x: 305.15094, y: 360.38574}
+  - id: sd_slide_02
+    file: Bodies/slide/sd_slide_02.png
+    sprite: {fileID: 21300000, guid: 9057382227ef9a8468c21e8334aa965d, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 467.66272}
+    - id: shoulderNear
+      point: {x: 234.15094, y: 390.66272}
+    - id: shoulderFar
+      point: {x: 305.15094, y: 390.66272}
+  - id: sd_slide_03
+    file: Bodies/slide/sd_slide_03.png
+    sprite: {fileID: 21300000, guid: c4ee7b6fc52fb0c46b4a89f9ed96a5c7, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 466.86078}
+    - id: shoulderNear
+      point: {x: 234.15094, y: 389.86078}
+    - id: shoulderFar
+      point: {x: 305.15094, y: 389.86078}
+  - id: sd_slide_04
+    file: Bodies/slide/sd_slide_04.png
+    sprite: {fileID: 21300000, guid: 429b87fcd8f84ab48a5a14f1e37f25ee, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 440.24664}
+    - id: shoulderNear
+      point: {x: 234.151, y: 363.24664}
+    - id: shoulderFar
+      point: {x: 305.151, y: 363.24664}
+  - id: sd_melee_01
+    file: Bodies/melee/sd_melee_01.png
+    sprite: {fileID: 21300000, guid: ef225bb592fabe844bcb636f6ac5dfb4, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 530}
+  - id: sd_melee_02
+    file: Bodies/melee/sd_melee_02.png
+    sprite: {fileID: 21300000, guid: ae7c2a6127207e44c8347441e5fa7550, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 530}
+  - id: sd_melee_03
+    file: Bodies/melee/sd_melee_03.png
+    sprite: {fileID: 21300000, guid: fd13e2fb2935e5c459286de76074353b, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 530}
+  - id: sd_melee_04
+    file: Bodies/melee/sd_melee_04.png
+    sprite: {fileID: 21300000, guid: 920ada13799035445aa94a1e43d3160f, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 530}
+  - id: sd_death_01
+    file: Bodies/death/sd_death_01.png
+    sprite: {fileID: 21300000, guid: 41ea7682da84acb4889697787cb63756, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 530}
+  - id: sd_death_02
+    file: Bodies/death/sd_death_02.png
+    sprite: {fileID: 21300000, guid: 166079c2f0bf1d1418132152fda52fec, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 530}
+  - id: sd_death_03
+    file: Bodies/death/sd_death_03.png
+    sprite: {fileID: 21300000, guid: 4068fad12a513794d89551ff96ed2cb7, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 530}
+  - id: sd_death_04
+    file: Bodies/death/sd_death_04.png
+    sprite: {fileID: 21300000, guid: 8e5f4ecc8aa06ac46ac553261c3f0aef, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 530}
+  - id: sd_death_05
+    file: Bodies/death/sd_death_05.png
+    sprite: {fileID: 21300000, guid: 079ba7438a5fe6446aef94f94740c6b6, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 530}
+  - id: sd_death_06
+    file: Bodies/death/sd_death_06.png
+    sprite: {fileID: 21300000, guid: 07d2c7226fa7e2e4c93a796a3a91279f, type: 3}
+    anchors:
+    - id: root
+      point: {x: 288, y: 530}
+  - id: pistol
+    file: Weapons/pistol.png
+    sprite: {fileID: 21300000, guid: c25fd38df9cdac44dbca187cc33dbc77, type: 3}
+    anchors:
+    - id: grip
+      point: {x: 34.4, y: 49.25}
+    - id: supportGrip
+      point: {x: 38.8, y: 50.723213}
+    - id: muzzle
+      point: {x: 115.8, y: 24.205357}
+    - id: eject
+      point: {x: 67.4, y: 27.151785}
+  - id: smg
+    file: Weapons/smg.png
+    sprite: {fileID: 21300000, guid: a9ac7643f09ecca40a713997745561e5, type: 3}
+    anchors:
+    - id: grip
+      point: {x: 66.9, y: 51.42403}
+    - id: supportGrip
+      point: {x: 107.2, y: 39.398914}
+    - id: muzzle
+      point: {x: 161.45, y: 29.377983}
+    - id: eject
+      point: {x: 83.95, y: 25.369612}
+  - id: shotgun
+    file: Weapons/shotgun.png
+    sprite: {fileID: 21300000, guid: 63b6759451c43e84e95dc68478fcbbd1, type: 3}
+    anchors:
+    - id: grip
+      point: {x: 59.25, y: 38.88576}
+    - id: supportGrip
+      point: {x: 145.35, y: 30.332783}
+    - id: muzzle
+      point: {x: 210.95001, y: 16.55298}
+    - id: eject
+      point: {x: 108.450005, y: 20.354305}
+  - id: sniper
+    file: Weapons/sniper.png
+    sprite: {fileID: 21300000, guid: c65afc1228588a547aa9f6e142999c16, type: 3}
+    anchors:
+    - id: grip
+      point: {x: 78.50001, y: 53.74667}
+    - id: supportGrip
+      point: {x: 141.95, y: 44.97333}
+    - id: muzzle
+      point: {x: 240.65001, y: 32.44}
+    - id: eject
+      point: {x: 123.15, y: 33.066666}
+  - id: flash_pistol
+    file: FX/flash_pistol.png
+    sprite: {fileID: 21300000, guid: 549e9bbcee409ef499f569dc2115fc68, type: 3}
+    anchors:
+    - id: origin
+      point: {x: 8, y: 30.5}
+  - id: flash_smg
+    file: FX/flash_smg.png
+    sprite: {fileID: 21300000, guid: a461ac2a0c6c42f48bbf77ab6883c8b0, type: 3}
+    anchors:
+    - id: origin
+      point: {x: 8, y: 25.5}
+  - id: flash_shotgun
+    file: FX/flash_shotgun.png
+    sprite: {fileID: 21300000, guid: 75f3fe2eabd449c4fb46d883824ce20a, type: 3}
+    anchors:
+    - id: origin
+      point: {x: 8, y: 48}
+  - id: flash_sniper
+    file: FX/flash_sniper.png
+    sprite: {fileID: 21300000, guid: 06126834f9bd3be4983bb34cf57aa192, type: 3}
+    anchors:
+    - id: origin
+      point: {x: 8, y: 30}
+  - id: case
+    file: FX/case.png
+    sprite: {fileID: 21300000, guid: ab6ce392fb2cb4d47b3a7e0e8d73743f, type: 3}
+    anchors:
+    - id: origin
+      point: {x: 16, y: 12}
+  - id: mag_pistol
+    file: FX/mag_pistol.png
+    sprite: {fileID: 21300000, guid: 0d7cff3c3d63c284f84aaaa22b4e3a69, type: 3}
+    anchors:
+    - id: origin
+      point: {x: 14.5, y: 19}
+  - id: mag_smg
+    file: FX/mag_smg.png
+    sprite: {fileID: 21300000, guid: fe6cd6e5fd184454d9171a8fdbb8a3fd, type: 3}
+    anchors:
+    - id: origin
+      point: {x: 14, y: 24}
+  - id: mag_sniper
+    file: FX/mag_sniper.png
+    sprite: {fileID: 21300000, guid: 521372094d9d76744bc367742d604339, type: 3}
+    anchors:
+    - id: origin
+      point: {x: 17, y: 20}
+  clips:
+  - id: idle
+    fps: 6
+    loop: 1
+    origin: {x: 288, y: 530}
+    frames:
+    - sd_idle_01
+    - sd_idle_02
+    - sd_idle_03
+    - sd_idle_04
+  - id: run
+    fps: 12
+    loop: 1
+    origin: {x: 288, y: 530}
+    frames:
+    - sd_run_01
+    - sd_run_02
+    - sd_run_03
+    - sd_run_04
+    - sd_run_05
+    - sd_run_06
+    - sd_run_07
+    - sd_run_08
+  - id: jump
+    fps: 10
+    loop: 0
+    origin: {x: 288, y: 530}
+    frames:
+    - sd_jump_01
+    - sd_jump_02
+    - sd_jump_03
+    - sd_jump_04
+    - sd_jump_05
+    - sd_jump_06
+  - id: walk
+    fps: 8
+    loop: 1
+    origin: {x: 288, y: 530}
+    frames:
+    - sd_walk_01
+    - sd_walk_02
+    - sd_walk_03
+    - sd_walk_04
+    - sd_walk_05
+    - sd_walk_06
+  - id: hit
+    fps: 12
+    loop: 0
+    origin: {x: 288, y: 530}
+    frames:
+    - sd_hit_01
+    - sd_hit_02
+    - sd_hit_03
+    - sd_hit_04
+  - id: crouch-walk
+    fps: 8
+    loop: 1
+    origin: {x: 288, y: 530}
+    frames:
+    - sd_crouch-walk_01
+    - sd_crouch-walk_02
+    - sd_crouch-walk_03
+    - sd_crouch-walk_04
+    - sd_crouch-walk_05
+    - sd_crouch-walk_06
+  - id: slide
+    fps: 9
+    loop: 0
+    origin: {x: 288, y: 530}
+    frames:
+    - sd_slide_01
+    - sd_slide_02
+    - sd_slide_03
+    - sd_slide_04
+  - id: melee
+    fps: 12
+    loop: 0
+    origin: {x: 288, y: 530}
+    frames:
+    - sd_melee_01
+    - sd_melee_02
+    - sd_melee_03
+    - sd_melee_04
+  - id: death
+    fps: 8
+    loop: 0
+    origin: {x: 288, y: 530}
+    frames:
+    - sd_death_01
+    - sd_death_02
+    - sd_death_03
+    - sd_death_04
+    - sd_death_05
+    - sd_death_06
+  - id: crouch
+    fps: 1
+    loop: 1
+    origin: {x: 288, y: 530}
+    frames:
+    - sd_crouch-walk_03
+  partMaterial: {fileID: 2100000, guid: 46ef5224d86957040895adb65d16458a, type: 2}
+  compositeMaterial: {fileID: 2100000, guid: 764252e71628fa246be9f380cc2daea2, type: 2}

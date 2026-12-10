@@ -5,63 +5,122 @@ namespace ForestGunPrototype
 {
     public sealed class PrototypeImportedEffects : MonoBehaviour
     {
-        sealed class Instance {public string id;public GameObject go;public ParticleSystem[] particles;public float remaining;public bool unscaled;}
-        readonly List<Instance> pool=new List<Instance>();
-        float nextDust,nextHit;bool paused;
-        public int ActiveCount=>pool.FindAll(x=>x.go!=null&&x.go.activeSelf).Count;
-        public void Play(string id,Vector2 position,float scale=1,float duration=1.5f,Color? tint=null,bool unscaled=false,Quaternion? rotation=null)
+        sealed class Instance
         {
-            var prefab=PrototypeImportedAssets.Current?.GetEffect(id);if(prefab==null)return;
-            scale*=id=="critical"?3:id=="celebrate"?3.5f:id=="boss"||id=="muzzle"?2:id=="heal"?1.6f:id=="hit"||id=="reward"?1.5f:1;
-            if(id=="dust"){if(Time.time<nextDust)return;nextDust=Time.time+.13f;}
-            if(id=="hit"||id=="critical"){if(Time.time<nextHit)return;nextHit=Time.time+.035f;}
-            Instance item=pool.Find(x=>x.id==id&&x.go!=null&&!x.go.activeSelf);
-            if(item==null)
-            {
-                int limit=PrototypeSave.Settings.debris==0?24:48;
-                if(pool.Count>=limit){item=pool.Find(x=>x.go==null||!x.go.activeSelf);if(item==null)return;if(item.go!=null)Destroy(item.go);pool.Remove(item);}
-                var go=Instantiate(prefab,transform);go.SetActive(false);
-                item=new Instance{id=id,go=go,particles=go.GetComponentsInChildren<ParticleSystem>(true)};pool.Add(item);
-            }
-            item.go.transform.SetPositionAndRotation(new Vector3(position.x,position.y,-.1f),(rotation??Quaternion.identity)*prefab.transform.localRotation);
-            item.go.transform.localScale=Vector3.one*scale;item.remaining=duration;item.unscaled=unscaled;
-            Configure(item.particles,unscaled,tint);item.go.SetActive(true);
-            foreach(var ps in item.particles)ps.Play(false);
+            public SpriteRenderer Renderer;
+            public Sprite[] Frames;
+            public Color Tint;
+            public float Age, Duration;
+            public bool Unscaled;
         }
-        public static GameObject Attach(string id,Transform parent,Vector3 localPosition,float scale,Color? tint=null,Quaternion? rotation=null,int order=27)
+
+        readonly List<Instance> pool = new List<Instance>();
+        readonly Dictionary<string, Sprite[]> animations = new Dictionary<string, Sprite[]>();
+        float nextDust, nextHit;
+        public int ActiveCount
         {
-            var prefab=PrototypeImportedAssets.Current?.GetEffect(id);if(prefab==null)return null;
-            var anchor=new GameObject("Attached "+id);anchor.transform.SetParent(parent,false);anchor.transform.localPosition=localPosition;
-            var inherited=parent.lossyScale;
-            anchor.transform.localScale=new Vector3(1/Mathf.Max(.001f,Mathf.Abs(inherited.x)),1/Mathf.Max(.001f,Mathf.Abs(inherited.y)),1/Mathf.Max(.001f,Mathf.Abs(inherited.z)));
-            var root=Instantiate(prefab,anchor.transform);root.transform.localPosition=Vector3.zero;root.transform.localRotation=(rotation??Quaternion.identity)*prefab.transform.localRotation;root.transform.localScale=Vector3.one*scale;
-            var particles=root.GetComponentsInChildren<ParticleSystem>(true);Configure(particles,false,tint);
-            foreach(var r in root.GetComponentsInChildren<Renderer>())r.sortingOrder=order;
-            foreach(var ps in particles)ps.Play(false);return anchor;
-        }
-        static void Configure(ParticleSystem[] particles,bool unscaled,Color? tint)
-        {
-            foreach(var ps in particles)
+            get
             {
-                ps.Stop(false,ParticleSystemStopBehavior.StopEmittingAndClear);var main=ps.main;main.useUnscaledTime=unscaled;
-                // Explicit colors replace the pack's theme gradient only for recolored semantic effects.
-                if(tint.HasValue)main.startColor=tint.Value;
+                int count = 0;
+                foreach (var item in pool) if (item.Renderer.gameObject.activeSelf) count++;
+                return count;
             }
         }
+
+        public void Play(string id, Vector2 position, float scale = 1, float duration = 1.5f,
+            Color? tint = null, bool unscaled = false, Quaternion? rotation = null)
+        {
+            if (id == "dust")
+            {
+                if (Time.time < nextDust) return;
+                nextDust = Time.time + .13f;
+            }
+            if (id == "hit" || id == "critical")
+            {
+                if (Time.time < nextHit) return;
+                nextHit = Time.time + .035f;
+            }
+
+            string group = id == "dust" ? "Dust" :
+                id == "muzzle" || id == "hit" || id == "critical" || id == "impact" ? "Spark" : "Rune";
+            if (!animations.TryGetValue(group, out var frames))
+            {
+                frames = new Sprite[3];
+                for (int i = 0; i < frames.Length; i++) frames[i] = PrototypeWorldArt.Load(group + i);
+                animations.Add(group, frames);
+            }
+            if (frames[0] == null) return;
+
+            Instance instance = null;
+            foreach (var item in pool)
+            {
+                if (item.Renderer.gameObject.activeSelf) continue;
+                instance = item;
+                break;
+            }
+            if (instance == null)
+            {
+                if (pool.Count >= (PrototypeSave.Settings.debris == 0 ? 24 : 48)) return;
+                var root = new GameObject("Pixel effect");
+                root.transform.SetParent(transform, false);
+                var renderer = root.AddComponent<SpriteRenderer>();
+                renderer.sortingOrder = 27;
+                instance = new Instance { Renderer = renderer };
+                pool.Add(instance);
+            }
+
+            var visual = instance.Renderer;
+            visual.transform.SetPositionAndRotation(position, rotation ?? Quaternion.identity);
+            visual.transform.localScale = Vector3.one * (scale * (id == "celebrate" ? 3.1f : id == "critical" || id == "boss" ? 2.7f : 1.8f));
+            instance.Frames = frames;
+            instance.Tint = tint ?? DefaultTint(id);
+            instance.Age = 0;
+            instance.Duration = Mathf.Max(.01f, duration);
+            instance.Unscaled = unscaled;
+            visual.sprite = frames[0];
+            visual.color = instance.Tint;
+            visual.gameObject.SetActive(true);
+        }
+
+        static Color DefaultTint(string id)
+        {
+            switch (id)
+            {
+                case "dust": return new Color(.65f, .69f, .58f, .75f);
+                case "checkpoint":
+                case "escape":
+                case "cast": return new Color(.58f, .88f, .75f);
+                default: return new Color(1, .84f, .53f);
+            }
+        }
+
         void Update()
         {
-            bool next=PrototypeGame.Instance.Mode==GameMode.Paused||PrototypeGame.Instance.Mode==GameMode.Settings;
-            if(next!=paused){paused=next;foreach(var item in pool)if(item.go!=null&&item.go.activeSelf)foreach(var ps in item.particles){if(paused)ps.Pause(false);else ps.Play(false);}}
-            if(paused)return;
-            foreach(var item in pool)
+            var mode = PrototypeGame.Instance.Mode;
+            if (mode == GameMode.Paused || mode == GameMode.Settings) return;
+            foreach (var item in pool)
             {
-                if(item.go==null||!item.go.activeSelf)continue;
-                item.remaining-=item.unscaled?Time.unscaledDeltaTime:Time.deltaTime;
-                if(item.remaining>0)continue;
-                foreach(var ps in item.particles)ps.Stop(false,ParticleSystemStopBehavior.StopEmittingAndClear);
-                item.go.SetActive(false);
+                var visual = item.Renderer;
+                if (!visual.gameObject.activeSelf) continue;
+                item.Age += item.Unscaled ? Time.unscaledDeltaTime : Time.deltaTime;
+                float part = item.Age / item.Duration;
+                if (part >= 1)
+                {
+                    visual.gameObject.SetActive(false);
+                    continue;
+                }
+                int index = Mathf.FloorToInt(part * item.Frames.Length);
+                visual.sprite = item.Frames[index] ?? item.Frames[0];
+                var color = item.Tint;
+                color.a *= 1 - part * part;
+                visual.color = color;
             }
         }
-        public void Clear(){foreach(var item in pool)if(item.go!=null){foreach(var ps in item.particles)ps.Stop(false,ParticleSystemStopBehavior.StopEmittingAndClear);item.go.SetActive(false);}nextHit=nextDust=0;}
+
+        public void Clear()
+        {
+            foreach (var item in pool) item.Renderer.gameObject.SetActive(false);
+            nextHit = nextDust = 0;
+        }
     }
 }

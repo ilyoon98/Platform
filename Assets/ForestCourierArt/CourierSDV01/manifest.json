@@ -1,0 +1,1902 @@
+{
+    "items": [
+        {
+            "id": "sd_idle_01",
+            "file": "Bodies/idle/sd_idle_01.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 386.83642578125
+                    }
+                },
+                {
+                    "id": "shoulderNear",
+                    "point": {
+                        "x": 249.0,
+                        "y": 309.83642578125
+                    }
+                },
+                {
+                    "id": "shoulderFar",
+                    "point": {
+                        "x": 320.0,
+                        "y": 309.83642578125
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_idle_02",
+            "file": "Bodies/idle/sd_idle_02.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 381.0845031738281
+                    }
+                },
+                {
+                    "id": "shoulderNear",
+                    "point": {
+                        "x": 249.0,
+                        "y": 304.0845031738281
+                    }
+                },
+                {
+                    "id": "shoulderFar",
+                    "point": {
+                        "x": 320.0,
+                        "y": 304.0845031738281
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_idle_03",
+            "file": "Bodies/idle/sd_idle_03.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 378.4953308105469
+                    }
+                },
+                {
+                    "id": "shoulderNear",
+                    "point": {
+                        "x": 249.0,
+                        "y": 301.4953308105469
+                    }
+                },
+                {
+                    "id": "shoulderFar",
+                    "point": {
+                        "x": 320.0,
+                        "y": 301.4953308105469
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_idle_04",
+            "file": "Bodies/idle/sd_idle_04.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 390.3268127441406
+                    }
+                },
+                {
+                    "id": "shoulderNear",
+                    "point": {
+                        "x": 249.0,
+                        "y": 313.3268127441406
+                    }
+                },
+                {
+                    "id": "shoulderFar",
+                    "point": {
+                        "x": 320.0,
+                        "y": 313.3268127441406
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_run_01",
+            "file": "Bodies/run/sd_run_01.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 402.2718505859375
+                    }
+                },
+                {
+                    "id": "shoulderNear",
+                    "point": {
+                        "x": 249.0,
+                        "y": 325.2718505859375
+                    }
+                },
+                {
+                    "id": "shoulderFar",
+                    "point": {
+                        "x": 320.0,
+                        "y": 325.2718505859375
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_run_02",
+            "file": "Bodies/run/sd_run_02.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 402.9611511230469
+                    }
+                },
+                {
+                    "id": "shoulderNear",
+                    "point": {
+                        "x": 249.00003051757813,
+                        "y": 325.9611511230469
+                    }
+                },
+                {
+                    "id": "shoulderFar",
+                    "point": {
+                        "x": 320.0000305175781,
+                        "y": 325.9611511230469
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_run_03",
+            "file": "Bodies/run/sd_run_03.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 403.551025390625
+                    }
+                },
+                {
+                    "id": "shoulderNear",
+                    "point": {
+                        "x": 249.00006103515626,
+                        "y": 326.551025390625
+                    }
+                },
+                {
+                    "id": "shoulderFar",
+                    "point": {
+                        "x": 320.00006103515627,
+                        "y": 326.551025390625
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_run_04",
+            "file": "Bodies/run/sd_run_04.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 400.5012512207031
+                    }
+                },
+                {
+                    "id": "shoulderNear",
+                    "point": {
+                        "x": 249.0,
+                        "y": 323.5012512207031
+                    }
+                },
+                {
+                    "id": "shoulderFar",
+                    "point": {
+                        "x": 320.0,
+                        "y": 323.5012512207031
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_run_05",
+            "file": "Bodies/run/sd_run_05.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 402.3489990234375
+                    }
+                },
+                {
+                    "id": "shoulderNear",
+                    "point": {
+                        "x": 249.0,
+                        "y": 325.3489990234375
+                    }
+                },
+                {
+                    "id": "shoulderFar",
+                    "point": {
+                        "x": 320.0,
+                        "y": 325.3489990234375
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_run_06",
+            "file": "Bodies/run/sd_run_06.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 406.68096923828127
+                    }
+                },
+                {
+                    "id": "shoulderNear",
+                    "point": {
+                        "x": 248.99996948242188,
+                        "y": 329.68096923828127
+                    }
+                },
+                {
+                    "id": "shoulderFar",
+                    "point": {
+                        "x": 319.9999694824219,
+                        "y": 329.68096923828127
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_run_07",
+            "file": "Bodies/run/sd_run_07.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 407.96405029296877
+                    }
+                },
+                {
+                    "id": "shoulderNear",
+                    "point": {
+                        "x": 249.00006103515626,
+                        "y": 330.96405029296877
+                    }
+                },
+                {
+                    "id": "shoulderFar",
+                    "point": {
+                        "x": 320.00006103515627,
+                        "y": 330.96405029296877
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_run_08",
+            "file": "Bodies/run/sd_run_08.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 405.72943115234377
+                    }
+                },
+                {
+                    "id": "shoulderNear",
+                    "point": {
+                        "x": 249.0,
+                        "y": 328.72943115234377
+                    }
+                },
+                {
+                    "id": "shoulderFar",
+                    "point": {
+                        "x": 320.0,
+                        "y": 328.72943115234377
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_jump_01",
+            "file": "Bodies/jump/sd_jump_01.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 483.3333435058594
+                    }
+                },
+                {
+                    "id": "shoulderNear",
+                    "point": {
+                        "x": 249.0,
+                        "y": 406.3333435058594
+                    }
+                },
+                {
+                    "id": "shoulderFar",
+                    "point": {
+                        "x": 320.0,
+                        "y": 406.3333435058594
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_jump_02",
+            "file": "Bodies/jump/sd_jump_02.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 402.1681823730469
+                    }
+                },
+                {
+                    "id": "shoulderNear",
+                    "point": {
+                        "x": 249.00003051757813,
+                        "y": 325.1681823730469
+                    }
+                },
+                {
+                    "id": "shoulderFar",
+                    "point": {
+                        "x": 320.0000305175781,
+                        "y": 325.1681823730469
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_jump_03",
+            "file": "Bodies/jump/sd_jump_03.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 398.75592041015627
+                    }
+                },
+                {
+                    "id": "shoulderNear",
+                    "point": {
+                        "x": 249.0,
+                        "y": 321.75592041015627
+                    }
+                },
+                {
+                    "id": "shoulderFar",
+                    "point": {
+                        "x": 320.0,
+                        "y": 321.75592041015627
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_jump_04",
+            "file": "Bodies/jump/sd_jump_04.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 400.98565673828127
+                    }
+                },
+                {
+                    "id": "shoulderNear",
+                    "point": {
+                        "x": 249.0,
+                        "y": 323.98565673828127
+                    }
+                },
+                {
+                    "id": "shoulderFar",
+                    "point": {
+                        "x": 320.0,
+                        "y": 323.98565673828127
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_jump_05",
+            "file": "Bodies/jump/sd_jump_05.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 399.164794921875
+                    }
+                },
+                {
+                    "id": "shoulderNear",
+                    "point": {
+                        "x": 249.0,
+                        "y": 322.164794921875
+                    }
+                },
+                {
+                    "id": "shoulderFar",
+                    "point": {
+                        "x": 320.0,
+                        "y": 322.164794921875
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_jump_06",
+            "file": "Bodies/jump/sd_jump_06.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 486.82379150390627
+                    }
+                },
+                {
+                    "id": "shoulderNear",
+                    "point": {
+                        "x": 249.00006103515626,
+                        "y": 409.82379150390627
+                    }
+                },
+                {
+                    "id": "shoulderFar",
+                    "point": {
+                        "x": 320.00006103515627,
+                        "y": 409.82379150390627
+                    }
+                }
+            ]
+        },
+        {
+            "id": "upper_near",
+            "file": "Parts/upper_near.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "shoulder",
+                    "point": {
+                        "x": 22.0,
+                        "y": 30.5
+                    }
+                },
+                {
+                    "id": "elbow",
+                    "point": {
+                        "x": 68.0,
+                        "y": 30.5
+                    }
+                }
+            ]
+        },
+        {
+            "id": "upper_far",
+            "file": "Parts/upper_far.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "shoulder",
+                    "point": {
+                        "x": 22.0,
+                        "y": 31.0
+                    }
+                },
+                {
+                    "id": "elbow",
+                    "point": {
+                        "x": 68.0,
+                        "y": 31.0
+                    }
+                }
+            ]
+        },
+        {
+            "id": "fore_near",
+            "file": "Parts/fore_near.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "elbow",
+                    "point": {
+                        "x": 22.0,
+                        "y": 32.0
+                    }
+                },
+                {
+                    "id": "wrist",
+                    "point": {
+                        "x": 68.0,
+                        "y": 32.0
+                    }
+                }
+            ]
+        },
+        {
+            "id": "fore_far",
+            "file": "Parts/fore_far.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "elbow",
+                    "point": {
+                        "x": 22.0,
+                        "y": 31.5
+                    }
+                },
+                {
+                    "id": "wrist",
+                    "point": {
+                        "x": 68.0,
+                        "y": 31.5
+                    }
+                }
+            ]
+        },
+        {
+            "id": "hand_pistol",
+            "file": "Parts/hand_pistol.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "wrist",
+                    "point": {
+                        "x": 13.0,
+                        "y": 24.0
+                    }
+                },
+                {
+                    "id": "grip",
+                    "point": {
+                        "x": 32.0,
+                        "y": 24.0
+                    }
+                }
+            ]
+        },
+        {
+            "id": "hand_support",
+            "file": "Parts/hand_support.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "wrist",
+                    "point": {
+                        "x": 13.0,
+                        "y": 21.5
+                    }
+                },
+                {
+                    "id": "grip",
+                    "point": {
+                        "x": 32.0,
+                        "y": 21.5
+                    }
+                }
+            ]
+        },
+        {
+            "id": "hand_melee",
+            "file": "Parts/hand_melee.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "wrist",
+                    "point": {
+                        "x": 13.0,
+                        "y": 24.0
+                    }
+                },
+                {
+                    "id": "grip",
+                    "point": {
+                        "x": 32.0,
+                        "y": 24.0
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_walk_01",
+            "file": "Bodies/walk/sd_walk_01.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 409.5257873535156
+                    }
+                },
+                {
+                    "id": "shoulderNear",
+                    "point": {
+                        "x": 249.0,
+                        "y": 332.5257873535156
+                    }
+                },
+                {
+                    "id": "shoulderFar",
+                    "point": {
+                        "x": 320.0,
+                        "y": 332.5257873535156
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_walk_02",
+            "file": "Bodies/walk/sd_walk_02.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 409.09930419921877
+                    }
+                },
+                {
+                    "id": "shoulderNear",
+                    "point": {
+                        "x": 249.00003051757813,
+                        "y": 332.09930419921877
+                    }
+                },
+                {
+                    "id": "shoulderFar",
+                    "point": {
+                        "x": 320.0000305175781,
+                        "y": 332.09930419921877
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_walk_03",
+            "file": "Bodies/walk/sd_walk_03.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 409.45111083984377
+                    }
+                },
+                {
+                    "id": "shoulderNear",
+                    "point": {
+                        "x": 249.00006103515626,
+                        "y": 332.45111083984377
+                    }
+                },
+                {
+                    "id": "shoulderFar",
+                    "point": {
+                        "x": 320.00006103515627,
+                        "y": 332.45111083984377
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_walk_04",
+            "file": "Bodies/walk/sd_walk_04.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 412.301513671875
+                    }
+                },
+                {
+                    "id": "shoulderNear",
+                    "point": {
+                        "x": 249.0,
+                        "y": 335.301513671875
+                    }
+                },
+                {
+                    "id": "shoulderFar",
+                    "point": {
+                        "x": 320.0,
+                        "y": 335.301513671875
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_walk_05",
+            "file": "Bodies/walk/sd_walk_05.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 410.6107177734375
+                    }
+                },
+                {
+                    "id": "shoulderNear",
+                    "point": {
+                        "x": 248.99996948242188,
+                        "y": 333.6107177734375
+                    }
+                },
+                {
+                    "id": "shoulderFar",
+                    "point": {
+                        "x": 319.9999694824219,
+                        "y": 333.6107177734375
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_walk_06",
+            "file": "Bodies/walk/sd_walk_06.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 412.19854736328127
+                    }
+                },
+                {
+                    "id": "shoulderNear",
+                    "point": {
+                        "x": 249.0,
+                        "y": 335.19854736328127
+                    }
+                },
+                {
+                    "id": "shoulderFar",
+                    "point": {
+                        "x": 320.0,
+                        "y": 335.19854736328127
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_hit_01",
+            "file": "Bodies/hit/sd_hit_01.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 409.07464599609377
+                    }
+                },
+                {
+                    "id": "shoulderNear",
+                    "point": {
+                        "x": 249.0,
+                        "y": 332.07464599609377
+                    }
+                },
+                {
+                    "id": "shoulderFar",
+                    "point": {
+                        "x": 320.0,
+                        "y": 332.07464599609377
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_hit_02",
+            "file": "Bodies/hit/sd_hit_02.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 394.3536376953125
+                    }
+                },
+                {
+                    "id": "shoulderNear",
+                    "point": {
+                        "x": 248.99996948242188,
+                        "y": 317.3536376953125
+                    }
+                },
+                {
+                    "id": "shoulderFar",
+                    "point": {
+                        "x": 319.9999694824219,
+                        "y": 317.3536376953125
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_hit_03",
+            "file": "Bodies/hit/sd_hit_03.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 439.21343994140627
+                    }
+                },
+                {
+                    "id": "shoulderNear",
+                    "point": {
+                        "x": 249.0,
+                        "y": 362.21343994140627
+                    }
+                },
+                {
+                    "id": "shoulderFar",
+                    "point": {
+                        "x": 320.0,
+                        "y": 362.21343994140627
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_hit_04",
+            "file": "Bodies/hit/sd_hit_04.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 385.74896240234377
+                    }
+                },
+                {
+                    "id": "shoulderNear",
+                    "point": {
+                        "x": 249.0,
+                        "y": 308.74896240234377
+                    }
+                },
+                {
+                    "id": "shoulderFar",
+                    "point": {
+                        "x": 320.0,
+                        "y": 308.74896240234377
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_crouch-walk_01",
+            "file": "Bodies/crouch-walk/sd_crouch-walk_01.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 453.2834777832031
+                    }
+                },
+                {
+                    "id": "shoulderNear",
+                    "point": {
+                        "x": 257.5752868652344,
+                        "y": 376.2834777832031
+                    }
+                },
+                {
+                    "id": "shoulderFar",
+                    "point": {
+                        "x": 328.5752868652344,
+                        "y": 376.2834777832031
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_crouch-walk_02",
+            "file": "Bodies/crouch-walk/sd_crouch-walk_02.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 453.72564697265627
+                    }
+                },
+                {
+                    "id": "shoulderNear",
+                    "point": {
+                        "x": 257.57525634765627,
+                        "y": 376.72564697265627
+                    }
+                },
+                {
+                    "id": "shoulderFar",
+                    "point": {
+                        "x": 328.57525634765627,
+                        "y": 376.72564697265627
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_crouch-walk_03",
+            "file": "Bodies/crouch-walk/sd_crouch-walk_03.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 457.8238525390625
+                    }
+                },
+                {
+                    "id": "shoulderNear",
+                    "point": {
+                        "x": 257.57525634765627,
+                        "y": 380.8238525390625
+                    }
+                },
+                {
+                    "id": "shoulderFar",
+                    "point": {
+                        "x": 328.57525634765627,
+                        "y": 380.8238525390625
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_crouch-walk_04",
+            "file": "Bodies/crouch-walk/sd_crouch-walk_04.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 454.00518798828127
+                    }
+                },
+                {
+                    "id": "shoulderNear",
+                    "point": {
+                        "x": 257.5753173828125,
+                        "y": 377.00518798828127
+                    }
+                },
+                {
+                    "id": "shoulderFar",
+                    "point": {
+                        "x": 328.5753173828125,
+                        "y": 377.00518798828127
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_crouch-walk_05",
+            "file": "Bodies/crouch-walk/sd_crouch-walk_05.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 455.66204833984377
+                    }
+                },
+                {
+                    "id": "shoulderNear",
+                    "point": {
+                        "x": 257.5752868652344,
+                        "y": 378.66204833984377
+                    }
+                },
+                {
+                    "id": "shoulderFar",
+                    "point": {
+                        "x": 328.5752868652344,
+                        "y": 378.66204833984377
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_crouch-walk_06",
+            "file": "Bodies/crouch-walk/sd_crouch-walk_06.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 460.35235595703127
+                    }
+                },
+                {
+                    "id": "shoulderNear",
+                    "point": {
+                        "x": 257.5753173828125,
+                        "y": 383.35235595703127
+                    }
+                },
+                {
+                    "id": "shoulderFar",
+                    "point": {
+                        "x": 328.5753173828125,
+                        "y": 383.35235595703127
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_slide_01",
+            "file": "Bodies/slide/sd_slide_01.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 437.3857421875
+                    }
+                },
+                {
+                    "id": "shoulderNear",
+                    "point": {
+                        "x": 234.15093994140626,
+                        "y": 360.3857421875
+                    }
+                },
+                {
+                    "id": "shoulderFar",
+                    "point": {
+                        "x": 305.15093994140627,
+                        "y": 360.3857421875
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_slide_02",
+            "file": "Bodies/slide/sd_slide_02.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 467.6627197265625
+                    }
+                },
+                {
+                    "id": "shoulderNear",
+                    "point": {
+                        "x": 234.15093994140626,
+                        "y": 390.6627197265625
+                    }
+                },
+                {
+                    "id": "shoulderFar",
+                    "point": {
+                        "x": 305.15093994140627,
+                        "y": 390.6627197265625
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_slide_03",
+            "file": "Bodies/slide/sd_slide_03.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 466.86077880859377
+                    }
+                },
+                {
+                    "id": "shoulderNear",
+                    "point": {
+                        "x": 234.15093994140626,
+                        "y": 389.86077880859377
+                    }
+                },
+                {
+                    "id": "shoulderFar",
+                    "point": {
+                        "x": 305.15093994140627,
+                        "y": 389.86077880859377
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_slide_04",
+            "file": "Bodies/slide/sd_slide_04.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 440.24664306640627
+                    }
+                },
+                {
+                    "id": "shoulderNear",
+                    "point": {
+                        "x": 234.1510009765625,
+                        "y": 363.24664306640627
+                    }
+                },
+                {
+                    "id": "shoulderFar",
+                    "point": {
+                        "x": 305.1510009765625,
+                        "y": 363.24664306640627
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_melee_01",
+            "file": "Bodies/melee/sd_melee_01.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 530.0
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_melee_02",
+            "file": "Bodies/melee/sd_melee_02.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 530.0
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_melee_03",
+            "file": "Bodies/melee/sd_melee_03.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 530.0
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_melee_04",
+            "file": "Bodies/melee/sd_melee_04.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 530.0
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_death_01",
+            "file": "Bodies/death/sd_death_01.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 530.0
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_death_02",
+            "file": "Bodies/death/sd_death_02.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 530.0
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_death_03",
+            "file": "Bodies/death/sd_death_03.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 530.0
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_death_04",
+            "file": "Bodies/death/sd_death_04.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 530.0
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_death_05",
+            "file": "Bodies/death/sd_death_05.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 530.0
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sd_death_06",
+            "file": "Bodies/death/sd_death_06.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "root",
+                    "point": {
+                        "x": 288.0,
+                        "y": 530.0
+                    }
+                }
+            ]
+        },
+        {
+            "id": "pistol",
+            "file": "Weapons/pistol.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "grip",
+                    "point": {
+                        "x": 34.400001525878909,
+                        "y": 49.25
+                    }
+                },
+                {
+                    "id": "supportGrip",
+                    "point": {
+                        "x": 38.79999923706055,
+                        "y": 50.72321319580078
+                    }
+                },
+                {
+                    "id": "muzzle",
+                    "point": {
+                        "x": 115.80000305175781,
+                        "y": 24.20535659790039
+                    }
+                },
+                {
+                    "id": "eject",
+                    "point": {
+                        "x": 67.4000015258789,
+                        "y": 27.151784896850587
+                    }
+                }
+            ]
+        },
+        {
+            "id": "smg",
+            "file": "Weapons/smg.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "grip",
+                    "point": {
+                        "x": 66.9000015258789,
+                        "y": 51.42403030395508
+                    }
+                },
+                {
+                    "id": "supportGrip",
+                    "point": {
+                        "x": 107.19999694824219,
+                        "y": 39.3989143371582
+                    }
+                },
+                {
+                    "id": "muzzle",
+                    "point": {
+                        "x": 161.4499969482422,
+                        "y": 29.37798309326172
+                    }
+                },
+                {
+                    "id": "eject",
+                    "point": {
+                        "x": 83.94999694824219,
+                        "y": 25.369611740112306
+                    }
+                }
+            ]
+        },
+        {
+            "id": "shotgun",
+            "file": "Weapons/shotgun.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "grip",
+                    "point": {
+                        "x": 59.25,
+                        "y": 38.88576126098633
+                    }
+                },
+                {
+                    "id": "supportGrip",
+                    "point": {
+                        "x": 145.35000610351563,
+                        "y": 30.332782745361329
+                    }
+                },
+                {
+                    "id": "muzzle",
+                    "point": {
+                        "x": 210.95001220703126,
+                        "y": 16.552980422973634
+                    }
+                },
+                {
+                    "id": "eject",
+                    "point": {
+                        "x": 108.45000457763672,
+                        "y": 20.354305267333986
+                    }
+                }
+            ]
+        },
+        {
+            "id": "sniper",
+            "file": "Weapons/sniper.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "grip",
+                    "point": {
+                        "x": 78.50000762939453,
+                        "y": 53.74666976928711
+                    }
+                },
+                {
+                    "id": "supportGrip",
+                    "point": {
+                        "x": 141.9499969482422,
+                        "y": 44.973331451416019
+                    }
+                },
+                {
+                    "id": "muzzle",
+                    "point": {
+                        "x": 240.65000915527345,
+                        "y": 32.439998626708987
+                    }
+                },
+                {
+                    "id": "eject",
+                    "point": {
+                        "x": 123.1500015258789,
+                        "y": 33.06666564941406
+                    }
+                }
+            ]
+        },
+        {
+            "id": "flash_pistol",
+            "file": "FX/flash_pistol.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "origin",
+                    "point": {
+                        "x": 8.0,
+                        "y": 30.5
+                    }
+                }
+            ]
+        },
+        {
+            "id": "flash_smg",
+            "file": "FX/flash_smg.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "origin",
+                    "point": {
+                        "x": 8.0,
+                        "y": 25.5
+                    }
+                }
+            ]
+        },
+        {
+            "id": "flash_shotgun",
+            "file": "FX/flash_shotgun.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "origin",
+                    "point": {
+                        "x": 8.0,
+                        "y": 48.0
+                    }
+                }
+            ]
+        },
+        {
+            "id": "flash_sniper",
+            "file": "FX/flash_sniper.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "origin",
+                    "point": {
+                        "x": 8.0,
+                        "y": 30.0
+                    }
+                }
+            ]
+        },
+        {
+            "id": "case",
+            "file": "FX/case.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "origin",
+                    "point": {
+                        "x": 16.0,
+                        "y": 12.0
+                    }
+                }
+            ]
+        },
+        {
+            "id": "mag_pistol",
+            "file": "FX/mag_pistol.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "origin",
+                    "point": {
+                        "x": 14.5,
+                        "y": 19.0
+                    }
+                }
+            ]
+        },
+        {
+            "id": "mag_smg",
+            "file": "FX/mag_smg.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "origin",
+                    "point": {
+                        "x": 14.0,
+                        "y": 24.0
+                    }
+                }
+            ]
+        },
+        {
+            "id": "mag_sniper",
+            "file": "FX/mag_sniper.png",
+            "sprite": {
+                "instanceID": 0
+            },
+            "anchors": [
+                {
+                    "id": "origin",
+                    "point": {
+                        "x": 17.0,
+                        "y": 20.0
+                    }
+                }
+            ]
+        }
+    ],
+    "clips": [
+        {
+            "id": "idle",
+            "fps": 6.0,
+            "loop": true,
+            "origin": {
+                "x": 288.0,
+                "y": 530.0
+            },
+            "frames": [
+                "sd_idle_01",
+                "sd_idle_02",
+                "sd_idle_03",
+                "sd_idle_04"
+            ]
+        },
+        {
+            "id": "run",
+            "fps": 12.0,
+            "loop": true,
+            "origin": {
+                "x": 288.0,
+                "y": 530.0
+            },
+            "frames": [
+                "sd_run_01",
+                "sd_run_02",
+                "sd_run_03",
+                "sd_run_04",
+                "sd_run_05",
+                "sd_run_06",
+                "sd_run_07",
+                "sd_run_08"
+            ]
+        },
+        {
+            "id": "jump",
+            "fps": 10.0,
+            "loop": false,
+            "origin": {
+                "x": 288.0,
+                "y": 530.0
+            },
+            "frames": [
+                "sd_jump_01",
+                "sd_jump_02",
+                "sd_jump_03",
+                "sd_jump_04",
+                "sd_jump_05",
+                "sd_jump_06"
+            ]
+        },
+        {
+            "id": "walk",
+            "fps": 8.0,
+            "loop": true,
+            "origin": {
+                "x": 288.0,
+                "y": 530.0
+            },
+            "frames": [
+                "sd_walk_01",
+                "sd_walk_02",
+                "sd_walk_03",
+                "sd_walk_04",
+                "sd_walk_05",
+                "sd_walk_06"
+            ]
+        },
+        {
+            "id": "hit",
+            "fps": 12.0,
+            "loop": false,
+            "origin": {
+                "x": 288.0,
+                "y": 530.0
+            },
+            "frames": [
+                "sd_hit_01",
+                "sd_hit_02",
+                "sd_hit_03",
+                "sd_hit_04"
+            ]
+        },
+        {
+            "id": "crouch-walk",
+            "fps": 8.0,
+            "loop": true,
+            "origin": {
+                "x": 288.0,
+                "y": 530.0
+            },
+            "frames": [
+                "sd_crouch-walk_01",
+                "sd_crouch-walk_02",
+                "sd_crouch-walk_03",
+                "sd_crouch-walk_04",
+                "sd_crouch-walk_05",
+                "sd_crouch-walk_06"
+            ]
+        },
+        {
+            "id": "slide",
+            "fps": 9.0,
+            "loop": false,
+            "origin": {
+                "x": 288.0,
+                "y": 530.0
+            },
+            "frames": [
+                "sd_slide_01",
+                "sd_slide_02",
+                "sd_slide_03",
+                "sd_slide_04"
+            ]
+        },
+        {
+            "id": "melee",
+            "fps": 12.0,
+            "loop": false,
+            "origin": {
+                "x": 288.0,
+                "y": 530.0
+            },
+            "frames": [
+                "sd_melee_01",
+                "sd_melee_02",
+                "sd_melee_03",
+                "sd_melee_04"
+            ]
+        },
+        {
+            "id": "death",
+            "fps": 8.0,
+            "loop": false,
+            "origin": {
+                "x": 288.0,
+                "y": 530.0
+            },
+            "frames": [
+                "sd_death_01",
+                "sd_death_02",
+                "sd_death_03",
+                "sd_death_04",
+                "sd_death_05",
+                "sd_death_06"
+            ]
+        },
+        {
+            "id": "crouch",
+            "fps": 1.0,
+            "loop": true,
+            "origin": {
+                "x": 288.0,
+                "y": 530.0
+            },
+            "frames": [
+                "sd_crouch-walk_03"
+            ]
+        }
+    ]
+}

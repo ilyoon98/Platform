@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0d8d2a4f18e5e24c956d066de29f663, type: 3}
+  m_Name: ForestSporeMist
+  m_EditorClassIdentifier: ForestGunPrototype::ForestGunPrototype.PrototypeSporeArt
+  clips:
+  - id: mist
+    fps: 8
+    material: {fileID: 2100000, guid: 1d6b0b1085206794bae2d732ea4dc659, type: 2}
+    frames:
+    - {fileID: 4300000, guid: 1f7e7487d72d0824491e481c133717a8, type: 2}
+    - {fileID: 4300000, guid: 4b5c533d91135d8478bf92357a00f58c, type: 2}
+    - {fileID: 4300000, guid: 627de2f568ed78541ab1d083bfb5fc19, type: 2}
+    - {fileID: 4300000, guid: fd6b3ca2994073745930b00b1c6c9bb6, type: 2}
+    - {fileID: 4300000, guid: aca5d8d5f43b09546969c46409adda3f, type: 2}
+    - {fileID: 4300000, guid: 57f6805b259982741b2274be14b84bb4, type: 2}
+    - {fileID: 4300000, guid: 322240ba57d497c499032494a170c5f9, type: 2}
+    - {fileID: 4300000, guid: c3213d4e2cf25ff45a29c950d390a7ce, type: 2}
+    frameDurations: []
+  proceduralPixelSize: 0

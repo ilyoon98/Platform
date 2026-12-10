@@ -17,17 +17,18 @@ namespace ForestGunPrototype
             return s+d*along+new Vector2(-d.y,d.x)*height;
         }
         public static float WeaponScale(string id)=>id=="pistol"?1.6f:id=="smg"?1.5f:1.55f;
-        public static bool Solve(PrototypeCourierRigArt art,PrototypeCourierRigArt.Item body,PrototypeCourierRigArt.Item gun,float angle,out Pose pose,float weaponScale=1,Vector2 bodyOrigin=default)
+        public static bool Solve(PrototypeCourierRigArt art,PrototypeCourierRigArt.Item body,PrototypeCourierRigArt.Item gun,float angle,out Pose pose,float weaponScale=1,Vector2 bodyOrigin=default,float recoil=0,Vector2 supportShift=default)
         {
             pose=default;
             var hand=art.Find("hand_pistol");var support=art.Find(gun.id=="pistol"?"hand_pistol":"hand_support");
             Vector2 ns=PrototypeCourierRigArt.BodyAnchor(body,"shoulderNear",bodyOrigin),fs=PrototypeCourierRigArt.BodyAnchor(body,"shoulderFar",bodyOrigin);
             Vector2 nd=Rotate(hand.At("grip")-hand.At("wrist"),angle);
-            Vector2 fd=Rotate((gun.At("supportGrip")-gun.At("grip"))*weaponScale-(support.At("grip")-support.At("wrist")),angle);
+            Vector2 fd=Rotate((gun.At("supportGrip")-gun.At("grip"))*weaponScale+supportShift-(support.At("grip")-support.At("wrist")),angle);
             float na=Length(art.Find("upper_near"),"shoulder","elbow"),nb=Length(art.Find("fore_near"),"elbow","wrist");
             float fa=Length(art.Find("upper_far"),"shoulder","elbow"),fb=Length(art.Find("fore_far"),"elbow","wrist");
             float up=Mathf.Clamp01(-angle/(Mathf.PI/4));
-            Vector2 desired=ns+Rotate(new Vector2(gun.id=="pistol"?Mathf.Lerp(100,115,up):Mathf.Lerp(68,88,up),Mathf.Lerp(12,32,up)),angle);
+            // Recoil pulls the requested grip back along the barrel; the arms absorb it through the same IK.
+            Vector2 desired=ns+Rotate(new Vector2((gun.id=="pistol"?Mathf.Lerp(100,115,up):Mathf.Lerp(68,88,up))-recoil,Mathf.Lerp(12,32,up)),angle);
             Vector2 grip=desired;
             bool Valid(Vector2 g)=>Reach(g-nd-ns,na,nb)&&Reach(g+fd-fs,fa,fb);
             // Keep the continuous requested grip wherever reachable. Search only at reach limits.

@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a0d8d2a4f18e5e24c956d066de29f663, type: 3}
+  m_Name: ForestSporeProjectile
+  m_EditorClassIdentifier: ForestGunPrototype::ForestGunPrototype.PrototypeSporeArt
+  clips:
+  - id: flight
+    fps: 11.111111
+    material: {fileID: 2100000, guid: c4e3751e2b4eb03438a592d043766c11, type: 2}
+    frames:
+    - {fileID: 4300000, guid: 270911b1efe799942a10bcde75b50bd5, type: 2}
+    - {fileID: 4300000, guid: e74d0df13d8327c41b2c6df0d2dcb096, type: 2}
+    - {fileID: 4300000, guid: 523d6486912945543a2d0ad7cc337301, type: 2}
+    - {fileID: 4300000, guid: 99d9e6728784b4841b285b05eeef821a, type: 2}
+    frameDurations:
+    - 0.09
+    - 0.09
+    - 0.09
+    - 0.09
+  - id: impact
+    fps: 12.903226
+    material: {fileID: 2100000, guid: c4e3751e2b4eb03438a592d043766c11, type: 2}
+    frames:
+    - {fileID: 4300000, guid: d473eb037e27f9c4593bb5b28c65094e, type: 2}
+    - {fileID: 4300000, guid: 4f2ea685f8e816441bdb5f5b2cee9d96, type: 2}
+    - {fileID: 4300000, guid: 204752c358dfd0f479f49114b2ee9a71, type: 2}
+    - {fileID: 4300000, guid: ffe7b6fcb988ce548b576256d7f69854, type: 2}
+    frameDurations:
+    - 0.05
+    - 0.07
+    - 0.09
+    - 0.1
+  proceduralPixelSize: 0.042857144

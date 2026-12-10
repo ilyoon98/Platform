@@ -1,70 +1,126 @@
+using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 namespace ForestGunPrototype
 {
-    // The 3D mesh is decoration. Only the existing, unmodified 2D terrain colliders block movement and shots.
-    public sealed class PrototypePlatformVisual : MonoBehaviour
+    public static class PrototypePlatformVisual
     {
-        public Rect ProjectedArea { get; private set; }
-        public MeshRenderer Renderer { get; private set; }
-        public bool IsWalkable { get; private set; }
+        const string ArtPath = "ForestTerrain/";
+        const float ControlFacePixels = 17;
+        static readonly Dictionary<int, Sprite> GroundCuts = new Dictionary<int, Sprite>();
 
-        static PrototypePlatformVisual Create(string name, Transform parent, Mesh mesh, Rect area, float depth, Color tint, int order, bool walkable)
+        public static void Ground(GameObject ground, float start, float end, float? signX = null)
         {
-            var assets=PrototypePlatformAssets.Current;
-            var root=new GameObject(name);root.transform.SetParent(parent,false);
-            root.transform.localPosition=new Vector3(area.center.x,area.center.y,0);
-            var visual=root.AddComponent<PrototypePlatformVisual>();visual.ProjectedArea=area;visual.IsWalkable=walkable;
-            var tilt=new GameObject("Side view tilt").transform;tilt.SetParent(root.transform,false);
-            const float angle=-8;
-            // The sign's imported front faces +Z; turn it toward the side-view camera so it points east.
-            tilt.localRotation=Quaternion.Euler(angle,walkable?0:180,0);
-            var geometry=new GameObject("KayKit mesh");geometry.transform.SetParent(tilt,false);
-            var bounds=mesh.bounds;
-            // Fit the projected silhouette, including the small visible top face, to the original 2D rectangle.
-            float radians=Mathf.Abs(angle)*Mathf.Deg2Rad;
-            float meshHeight=(area.height-Mathf.Sin(radians)*depth)/Mathf.Cos(radians);
-            var size=new Vector3(area.width/bounds.size.x,meshHeight/bounds.size.y,depth/bounds.size.z);
-            geometry.transform.localScale=size;
-            geometry.transform.localPosition=-Vector3.Scale(bounds.center,size);
-            geometry.AddComponent<MeshFilter>().sharedMesh=mesh;
-            var renderer=geometry.AddComponent<MeshRenderer>();renderer.sharedMaterial=assets.material;
-            renderer.sortingOrder=order;renderer.shadowCastingMode=ShadowCastingMode.Off;renderer.receiveShadows=false;
-            renderer.lightProbeUsage=LightProbeUsage.Off;renderer.reflectionProbeUsage=ReflectionProbeUsage.Off;
-            var properties=new MaterialPropertyBlock();properties.SetColor("_Tint",tint);renderer.SetPropertyBlock(properties);
-            visual.Renderer=renderer;return visual;
-        }
-
-        public static bool Ground(Transform parent,float a,float b,float? routeSignX=null)
-        {
-            var assets=PrototypePlatformAssets.Current;
-            if(assets==null||!assets.Ready)return false;
-            var group=new GameObject("KayKit forest ground").transform;group.SetParent(parent,false);
-            for(float x=a;x<b;x+=4)
+            var sprite = Resources.Load<Sprite>(ArtPath + "Ground");
+            var parent = ground.transform.parent;
+            if (sprite != null)
             {
-                float width=Mathf.Min(4,b-x);
-                Create("Moss platform module",group,assets.ground,new Rect(x,-4,width,4),1.35f,new Color(.48f,.63f,.56f),0,true);
+                var group = new GameObject("Pixel ground").transform;
+                group.SetParent(parent, false);
+                float width = sprite.bounds.size.x;
+                float bottom = ground.transform.localPosition.y - ground.transform.localScale.y * .5f;
+                float y = bottom + sprite.bounds.size.y * .5f;
+                for (float x = start; x < end; x += width)
+                {
+                    float span = Mathf.Min(width, end - x);
+                    var strip = span < width ? CutGround(sprite, span) : sprite;
+                    PrototypeScenery.SpriteObject("Moss and soil", group, strip, new Vector2(x + span * .5f, y),
+                        new Vector2(span, sprite.bounds.size.y), Color.white, 0);
+                }
+                ground.GetComponent<SpriteRenderer>().enabled = false;
             }
-            // Keep route cues separate from collision and let authored stretches move them past hazards.
-            float signWidth=1.35f;
-            float signHeight=assets.sign.bounds.size.y*signWidth/assets.sign.bounds.size.x;
-            Create("Forest route sign",group,assets.sign,new Rect(routeSignX??(a<0?4.8f:a+2.8f),.02f,signWidth,signHeight),.3f,new Color(.76f,.83f,.76f),-1,false);
-            return true;
+
+            AddRouteSign(parent, signX ?? (start < 0 ? 6.2f : start + 4.5f));
         }
 
-        public static bool Ledge(GameObject ledge)
+        static Sprite CutGround(Sprite source, float width)
         {
-            var assets=PrototypePlatformAssets.Current;
-            if(assets==null||!assets.Ready)return false;
-            var collider=ledge.GetComponent<BoxCollider2D>();
-            Vector3 center=ledge.transform.TransformPoint(collider.offset);
-            Vector3 size=Vector3.Scale(collider.size,ledge.transform.lossyScale);
-            // Attach to the unscaled terrain parent, never to the collider's scaled transform.
-            var area=new Rect(center.x-size.x*.5f,center.y-size.y*.5f,size.x,size.y);
-            Create("KayKit timber ledge",ledge.transform.parent,assets.woodFloor,area,.8f,new Color(.80f,.84f,.74f),2,true);
-            ledge.GetComponent<SpriteRenderer>().enabled=false;
-            return true;
+            int pixels = Mathf.Max(1, Mathf.RoundToInt(width * source.pixelsPerUnit));
+            if (GroundCuts.TryGetValue(pixels, out var strip) && strip != null) return strip;
+            var sourceRect = source.rect;
+            var rect = new Rect(sourceRect.x, sourceRect.y, pixels, sourceRect.height);
+            strip = Sprite.Create(source.texture, rect, Vector2.one * .5f, source.pixelsPerUnit, 0,
+                SpriteMeshType.FullRect, Vector4.zero, false);
+            GroundCuts[pixels] = strip;
+            return strip;
+        }
+
+        public static void Ledge(GameObject block)
+        {
+            float width = block.transform.localScale.x;
+            string asset = width <= 3.5f ? "Timber3" : width <= 4.5f ? "Timber4" : "Timber5";
+            FitDeck(block, asset);
+        }
+
+        public static void LowBeam(GameObject block) => FitDeck(block, "LowBeam");
+        public static void LiftDeck(GameObject block) => FitDeck(block, "LiftDeck");
+
+        public static void LiftPost(GameObject block, bool mirrored)
+        {
+            var renderer = FitProp(block, "LiftPost");
+            if (renderer != null) renderer.flipX = mirrored;
+        }
+
+        public static void LiftRoof(GameObject block) => FitProp(block, "LiftRoof");
+
+        public static SpriteRenderer LiftControl(GameObject block, int floor)
+        {
+            var renderer = FitProp(block, floor < 0 ? "LiftControlCar" : floor == 0 ? "LiftControlDown" : "LiftControlUp");
+            if (renderer != null)
+            {
+                // The extra pixels below the center of the panel form the mounting post.
+                var sprite = renderer.sprite;
+                float mount = (sprite.rect.height - ControlFacePixels) / sprite.pixelsPerUnit;
+                renderer.transform.localPosition = Vector3.down * (mount * .5f / block.transform.localScale.y);
+            }
+            return renderer;
+        }
+
+        public static void LiftRail(Vector2 center, float height)
+        {
+            var sprite = Resources.Load<Sprite>(ArtPath + "LiftRail");
+            if (sprite == null)
+            {
+                PrototypeArt.Block("Lift rail", null, center, new Vector2(.045f, height), new Color(.4f, .47f, .4f, .7f), 1);
+                return;
+            }
+            PrototypeScenery.SpriteObject("Pixel lift rail", null, sprite, center,
+                new Vector2(sprite.bounds.size.x, height), Color.white, 1);
+        }
+
+        static SpriteRenderer FitProp(GameObject block, string asset)
+        {
+            var sprite = Resources.Load<Sprite>(ArtPath + asset);
+            if (sprite == null) return null;
+
+            var original = block.GetComponent<SpriteRenderer>();
+            Vector2 size = sprite.bounds.size;
+            Vector3 scale = block.transform.localScale;
+            var visual = PrototypeScenery.SpriteObject("Pixel " + asset, block.transform, sprite, Vector2.zero,
+                new Vector2(size.x / scale.x, size.y / scale.y), Color.white, original.sortingOrder);
+            original.enabled = false;
+            return visual.GetComponent<SpriteRenderer>();
+        }
+
+        static void FitDeck(GameObject block, string asset)
+        {
+            var sprite = Resources.Load<Sprite>(ArtPath + asset);
+            if (sprite == null) return;
+
+            var original = block.GetComponent<SpriteRenderer>();
+            var collider = block.GetComponent<BoxCollider2D>();
+            PrototypeScenery.SpriteObject("Pixel " + asset, block.transform, sprite, collider.offset, collider.size,
+                Color.white, original.sortingOrder);
+            original.enabled = false;
+        }
+
+        static void AddRouteSign(Transform parent, float x)
+        {
+            var sprite = Resources.Load<Sprite>(ArtPath + "RouteSign");
+            if (sprite == null) return;
+            Vector2 size = sprite.bounds.size;
+            PrototypeScenery.SpriteObject("Forest route sign", parent, sprite,
+                new Vector2(x + size.x * .5f, size.y * .5f - .04f), size, Color.white, -1);
         }
     }
 }

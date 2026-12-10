@@ -16,7 +16,7 @@ namespace ForestGunPrototype
             Array.IndexOf(Arguments, "--character-smoke") >= 0;
         readonly List<string> report=new List<string>();int failures;float started;Keyboard keyboard;Mouse mouse;
         readonly List<InputDevice> mutedDevices=new List<InputDevice>();InputSettings.BackgroundBehavior previousBackground;
-        PrototypeGame G=>PrototypeGame.Instance;string Output=>Path.GetFullPath("Logs/PrototypeValidation");
+        PrototypeGame G=>PrototypeGame.Instance;string Output=>Path.GetFullPath(Array.IndexOf(Environment.GetCommandLineArgs(),"--sd-smoke")>=0?"Logs/CourierSD":Array.IndexOf(Environment.GetCommandLineArgs(),"--spore-smoke")>=0?"Logs/SporeMushroom":"Logs/PrototypeValidation");
         void Check(bool ok,string id,string description){report.Add((ok?"PASS":"FAIL")+" | "+id+" | "+description+(!ok?" [mode="+G.Mode+", position="+G.Player.transform.position+", keyboard="+(Keyboard.current==keyboard)+", enabled="+keyboard.enabled+"]":""));if(!ok)failures++;File.WriteAllLines(Path.Combine(Output,"stage00-runtime-tests.txt"),report);}
         void Awake()
         {
@@ -69,8 +69,12 @@ namespace ForestGunPrototype
                 Application.Quit(failures == 0 ? 0 : 1);
                 yield break;
             }
+            if(Array.IndexOf(Environment.GetCommandLineArgs(),"--sd-smoke")>=0)
+            {yield return SDChecks();report.Add("TOTAL FAILURES: "+failures);File.WriteAllLines(Path.Combine(Output,"runtime-tests.txt"),report);Application.Quit(failures==0?0:1);yield break;}
+            if(Array.IndexOf(Environment.GetCommandLineArgs(),"--spore-smoke")>=0)
+            {yield return SporeChecks();report.Add("TOTAL FAILURES: "+failures);File.WriteAllLines(Path.Combine(Output,"runtime-tests.txt"),report);Application.Quit(failures==0?0:1);yield break;}
             if(Array.IndexOf(Environment.GetCommandLineArgs(),"--character-smoke")>=0)
-            {yield return CharacterChecks();if(PrototypeCourierRigVisual.Requested)yield return V08Checks();if(PrototypeCourierRigVisual.V09Requested)yield return V09Checks();report.Add("TOTAL FAILURES: "+failures);File.WriteAllLines(Path.Combine(Output,"character-runtime-tests.txt"),report);Application.Quit(failures==0?0:1);yield break;}
+            {yield return CharacterChecks();yield return MotionChecks();if(PrototypeCourierRigVisual.Requested)yield return V08Checks();if(PrototypeCourierRigVisual.V09Requested)yield return V09Checks();report.Add("TOTAL FAILURES: "+failures);File.WriteAllLines(Path.Combine(Output,"character-runtime-tests.txt"),report);Application.Quit(failures==0?0:1);yield break;}
             yield return null;Pointer(new Vector2(Screen.width*.75f,Screen.height*.45f));
             Check(G.Mode==GameMode.MainMenu,"FLOW-01a","Boot reaches main menu");yield return Capture("01-menu");
             PrototypeSave.Data=new ProgressData();PrototypeSave.Settings=new PrototypeSettings();G.StartGame(true);yield return new WaitForSeconds(.4f);StillEnemies();
