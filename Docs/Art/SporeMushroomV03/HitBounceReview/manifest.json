@@ -1,0 +1,22 @@
+{
+  "action": "hit",
+  "width": 32,
+  "height": 32,
+  "frameCount": 6,
+  "durationsMs": [
+    50,
+    70,
+    90,
+    70,
+    60,
+    80
+  ],
+  "loop": true,
+  "previewExtraNeutralHoldMs": 600,
+  "coordinateSpace": "screen",
+  "activeFeature": "cap and belly",
+  "anchorSurface": "fixed ground y30; airborne frames preserve elevation",
+  "previewBackground": "#FFFFFF",
+  "source": "Built-in image_gen whole-character poses",
+  "postprocessing": "Equal-cell nearest-neighbor sampling, alpha cleanup, shared palette, common row registration preserving airborne elevation, packing. No pose warping."
+}

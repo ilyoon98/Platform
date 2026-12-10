@@ -1,6 +1,6 @@
 # walk animation review
 
-Preview only. Game assets and runtime code were not changed.
+Applied to the game via `PrototypeSporeIdleBuilder`: six frames, 540 ms loop, fixed canvas anchor. Original review files remain unchanged.
 
 Compact 6-frame pose sequence, not a 14-frame inbetween delivery. Native canvas32x32, frame durations 90,90,90,90,90,90ms; total 540ms. Foot baseline y30 verified in every frame. GIF preview enlarged12x on white. Transparent PNGs and spritesheet provided.
 

@@ -1,0 +1,20 @@
+{
+  "action": "jump",
+  "width": 32,
+  "height": 32,
+  "frameCount": 4,
+  "durationsMs": [
+    80,
+    180,
+    180,
+    140
+  ],
+  "loop": true,
+  "previewExtraNeutralHoldMs": 0,
+  "coordinateSpace": "screen",
+  "activeFeature": "cap and belly",
+  "anchorSurface": "two feet at y30",
+  "previewBackground": "#FFFFFF",
+  "source": "Built-in image_gen whole-character poses",
+  "postprocessing": "Equal-cell nearest-neighbor sampling, alpha cleanup, shared palette, fixed y30 baseline registration, packing. No pose warping."
+}

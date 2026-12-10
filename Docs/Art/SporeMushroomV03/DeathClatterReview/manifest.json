@@ -1,0 +1,24 @@
+{
+  "action": "death",
+  "width": 32,
+  "height": 32,
+  "frameCount": 8,
+  "durationsMs": [
+    70,
+    100,
+    120,
+    90,
+    60,
+    60,
+    70,
+    250
+  ],
+  "loop": false,
+  "previewExtraNeutralHoldMs": 0,
+  "coordinateSpace": "screen",
+  "activeFeature": "cap and belly",
+  "anchorSurface": "fixed ground y30; airborne frames preserve elevation",
+  "previewBackground": "#FFFFFF",
+  "source": "Built-in image_gen whole-character poses",
+  "postprocessing": "Equal-cell nearest-neighbor sampling, alpha cleanup, shared palette, common row registration preserving airborne elevation, packing. No pose warping."
+}

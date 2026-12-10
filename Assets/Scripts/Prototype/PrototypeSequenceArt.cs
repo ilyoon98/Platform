@@ -7,9 +7,18 @@ namespace ForestGunPrototype
         float fieldTime;bool fieldAnimated;Vector3 captorScale=Vector3.one;Transform animatedCaptor;
         PrototypeSporeMistVisual captureMist;PrototypeEnemy sporeCaptor;float sporeTime;
         readonly RaycastHit2D[] approachHits=new RaycastHit2D[16];
-        bool previewRendering;PrototypeSporeArt defeatMist;
-        sealed class PixelGeometry{public Rect[] rectangles;public Color[] colors;}
-        readonly System.Collections.Generic.Dictionary<Mesh,PixelGeometry> pixelGeometry=new System.Collections.Generic.Dictionary<Mesh,PixelGeometry>();
+        bool previewRendering;
+        Texture2D sporeDefeatIllustration;
+        public Texture2D SporeDefeatIllustration
+        {
+            get
+            {
+                if(sporeDefeatIllustration==null)sporeDefeatIllustration=Resources.Load<Texture2D>("ForestDefeat/SporeOvergrowth");
+                return sporeDefeatIllustration;
+            }
+        }
+        public bool ShowsSporeDefeatIllustration=>SporeFinishActive&&SporeDefeatIllustration!=null&&
+            !(G.GalleryReplay&&G.ReplaySection==0)&&(G.DefeatPage>=0||G.SequenceTime>=3f);
         public bool SporeCaptureActive=>captureMist!=null;
         public bool SporeFinishActive=>Representative&&G.DefeatId=="gallery.enemy.SporeShooter"&&G.Mode==GameMode.Defeat;
         PrototypeGame G=>PrototypeGame.Instance;
@@ -63,54 +72,88 @@ namespace ForestGunPrototype
             try {DrawImage(new Rect(0,535,1280,185),Texture2D.whiteTexture,new Rect(0,0,1,1),new Color(.035f,.065f,.07f));DrawSporeFinish(1,1);picture.ReadPixels(new Rect(0,0,1280,720),0,0);picture.Apply();return picture;}
             finally {previewRendering=false;GL.PopMatrix();RenderTexture.active=previous;RenderTexture.ReleaseTemporary(rt);}
         }
-        void DrawClip(PrototypeSporeArt.Clip clip,int frame,float x,float floor,float scale,float sx,float sy,bool flip=false,float alpha=1)
+        Texture2D faceCatch, pull, collapse, breathing, brambleEncounter;
+        public bool HasBrambleScene => brambleEncounter && G.DefeatId == "gallery.enemy.BrambleRunner";
+
+        // Rows from top: pin, resist, defeat. Each row contains four 128 x 80 poses.
+        public void DrawBrambleScene(float time, float sx, float sy, bool struggle, int illustration = -1)
         {
-            if(clip==null)return;var mesh=clip.frames[Mathf.Clamp(frame,0,clip.frames.Length-1)];
-            if(!mesh.HasVertexAttribute(UnityEngine.Rendering.VertexAttribute.TexCoord0)){DrawPixelGeometry(mesh,x,floor,scale,sx,sy,flip,alpha);return;}
-            var uv=mesh.uv;var b=mesh.bounds;
-            var region=new Rect(uv[0].x,uv[0].y,uv[2].x-uv[0].x,uv[2].y-uv[0].y);
-            float height=b.size.y;
-            // Mist stores the atlas crop in UV2/UV3; UV0 is its shader's local sampling grid.
-            if(clip.id=="mist"){var origin=mesh.uv2[0];var extent=mesh.uv3[0];region=new Rect(origin,extent);height*=36f/64;}
-            if(flip){region.x+=region.width;region.width=-region.width;}
-            DrawImage(new Rect((x-b.size.x*scale*.5f)*sx,(floor-height*scale)*sy,b.size.x*scale*sx,height*scale*sy),clip.material.mainTexture,region,new Color(1,1,1,alpha));
+            int row, frame;
+            if (struggle && time < .64f)
+            {
+                row = 0;
+                frame = Mathf.Min(3, Mathf.FloorToInt(time / .11f));
+            }
+            else if (struggle)
+            {
+                row = 1;
+                float phase = Mathf.Repeat(time - .64f, .53f);
+                frame = phase < .11f ? 0 : phase < .23f ? 1 : phase < .41f ? 2 : 3;
+            }
+            else
+            {
+                row = 2;
+                float phase = Mathf.Repeat(time, .595f);
+                frame = illustration >= 0 ? (illustration == 0 ? 0 : 3) :
+                    phase < .14f ? 0 : phase < .315f ? 1 : phase < .41f ? 2 : 3;
+            }
+            var uv = new Rect(frame * .25f, (2 - row) / 3f, .25f, 1f / 3f);
+            DrawImage(new Rect(256 * sx, 142 * sy, 768 * sx, 480 * sy), brambleEncounter, uv, Color.white);
         }
-        void DrawPixelGeometry(Mesh mesh,float x,float floor,float scale,float sx,float sy,bool flip,float alpha)
+        void Awake()
         {
-            if(!pixelGeometry.TryGetValue(mesh,out var data))
-            {
-                var vertices=mesh.vertices;var colors=mesh.colors;int count=vertices.Length/4;
-                data=new PixelGeometry{rectangles=new Rect[count],colors=new Color[count]};
-                for(int i=0;i<count;i++)
-                {
-                    var a=vertices[i*4];var c=vertices[i*4+2];
-                    data.rectangles[i]=new Rect(a.x,-a.y,c.x-a.x,a.y-c.y);
-                    data.colors[i]=QualitySettings.activeColorSpace==ColorSpace.Linear?colors[i*4].gamma:colors[i*4];
-                }
-                pixelGeometry.Add(mesh,data);
-            }
-            for(int i=0;i<data.rectangles.Length;i++)
-            {
-                var r=data.rectangles[i];var color=data.colors[i];color.a=alpha;
-                DrawImage(new Rect((x+(flip?-r.xMax:r.x)*scale)*sx,(floor+r.y*scale)*sy,r.width*scale*sx,r.height*scale*sy),Texture2D.whiteTexture,new Rect(0,0,1,1),color);
-            }
+            brambleEncounter = Resources.Load<Texture2D>("ForestDefeat/BrambleEncounter");
+            faceCatch = Resources.Load<Texture2D>("ForestDefeat/FaceCatch");
+            pull = Resources.Load<Texture2D>("ForestDefeat/ElasticPull");
+            breathing = Resources.Load<Texture2D>("ForestDefeat/Breathing");
+            collapse = Resources.Load<Texture2D>("ForestDefeat/Collapse");
         }
+
+        public void DrawSporeStruggle(float time, float sx, float sy)
+        {
+            // Hold the feet on a common baseline as the courier recoils and pulls.
+            int beat = Mathf.FloorToInt(time * 12);
+            bool catching = beat < 6;
+            Texture2D pose = catching ? faceCatch : pull;
+            if (!pose) return;
+            float effort = catching ? 1f - beat / 6f : 0;
+            float height = 490 - Mathf.Round(effort * 12);
+            float width = height * pose.width / pose.height + Mathf.Round(effort * 15);
+            float left = 640 - width * .5f - Mathf.Round(effort * 10);
+            DrawImage(new Rect(left*sx,(605-height)*sy,width*sx,height*sy),pose,catching ? new Rect(0,0,1,1) : FrameUV(beat - 6),Color.white);
+        }
+
+        // Both loops are 4 by 4 sheets ordered left to right from the top.
+        static Rect FrameUV(int beat)
+        {
+            int index = beat % 16;
+            return new Rect((index % 4) * .25f, (3 - index / 4) * .25f, .25f, .25f);
+        }
+
         void DrawSporeFinish(float sx,float sy)
         {
-            bool struggle=G.GalleryReplay&&G.ReplaySection==0,still=G.DefeatPage>=0;float t=still?3:G.SequenceTime;
-            float approach=Mathf.SmoothStep(0,1,Mathf.Clamp01(t/.9f)),settled=Mathf.Max(0,t-.9f);
-            var courier=PrototypeCourierRigArt.SD;var clip=courier.FindClip(struggle?"crouch":"death");
-            int frame=struggle?0:Mathf.Min(clip.frames.Length-1,Mathf.FloorToInt(settled*clip.fps));
-            float zoom=G.DefeatPage==1?1.12f:1,shake=struggle?Mathf.Sin(t*11)*3:0;
-            DrawImage(new Rect((250+shake)*sx,(535-530*zoom)*sy,576*zoom*sx,576*zoom*sy),courier.Find(clip.frames[frame]).sprite.texture,new Rect(0,0,1,1),Color.white);
-            var mushroom=PrototypeSporeArt.Current;
-            string action=!still&&t<.9f?"walk":"attack";var enemyClip=mushroom.Find(action);
-            DrawClip(enemyClip,action=="walk"?(int)(t*9)%6:2+(int)(t*6)%4,Mathf.Lerp(1000,760,approach),535,160,sx,sy,true);
-            if(defeatMist==null)defeatMist=Resources.Load<PrototypeSporeArt>("ForestSporeMist");var mist=defeatMist;
-            if(mist!=null&&t>.4f)
+            float time = G.SequenceTime;
+            if (G.GalleryReplay && G.ReplaySection == 0)
             {
-                DrawClip(mist.Find("mist"),3+(int)(t*8)%3,550,548,(still?195:190+Mathf.Sin(t*3)*5),sx,sy,false,Mathf.Lerp(.35f,.8f,Mathf.Clamp01(settled)));
+                DrawSporeStruggle(time, sx, sy);
+                return;
             }
+            if (ShowsSporeDefeatIllustration)
+            {
+                float elapsed = G.DefeatPage >= 0 ? time : Mathf.Max(0,time-3);
+                int beat = Mathf.FloorToInt(elapsed * 6.25f);
+                DrawImage(new Rect(0,0,1280*sx,720*sy),breathing ? breathing : SporeDefeatIllustration,
+                    breathing ? FrameUV(beat) : new Rect(0,0,1,1),Color.white);
+                return;
+            }
+            if (!collapse) return;
+            int frame = time < .55f ? 0 : time < 1.15f ? 1 : time < 1.48f ? 2 : 3;
+            // Crop inside the four printed panel borders.
+            float cell = collapse.width / 4f;
+            Rect uv = new Rect((frame*cell+10)/collapse.width,12f/collapse.height,
+                (cell-20)/collapse.width,1-24f/collapse.height);
+            float width = 720 * (cell-20)/(collapse.height-24);
+            DrawImage(new Rect((1280-width)*.5f*sx,0,width*sx,720*sy),collapse,uv,Color.white);
         }
         static void Box(Rect r,Color c){var prev=GUI.color;GUI.color=c;GUI.DrawTexture(r,Texture2D.whiteTexture);GUI.color=prev;}
         public void Draw(Rect bounds)
@@ -120,6 +163,18 @@ namespace ForestGunPrototype
             bool trap=G.DefeatId.Contains("trap"),illustration=G.DefeatPage>=0;float t=G.SequenceTime;
             GUI.BeginGroup(bounds);Paint(new Rect(0,0,1280,720),trap?new Color(.13f,.105f,.11f):new Color(.075f,.13f,.14f));
             Paint(new Rect(0,535,1280,185),new Color(.035f,.065f,.07f));
+            if (HasBrambleScene)
+            {
+                DrawBrambleScene(t, sx, sy, G.GalleryReplay && G.ReplaySection == 0, G.DefeatPage);
+                GUI.EndGroup();
+                return;
+            }
+            if (G.DefeatId == "gallery.enemy.LanternMoth")
+            {
+                LanternMothVisual.DrawScene(new Rect(Vector2.zero,bounds.size), t, G.GalleryReplay && G.ReplaySection == 0);
+                GUI.EndGroup();
+                return;
+            }
             if(SporeFinishActive&&PrototypeSporeArt.Current!=null){DrawSporeFinish(sx,sy);GUI.EndGroup();return;}
             if(Representative)
             {

@@ -61,6 +61,44 @@ namespace ForestGunPrototype
             yield return new WaitForSecondsRealtime(.35f);
             Screen.SetResolution(1280,720,FullScreenMode.Windowed);
             yield return new WaitForSecondsRealtime(.35f);
+            if (Array.IndexOf(Arguments,"--bramble-encounter-smoke") >= 0)
+            {
+                yield return BrambleEncounterChecks();
+                Application.Quit(failures == 0 ? 0 : 1);
+                yield break;
+            }
+            if (Array.IndexOf(Arguments,"--moth-art-smoke") >= 0)
+            {
+                PrototypeSave.StorageDirectory = Path.Combine(Output,"MothSave");
+                PrototypeSave.Data = new ProgressData();
+                G.StartGame(true);
+                yield return new WaitForSeconds(.4f);
+                var moth = PrototypeEnemy.Create(EnemyKind.LanternMoth,(Vector2)G.Player.transform.position + new Vector2(4,2));
+                foreach (string clip in new[]{"idle","move","attack","hurt","hit","capture","resist","defeat"})
+                {
+                    var tex = Resources.Load<Texture2D>("ForestMoth/"+clip);
+                    bool scene = clip=="capture" || clip=="resist" || clip=="defeat";
+                    Check(tex && tex.width==(scene?2304:256) && tex.height==(scene?82:32) && tex.filterMode==FilterMode.Point,"MOTH-ART",clip);
+                }
+                yield return new WaitForSeconds(.8f);
+                Check(moth.GetComponent<LanternMothVisual>() && moth.transform.Find("Visual/Body").GetComponent<SpriteRenderer>().sprite.rect.width==32,"MOTH-FIELD","Animated field sprite");
+                moth.TakeDamage(1,Vector2.right);
+                G.BeginStruggle(moth);
+                yield return new WaitForSecondsRealtime(2);
+                Check(G.Mode==GameMode.Struggle && G.Captor==moth,"MOTH-RESIST","Paired struggle");
+                G.Gauge.Advance(10);
+                yield return null;
+                yield return null;
+                Check(G.Mode==GameMode.Defeat && G.DefeatId==moth.GalleryId,"MOTH-DEFEAT","Moth defeat");
+                G.ReplayGallery(moth.GalleryId);
+                yield return new WaitForSecondsRealtime(.2f);
+                G.SelectReplay(1);
+                yield return new WaitForSecondsRealtime(.2f);
+                G.FinishDefeat();
+                Check(G.Mode==GameMode.Gallery,"MOTH-GALLERY","Replay returns to gallery");
+                Application.Quit(failures==0?0:1);
+                yield break;
+            }
             if(StageRouteRequested)
             {
                 yield return StageRouteChecks();

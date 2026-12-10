@@ -2,7 +2,7 @@
 
 Open `Assets/Scenes/SampleScene.unity` in Unity and press Play. To build a Windows player, choose `Forest Courier > Build character preview`. The menu builds `Builds/ForestCourier/ForestCourier.exe`.
 
-The SD character rig loads by default. Launch the Windows player with `--courier-v9`, `--courier-v8` or `--courier-v6` to compare earlier character art. The mushroom uses the approved 32×32 idle animation and separate pixel projectile/impact assets; the new walk and attack previews remain unapplied.
+The SD character rig loads by default. Launch the Windows player with `--courier-v9`, `--courier-v8` or `--courier-v6` to compare earlier character art. The mushroom uses matching V03 32×32 idle, walk, attack, jump, hit and death animations with separate pixel projectile/impact assets. Attack frames are synchronized to the existing windup and recovery; jump follows physics, and death holds its final collapsed pose before removal.
 
 - `A` / `D`: move
 - `Shift`: run

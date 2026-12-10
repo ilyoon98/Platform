@@ -39,6 +39,11 @@ namespace ForestGunPrototype
             var v=e.GetComponentInChildren<PrototypeSporeVisual>();
             Check(v!=null,"SPORE-01","SporeShooter automatically uses the mushroom art");
             if(v==null)yield break;
+            var approved=PrototypeSporeArt.Current;
+            Check(approved.Find("walk").frames.Length==6&&approved.Find("attack").frames.Length==7,
+                "SPORE-V03-CLIPS","Approved six-frame walk and seven-frame attack are loaded");
+            Check(approved.Find("jump").frames.Length==4&&approved.Find("hit").frames.Length==6&&approved.Find("death").frames.Length==8,
+                "SPORE-V03-REACTIONS","Matching V03 jump, hit and death clips are loaded");
             var collider=e.GetComponent<CapsuleCollider2D>();var rb=e.GetComponent<Rigidbody2D>();
             Check(collider.size==new Vector2(.95f,1.2f)&&collider.offset==Vector2.zero,"SPORE-02","Existing enemy hitbox is preserved");
             Check(v.ActionId=="walk"&&v.Facing==-1,"SPORE-03","Actual approach movement selects walk and faces the player");
@@ -59,14 +64,23 @@ namespace ForestGunPrototype
                 yield return null;
             }
             Check(charge&&released,"SPORE-05","Attack preparation leads to a separate projectile at release frame");
-            yield return new WaitForSeconds(.35f);
+            bool neutralRecovery=false;float recoveryEnd=Time.time+.35f;
+            while(Time.time<recoveryEnd)
+            {
+                if(v.ActionId=="attack"&&v.FrameIndex==6)neutralRecovery=true;
+                yield return null;
+            }
+            Check(neutralRecovery&&!e.RecoveringAttack,"SPORE-V03-RECOVERY","Attack reaches its final neutral frame and completes existing recovery timing");
             Place(e.transform.position.x+3);yield return new WaitForSeconds(.08f);
             Check(v.Facing==1&&v.Muzzle.x>e.transform.position.x,"SPORE-06","Facing right mirrors art and muzzle together");
             string action=v.ActionId;int frame=v.FrameIndex;G.Pause();yield return new WaitForSecondsRealtime(.25f);
             Check(v.ActionId==action&&v.FrameIndex==frame,"SPORE-07","Pause freezes animation");G.Resume();
             e.TakeHit(1,Vector2.left,e.transform.position,false);yield return null;yield return null;
             Check(v.ActionId=="hit"&&e.IsAlive,"SPORE-08","Nonlethal damage plays hit without changing combat state");yield return CaptureSpore("spore-hit");
-            yield return new WaitForSeconds(.25f);
+            yield return new WaitForSeconds(.1f);
+            Check(v.ActionId=="hit"&&v.FrameIndex>=1&&v.FrameIndex<=3&&approved.Find("hit").frames[v.FrameIndex].bounds.min.y>0,
+                "SPORE-HIT-HOP","Hit reaction visibly lifts above the fixed ground anchor");yield return CaptureSpore("spore-hit-hop");
+            yield return new WaitForSeconds(PrototypeSporeVisual.HitDuration);
             rb.position+=Vector2.up*.5f;rb.linearVelocity=Vector2.up*3;Physics2D.SyncTransforms();yield return new WaitForSeconds(.08f);
             Check(v.ActionId=="jump","SPORE-09","Airborne physics selects jump art");yield return CaptureSpore("spore-jump");
             yield return new WaitForSeconds(.65f);
@@ -74,7 +88,12 @@ namespace ForestGunPrototype
             Check(e!=null&&!e.IsAlive&&!collider.enabled&&!rb.simulated&&v.ActionId=="death","SPORE-10","Lethal hit disables combat immediately but keeps death presentation");
             e.TakeDamage(1000,Vector2.left);Check(G.Kills==kills+1,"SPORE-11","Repeated lethal damage does not duplicate kill rewards");
             yield return new WaitForSeconds(.45f);yield return CaptureSpore("spore-death");
-            yield return new WaitForSeconds(.6f);Check(e==null,"SPORE-12","Enemy is removed after death animation");
+            yield return new WaitForSeconds(.2f);
+            Check(v.FrameIndex==7&&approved.Find("death").FrameAt(2,false)==7,"SPORE-V03-DEATH-HOLD","Death settles on the final cap pose without looping");
+            G.Pause();yield return new WaitForSecondsRealtime(.25f);
+            Check(e!=null&&v.FrameIndex==7,"SPORE-V03-DEATH-PAUSE","Pause holds the final death pose without removing the enemy");G.Resume();
+            yield return CaptureSpore("spore-death-final");
+            yield return new WaitForSeconds(.4f);Check(e==null,"SPORE-12","Enemy is removed after death animation");
             var other=PrototypeEnemy.Create(EnemyKind.BrambleRunner,new Vector2(0,.7f));
             Check(other.GetComponentInChildren<PrototypeSporeVisual>()==null,"SPORE-13","Other enemy types keep their original appearance");Destroy(other.gameObject);
             yield return SporeProjectileChecks();
@@ -107,10 +126,15 @@ namespace ForestGunPrototype
             yield return new WaitForSecondsRealtime(2);yield return new WaitForEndOfFrame();
             var picture=sequence.CaptureSporeComposition();File.WriteAllBytes(Path.Combine(Output,"stage00-spore-finish.png"),picture.EncodeToPNG());Destroy(picture);
             Check(G.Mode==GameMode.Defeat&&G.DefeatPage==-1,"SPORE-CAPTURE-HOLD","Finish keeps looping until the player advances it");
+            Check(sequence.SporeDefeatIllustration!=null,"SPORE-DEFEAT-ART","Final overgrowth illustration is bundled as a runtime resource");
             G.AdvanceDefeat();Check(G.DefeatPage==0,"SPORE-CAPTURE-PAGE1","First advance opens the first composition");G.AdvanceDefeat();Check(G.DefeatPage==1,"SPORE-CAPTURE-PAGE2","Second advance opens the close composition");
+            Check(sequence.ShowsSporeDefeatIllustration,"SPORE-DEFEAT-PAGE","Mushroom illustration pages display the final overgrowth artwork");
+            var finalPicture=sequence.CaptureSporeComposition();File.WriteAllBytes(Path.Combine(Output,"stage00-spore-overgrowth.png"),finalPicture.EncodeToPNG());Destroy(finalPicture);
+            yield return CaptureSpore("defeat-overgrowth-ui");
             G.AdvanceDefeat();yield return new WaitForSeconds(.3f);Check(G.Mode==GameMode.Playing&&!sequence.SporeCaptureActive,"SPORE-CAPTURE-RESTART","Last advance restores gameplay with no lingering capture");
             Destroy(wall);G.ReplayGallery("gallery.enemy.SporeShooter");yield return null;
             Check(G.ReplaySection==0&&sequence.SporeFinishActive,"SPORE-CAPTURE-GALLERY","Gallery selects mushroom struggle composition independently of a live captor");
+            Check(!sequence.ShowsSporeDefeatIllustration,"SPORE-DEFEAT-GALLERY-STRUGGLE","Gallery capture preview never substitutes the defeat illustration");
             G.SelectReplay(1);G.FinishDefeat();Check(G.Mode==GameMode.Gallery,"SPORE-CAPTURE-GALLERY-EXIT","Gallery exit returns to the gallery rather than restarting the stage");
             G.RestartStage();yield return new WaitForSeconds(.3f);G.Follow.enabled=true;Camera.main.orthographicSize=PrototypeCameraFollow.GameplaySize;
         }

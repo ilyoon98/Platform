@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: ForestGunPrototype::ForestGunPrototype.PrototypeSporeArt
   clips:
   - id: idle
-    fps: 7.54717
+    fps: 7.547169
     material: {fileID: 2100000, guid: c4e3751e2b4eb03438a592d043766c11, type: 2}
     frames:
     - {fileID: 4300000, guid: f5506295689bb1e4abc4d10bf76b56c7, type: 2}
@@ -35,52 +35,90 @@ MonoBehaviour:
     - 0.1
     - 0.16
   - id: walk
-    fps: 9
+    fps: 11.111111
     material: {fileID: 2100000, guid: c4e3751e2b4eb03438a592d043766c11, type: 2}
     frames:
-    - {fileID: 4300000, guid: ed3a2711b5b164449b080aaa3a444ebd, type: 2}
-    - {fileID: 4300000, guid: 3851fe0cce1c04f4483f6496879affd3, type: 2}
-    - {fileID: 4300000, guid: 472506fe54547c342964c2b917013d20, type: 2}
-    - {fileID: 4300000, guid: 3790aa864c082e941994c166a1a90973, type: 2}
-    - {fileID: 4300000, guid: c4e1b976c6139d64c9e606f75a475625, type: 2}
-    - {fileID: 4300000, guid: fd18703f75b05fb4cb8c380106cc9c14, type: 2}
-    frameDurations: []
+    - {fileID: 4300000, guid: f4b25e515edc7064e86a1ec98ebc260c, type: 2}
+    - {fileID: 4300000, guid: 324ce21ffb5c55e44977d168ca859fd7, type: 2}
+    - {fileID: 4300000, guid: 12350edfd479204408a58d4c44e7e1f1, type: 2}
+    - {fileID: 4300000, guid: 04d767b9deb18714c98feea3bb7e01e7, type: 2}
+    - {fileID: 4300000, guid: 7d37cb1ebbcad21498fe3706155633fb, type: 2}
+    - {fileID: 4300000, guid: 7ba27e553de612b45abcdebf0791498d, type: 2}
+    frameDurations:
+    - 0.09
+    - 0.09
+    - 0.09
+    - 0.09
+    - 0.09
+    - 0.09
   - id: attack
-    fps: 10
+    fps: 5.9829054
     material: {fileID: 2100000, guid: c4e3751e2b4eb03438a592d043766c11, type: 2}
     frames:
-    - {fileID: 4300000, guid: 888a141f14e9b764e98ccf9336af8ac7, type: 2}
-    - {fileID: 4300000, guid: c27eb5eb2b891eb4ab7d51e0c9842545, type: 2}
-    - {fileID: 4300000, guid: 16dcc5a0860dcf94584c0279dc8b1dea, type: 2}
-    - {fileID: 4300000, guid: 0ce940f0401eb774a87b547e65cffed3, type: 2}
-    - {fileID: 4300000, guid: 71bf9ff524d6f0645a412d64c4b89e60, type: 2}
-    - {fileID: 4300000, guid: 682fff6f0d00c954cac2756255291e34, type: 2}
-    frameDurations: []
+    - {fileID: 4300000, guid: e31fede202ce2fe41bbc17ffc3dde781, type: 2}
+    - {fileID: 4300000, guid: 8580697bf6f988c4f8a5af3b135edf1b, type: 2}
+    - {fileID: 4300000, guid: e297f7927314e11438901da491476ad5, type: 2}
+    - {fileID: 4300000, guid: 9ac32afe12fb33e4ea7c91caa1650493, type: 2}
+    - {fileID: 4300000, guid: b9997204d435745468d21791dc2b3213, type: 2}
+    - {fileID: 4300000, guid: 6b42100c4fa772942b805e2cdbe1f2cc, type: 2}
+    - {fileID: 4300000, guid: cbc1bf2019c289d4c8d4be82a4364b0e, type: 2}
+    frameDurations:
+    - 0.22
+    - 0.16
+    - 0.2
+    - 0.07
+    - 0.1
+    - 0.12
+    - 0.3
   - id: jump
-    fps: 8
+    fps: 6.896552
     material: {fileID: 2100000, guid: c4e3751e2b4eb03438a592d043766c11, type: 2}
     frames:
-    - {fileID: 4300000, guid: b6ad871388828ec459735469079e1b81, type: 2}
-    - {fileID: 4300000, guid: f9268487b3041d541b58729f87c22176, type: 2}
-    - {fileID: 4300000, guid: 0698454757f379249898f8618bbc007d, type: 2}
-    - {fileID: 4300000, guid: 9264e5e4bba7cbf4ab94bf6e48974e63, type: 2}
-    frameDurations: []
+    - {fileID: 4300000, guid: ac86b3fee20299f4c978e36aa3e41a8e, type: 2}
+    - {fileID: 4300000, guid: 9ac4677400525824eb55c8ac8b76fbaf, type: 2}
+    - {fileID: 4300000, guid: d1cf860d84c40524aba6b319f6844211, type: 2}
+    - {fileID: 4300000, guid: 93bf3018a49a49c498ee8da46d8463c4, type: 2}
+    frameDurations:
+    - 0.08
+    - 0.18
+    - 0.18
+    - 0.14
   - id: hit
-    fps: 10
+    fps: 14.285714
     material: {fileID: 2100000, guid: c4e3751e2b4eb03438a592d043766c11, type: 2}
     frames:
-    - {fileID: 4300000, guid: e03ff98544da9a64697a09a0ac8286d4, type: 2}
-    - {fileID: 4300000, guid: ea0c665f044c7d34ba4e9a4c2e0629f2, type: 2}
-    frameDurations: []
+    - {fileID: 4300000, guid: d3f9d4dd276988644b987bed0da687ad, type: 2}
+    - {fileID: 4300000, guid: 258abd47bf2c5cc43a2d63a5e5a6d7d8, type: 2}
+    - {fileID: 4300000, guid: 56cff2701f584704f9a69b121826155d, type: 2}
+    - {fileID: 4300000, guid: 915013b4341649841816c4c388f0b824, type: 2}
+    - {fileID: 4300000, guid: 5e2652bfde2c7c84fba58ca20a7fc0db, type: 2}
+    - {fileID: 4300000, guid: b83dc575de995e047becb3ff62e699a5, type: 2}
+    frameDurations:
+    - 0.05
+    - 0.07
+    - 0.09
+    - 0.07
+    - 0.06
+    - 0.08
   - id: death
-    fps: 8
+    fps: 9.756098
     material: {fileID: 2100000, guid: c4e3751e2b4eb03438a592d043766c11, type: 2}
     frames:
-    - {fileID: 4300000, guid: 2f79bdf057c2d7b48b11b22d91e31d42, type: 2}
-    - {fileID: 4300000, guid: 2cf81aa3c7c4dc843aafefd5d6c73f88, type: 2}
-    - {fileID: 4300000, guid: 968045f32476d5b40a685f82fb12c109, type: 2}
-    - {fileID: 4300000, guid: 88335f81627b1db4aa097de988d762ee, type: 2}
-    - {fileID: 4300000, guid: b1b1a3f0139ec534b895d331d8574379, type: 2}
-    - {fileID: 4300000, guid: dd9a11eed524f0b4e87ce0216b8569b1, type: 2}
-    frameDurations: []
+    - {fileID: 4300000, guid: e72a70e3cf8add04a8d69f97b3fa49ea, type: 2}
+    - {fileID: 4300000, guid: f970c3aab5bbe22469c07c186a0b7b04, type: 2}
+    - {fileID: 4300000, guid: 696153539a0e34e4295c42f1b0232177, type: 2}
+    - {fileID: 4300000, guid: 3e6a43bffc53526469cea65b1b078d19, type: 2}
+    - {fileID: 4300000, guid: a2ee3d987c51e1e479bc1719e72f8514, type: 2}
+    - {fileID: 4300000, guid: 9a33545fac176834f8ec82dab9c3ebbc, type: 2}
+    - {fileID: 4300000, guid: 6956bdd1fba8f894d8bc6dc69d8d4513, type: 2}
+    - {fileID: 4300000, guid: e0eb8b5f735415c45bb53018b9997274, type: 2}
+    frameDurations:
+    - 0.07
+    - 0.1
+    - 0.12
+    - 0.09
+    - 0.06
+    - 0.06
+    - 0.07
+    - 0.25
   proceduralPixelSize: 0.042857144

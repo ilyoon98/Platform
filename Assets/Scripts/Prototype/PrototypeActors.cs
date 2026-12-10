@@ -42,10 +42,10 @@ namespace ForestGunPrototype
                 else
                 {
                     if(enemy!=null)continue;
-                    if(player!=null){PrototypeGame.Instance.QueueDamage(player,damage,velocity.normalized,owner,owner==null?TrapId:"",attackId);if(sporeVisual)PrototypeSporeProjectileVisual.Impact(hit.point);else PrototypeGame.Instance.ImportedEffects.Play("impact",hit.point,.2f,.6f);Destroy(gameObject);return;}
+                    if(player!=null){PrototypeGame.Instance.QueueDamage(player,damage,velocity.normalized,owner,owner==null?TrapId:"",attackId);if(owner!=null && owner.Kind==EnemyKind.LanternMoth)LanternMothVisual.Impact(hit.point);else if(sporeVisual)PrototypeSporeProjectileVisual.Impact(hit.point);else PrototypeGame.Instance.ImportedEffects.Play("impact",hit.point,.2f,.6f);Destroy(gameObject);return;}
                 }
                 if(c.isTrigger||c.GetComponent<PrototypeBulletPass>()!=null)continue;
-                if(sporeVisual)PrototypeSporeProjectileVisual.Impact(hit.point);else PrototypeGame.Instance.Effects.Burst(hit.point,new Color(.85f,.76f,.5f),3);Destroy(gameObject);return;
+                if(owner!=null && owner.Kind==EnemyKind.LanternMoth)LanternMothVisual.Impact(hit.point);else if(sporeVisual)PrototypeSporeProjectileVisual.Impact(hit.point);else PrototypeGame.Instance.Effects.Burst(hit.point,new Color(.85f,.76f,.5f),3);Destroy(gameObject);return;
             }
             transform.position+=(Vector3)(velocity.normalized*distance);remaining-=distance;if(remaining<=0)Destroy(gameObject);
         }
@@ -63,6 +63,7 @@ namespace ForestGunPrototype
         const float BrambleWindupDuration = .5f;
         const float BrambleStrikeDuration = .24f;
         PrototypeBrambleVisual bramble;
+        LanternMothVisual moth;
         float brambleStrikeRemaining;
         internal CircleCollider2D BrambleWeakPoint => bramble?.WeakCollider;
         public bool PreparingAttack=>windup>=0;
@@ -95,22 +96,13 @@ namespace ForestGunPrototype
             Vector2 weakPos=kind==EnemyKind.ForestGuardian?new Vector2(0,.7f):new Vector2(0,size.y*.28f);
             if (kind != EnemyKind.SporeShooter && kind != EnemyKind.BrambleRunner)
                 PrototypeWorldArt.Place("WeakRune", root.transform, weakPos, 18, Vector2.one * (e.IsBoss ? .4f : .15f));
-            if (kind == EnemyKind.LanternMoth)
-            {
-                foreach (float x in new[] { -.43f, .43f })
-                {
-                    var wing = PrototypeWorldArt.Place("MothWing", root.transform, new Vector2(x, .03f), 14);
-                    if (wing == null) continue;
-                    wing.name = "Wing";
-                    wing.GetComponent<SpriteRenderer>().flipX = x > 0;
-                }
-            }
             // One animated child root, pivoting at the feet. Physics and hit tests stay on the unmoved root.
             e.weakRest=weakPos;e.foot=kind==EnemyKind.LanternMoth?0:size.y*.5f;
             e.visual=new GameObject("Visual").transform;e.visual.SetParent(root.transform,false);e.visual.localPosition=Vector3.down*e.foot;
             var parts=new List<Transform>();foreach(Transform child in root.transform)if(child!=e.visual)parts.Add(child);
             foreach(var t in parts)t.SetParent(e.visual,true);
             e.wings=parts.FindAll(t=>t.name=="Wing").ToArray();e.wingRest=e.wings.Length>0?e.wings[0].localScale:Vector3.one;
+            if(kind==EnemyKind.LanternMoth){e.moth=root.AddComponent<LanternMothVisual>();e.moth.Attach(e.sprite);}
             if(kind==EnemyKind.SporeShooter)e.mushroom=PrototypeSporeVisual.Attach(e.visual);
             if(kind==EnemyKind.BrambleRunner){e.bramble=PrototypeBrambleVisual.Create(root.transform,size.y);if(e.bramble!=null)e.sprite.enabled=false;}
             if(e.IsBoss)GStatic().RegisterBoss(e);if(GStatic().Player!=null)Physics2D.IgnoreCollision(e.hitbox,GStatic().Player.GetComponent<Collider2D>());return e;
@@ -190,6 +182,7 @@ namespace ForestGunPrototype
         }
         void Attack(Vector2 delta)
         {
+            if(moth!=null)moth.Release();
             if(mushroom!=null)mushroom.Release(delta.x);
             AttackId=++nextAttackId;squash.Set(IsBoss?.1f:.22f);sway.Set(-Mathf.Sign(delta.x)*(IsBoss?4:12)); // Release: stretch and lunge at the target.
             if(Kind==EnemyKind.BrambleRunner)
@@ -209,6 +202,12 @@ namespace ForestGunPrototype
         public bool IsWeakPoint(Vector2 hit)=>IsBoss?Vector2.Distance(hit,(Vector2)transform.position+weakRest)<.55f:hit.y>transform.position.y+hitbox.size.y*.18f;
         void LateUpdate()
         {
+            if(moth!=null)
+            {
+                if(G.Player!=null && (G.Mode==GameMode.Playing || G.Mode==GameMode.WeaponWheel))
+                    moth.Tick(body.linearVelocity, PreparingAttack ? attackDirection.x : G.Player.transform.position.x-transform.position.x, windup);
+                return;
+            }
             if(bramble!=null)return;
             if(mushroom!=null)
             {
@@ -246,6 +245,7 @@ namespace ForestGunPrototype
         public void TakeHit(float amount,Vector2 d,Vector2 position,bool critical)
         {
             if(!IsAlive)return;Activated=true;health-=amount;flash=1;squash.Set(IsBoss?-.06f:-.18f);knock.Set(Mathf.Clamp(d.x,-1,1)*(IsBoss?.05f:.14f));G.ImportedEffects.Play(critical?"critical":"hit",position,critical?.3f:.22f,.35f,critical?new Color(1,.82f,.4f):baseColor);G.HitMarker=.13f;G.Audio.Play(critical?"critical":"hit",.55f);if(critical)G.Critical(position);
+            if(moth!=null)moth.Hurt();
             if(mushroom!=null)mushroom.Hit();
             if(health>0)return;
             IsAlive=false;PrototypeProjectile.CancelOwner(this);PrototypeStageHazard.CancelOwner(this);body.linearVelocity=Vector2.zero;body.simulated=false;hitbox.enabled=false;G.Kills++;if(mushroom==null)G.Effects.Corpse(transform.position,baseColor,IsBoss?2:1);G.Audio.Play("kill");

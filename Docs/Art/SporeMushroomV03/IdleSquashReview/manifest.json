@@ -1,0 +1,53 @@
+{
+  "canvas": [
+    32,
+    32
+  ],
+  "frameCount": 14,
+  "keyframeIndices": [
+    2,
+    5,
+    8,
+    11
+  ],
+  "anchorIndices": [
+    0,
+    2,
+    5,
+    8,
+    11,
+    13
+  ],
+  "segmentInsertions": [
+    1,
+    2,
+    2,
+    2,
+    1
+  ],
+  "frameDurationsMs": [
+    180,
+    100,
+    100,
+    100,
+    100,
+    200,
+    90,
+    90,
+    180,
+    100,
+    100,
+    100,
+    100,
+    180
+  ],
+  "loopDurationMs": 1720,
+  "previewBackground": "#FFFFFF",
+  "coordinateSpace": "screen-space",
+  "activeFeature": "vertical cap bob and exaggerated belly squash/stretch",
+  "anchorSurface": "root feet, baseline y30",
+  "source": "../Review/idle-32.png",
+  "gameApplied": false,
+  "provenance": "Model-generated poses; fixed-cell nearest-neighbor sampling, one-pixel baseline alignment for inbetween sheet, GIF palette encoding. No procedural pose deformation.",
+  "reviewStatus": "preview for user review"
+}

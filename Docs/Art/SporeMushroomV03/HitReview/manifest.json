@@ -1,0 +1,18 @@
+{
+  "action": "hit",
+  "width": 32,
+  "height": 32,
+  "frameCount": 2,
+  "durationsMs": [
+    120,
+    80
+  ],
+  "loop": true,
+  "previewExtraNeutralHoldMs": 600,
+  "coordinateSpace": "screen",
+  "activeFeature": "cap and belly",
+  "anchorSurface": "two feet at y30",
+  "previewBackground": "#FFFFFF",
+  "source": "Built-in image_gen whole-character poses",
+  "postprocessing": "Equal-cell nearest-neighbor sampling, alpha cleanup, shared palette, fixed y30 baseline registration, packing. No pose warping."
+}

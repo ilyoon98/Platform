@@ -1,0 +1,22 @@
+{
+  "action": "death",
+  "width": 32,
+  "height": 32,
+  "frameCount": 6,
+  "durationsMs": [
+    80,
+    100,
+    120,
+    140,
+    160,
+    300
+  ],
+  "loop": false,
+  "previewExtraNeutralHoldMs": 0,
+  "coordinateSpace": "screen",
+  "activeFeature": "cap and belly",
+  "anchorSurface": "two feet at y30",
+  "previewBackground": "#FFFFFF",
+  "source": "Built-in image_gen whole-character poses",
+  "postprocessing": "Equal-cell nearest-neighbor sampling, alpha cleanup, shared palette, fixed y30 baseline registration, packing. No pose warping."
+}

@@ -5,6 +5,56 @@ namespace ForestGunPrototype
 {
     public sealed partial class PrototypeSmoke
     {
+        IEnumerator BrambleEncounterChecks()
+        {
+            G.StartGame(true);
+            yield return new WaitForSecondsRealtime(.5f);
+            for (int attempt = 0; attempt < 2; attempt++)
+            {
+                yield return Transfer("field.west", new Vector2(-5, .8f));
+                var enemy = System.Array.Find(FindObjectsByType<PrototypeEnemy>(FindObjectsSortMode.None),
+                    actor => actor.Kind == EnemyKind.BrambleRunner && Mathf.Abs(actor.transform.position.x - PrototypeGame.FirstBrambleX) < .5f);
+                Check(enemy != null, "ENCOUNTER-SPAWN", "First field encounter exists");
+                if (enemy == null) yield break;
+                Place(enemy.transform.position.x - 1.16f);
+                G.Player.DebugSetHealth(1);
+                Keys();
+                enemy.enabled = true;
+                float deadline = Time.realtimeSinceStartup + 10;
+                while (G.Mode != GameMode.Struggle && Time.realtimeSinceStartup < deadline) yield return null;
+                bool caught = G.Mode == GameMode.Struggle && G.Captor == enemy && enemy.AttackId != 0;
+                Check(caught, "ENCOUNTER-CATCH", "Live enemy attack starts struggle at gauge " + G.Gauge.Value);
+                if (!caught) yield break;
+                if (attempt == 0)
+                {
+                    yield return Capture("bramble-pin-live");
+                    yield return new WaitForSecondsRealtime(.8f);
+                    yield return Press(UnityEngine.InputSystem.Key.Space);
+                    yield return Capture("bramble-resist-live");
+                    int presses = 1;
+                    while (G.Mode == GameMode.Struggle && presses < 20)
+                    {
+                        yield return Press(UnityEngine.InputSystem.Key.Space);
+                        presses++;
+                    }
+                    Check(G.Mode == GameMode.Playing && G.Player.Health == 5, "ENCOUNTER-ESCAPE",
+                        "Space presses=" + presses + ", HP=" + G.Player.Health + ", mode=" + G.Mode);
+                    yield return Capture("bramble-escaped-live");
+                    G.RestartStage();
+                    yield return new WaitForSecondsRealtime(.4f);
+                }
+                else
+                {
+                    deadline = Time.realtimeSinceStartup + 12;
+                    while (G.Mode == GameMode.Struggle && Time.realtimeSinceStartup < deadline) yield return null;
+                    Check(G.Mode == GameMode.Defeat && G.DefeatId == enemy.GalleryId && G.Gauge.Failed &&
+                        G.GetComponent<PrototypeSequenceArt>().HasBrambleScene, "ENCOUNTER-DEFEAT",
+                        "No input; gauge=" + G.Gauge.Value + ", mode=" + G.Mode + ", id=" + G.DefeatId);
+                    yield return Capture("bramble-defeat-live");
+                }
+            }
+        }
+
         IEnumerator BrambleChecks()
         {
             yield return Transfer("field.west", new Vector2(-5, .8f));

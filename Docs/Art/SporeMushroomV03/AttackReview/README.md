@@ -1,6 +1,6 @@
 # attack animation review
 
-Preview only. Game assets and runtime code were not changed.
+Applied to the game via `PrototypeSporeIdleBuilder`. The seven poses retain their relative holds within the existing 500 ms windup and 300 ms recovery. Frame 03 releases the separate projectile; frame 06 returns to neutral. Original review files remain unchanged.
 
 Compact 7-frame pose sequence, not a 14-frame inbetween delivery. Native canvas32x32, frame durations 220,160,200,70,100,120,300ms; total 1170ms. Foot baseline y30 verified in every frame. GIF preview enlarged12x on white. Transparent PNGs and spritesheet provided.
 

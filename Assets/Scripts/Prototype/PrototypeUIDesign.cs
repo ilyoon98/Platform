@@ -143,6 +143,18 @@ namespace ForestGunPrototype
         {
             Vector2 pos = WorldPoint(G.Player.transform.position + Vector3.up * 2.1f);
             float x = Mathf.Clamp(pos.x - 150, 20, 960), y = Mathf.Clamp(pos.y - 95, 24, 460);
+            var art = G.GetComponent<PrototypeSequenceArt>();
+            if (G.Captor != null && (art.HasBrambleScene || G.Captor.Kind == EnemyKind.SporeShooter || G.Captor.Kind == EnemyKind.LanternMoth))
+            {
+                Box(new Rect(0, 0, 1280, 720), new Color(.075f,.10f,.13f,.95f));
+                if (art.HasBrambleScene) art.DrawBrambleScene(G.ModeTime, 1, 1, true);
+                else if (G.Captor.Kind == EnemyKind.LanternMoth)
+                    LanternMothVisual.DrawScene(new Rect(0,0,1280,720), G.ModeTime, true);
+                else art.DrawSporeStruggle(G.ModeTime, 1, 1);
+                x = 490;
+                y = 20;
+                pos.x = 640;
+            }
             Surface(new Rect(x, y, 300, 108));
             Label(x + 16, y + 13, 160, 25, "붙잡힘 · 탈출", hudText);
             var old = rightSmall.normal.textColor; rightSmall.normal.textColor = Gold;
@@ -185,7 +197,7 @@ namespace ForestGunPrototype
                 art.Draw(new Rect(58, 176, 828, 466));
                 Frame(new Rect(58, 176, 828, 466), PrototypeTheme.Line);
                 Label(80, 194, 710, 24, "FOREST ARCHIVE", small);
-                Label(80, 606, 750, 24, "임시 연출 · 최종 아트 제작 예정", small);
+                if (!art.HasBrambleScene && !art.ShowsSporeDefeatIllustration) Label(80, 606, 750, 24, "임시 연출 · 최종 아트 제작 예정", small);
                 Label(934, 180, 288, 26, "STAGE 00 / ARCHIVE", small);
                 Label(934, 216, 288, 42, GalleryName(G.DefeatId), text);
                 float y = 282;
@@ -205,7 +217,7 @@ namespace ForestGunPrototype
                 art.Draw(new Rect(0, 0, 1280, 720));
                 Box(new Rect(0, 0, 1280, 115), new Color(Ink.r, Ink.g, Ink.b, .85f));
                 Label(55,30,840,48,GalleryName(G.DefeatId),big);
-                Label(58,83,800,25,"FOREST ARCHIVE / 임시 연출 · 아트 미정",small);
+                Label(58,83,800,25,art.HasBrambleScene?"FOREST ARCHIVE / 가시발톱":art.ShowsSporeDefeatIllustration?"FOREST ARCHIVE / 포자에 잠식된 전령":"FOREST ARCHIVE / 임시 연출 · 아트 미정",small);
                 Surface(new Rect(345,635,590,52));
                 Label(360,648,560,30,G.DefeatPage<0?"좌클릭 · 일러스트 보기     Esc · 체크포인트":G.DefeatPage==0?"좌클릭 · 다음 일러스트     Esc · 체크포인트":"좌클릭 · 체크포인트로 돌아가기",small,true);
             }

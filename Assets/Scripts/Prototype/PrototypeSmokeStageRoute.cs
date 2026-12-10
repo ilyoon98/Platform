@@ -87,8 +87,27 @@ namespace ForestGunPrototype
             Check(G.Player.ActiveWeapon == 1, "LEVEL-WHEEL", "Returning to the shotgun uses the actual wheel after the optional pistol pickup");
             yield return AdvanceToX(23.5f);
             var spore = Array.Find(FindObjectsByType<PrototypeEnemy>(FindObjectsSortMode.None), e => e.Kind == EnemyKind.SporeShooter);
+            bool encounteredLiveSpore = spore != null && spore.IsAlive;
+            int killsBeforeSpore = G.Kills;
+            if (encounteredLiveSpore)
+            {
+                float deadline = Time.time + 5f;
+                while (Time.time < deadline && (spore.PreparingAttack || !G.Player.Grounded))
+                    yield return null;
+                while (Time.time < deadline && !spore.PreparingAttack)
+                    yield return null;
+                bool sawWarning = spore.PreparingAttack;
+                int previousAttack = spore.AttackId;
+                while (Time.time < deadline && spore.PreparingAttack)
+                    yield return null;
+                float healthAtRelease = G.Player.Health;
+                yield return Press(Key.Space);
+                yield return new WaitForSeconds(.65f);
+                Check(sawWarning && spore.AttackId > previousAttack && G.Player.Health == healthAtRelease,
+                    "LEVEL-SPORE-DODGE", "Jumping on release clears a telegraphed shot at the first mushroom encounter");
+            }
             yield return ShootUntilDown(spore);
-            Check((spore == null || !spore.IsAlive) && G.Kills >= 2 && G.Mode == GameMode.Playing,
+            Check(encounteredLiveSpore && (spore == null || !spore.IsAlive) && G.Kills > killsBeforeSpore && G.Mode == GameMode.Playing,
                 "LEVEL-10", "The ranged encounter is playable before the SMG pickup");
             yield return AdvanceToX(28.1f);
             yield return Press(Key.E);
